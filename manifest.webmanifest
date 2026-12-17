@@ -1,0 +1,11 @@
+{
+  "name": "HoldOn: scam protection",
+  "short_name": "HoldOn",
+  "description": "Pause before you click, pay or reply. Check messages, links, numbers and QR codes for scam tricks.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F6F7",
+  "theme_color": "#0B7A75",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}

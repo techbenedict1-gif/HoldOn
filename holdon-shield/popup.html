@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css"><style>body{width:380px;padding:12px;max-height:600px;overflow:auto}</style></head><body>
+<div class="row" style="justify-content:space-between;margin:0"><h1>HoldOn Shield</h1><label class="row" style="margin:0"><input type="checkbox" id="on"> On</label></div>
+<div class="tiles" style="margin-top:8px"><div class="tile"><b id="sB">0</b><span>pages blocked</span></div><div class="tile"><b id="sL">0</b><span>links flagged</span></div><div class="tile"><b id="sD">0</b><span>downloads stopped</span></div><div class="tile"><b id="sF">0</b><span>known threats</span></div></div>
+<div class="tabs"><button class="on" data-t="page">This page</button><button data-t="text">Check text</button><button data-t="ext">Extensions</button><button data-t="set">Settings</button></div>
+<div id="t-page"><div class="card" id="pg">Checking…</div></div>
+<div id="t-text" hidden><textarea id="tx" rows="5" placeholder="Paste a message to check"></textarea><div class="row"><button id="txGo">Check</button></div><div id="txOut"></div></div>
+<div id="t-ext" hidden><p class="hint">Extensions can read what you do on every site. Scan for risky ones.</p><div class="row"><button id="exGo">Scan my extensions</button></div><div id="exOut"></div></div>
+<div id="t-set" hidden><label class="row"><input type="checkbox" id="blk"> Block dangerous pages automatically</label>
+<h2>Threat list</h2><p class="hint" id="fi"></p><div class="row"><button class="g" id="sync">Update now</button></div>
+<h2>My blocklist</h2><div class="row"><input type="text" id="bi" placeholder="bad-site.top" style="flex:1"><button id="ba">Add</button></div><div id="bl"></div>
+<h2>Allowed for now</h2><div class="row"><button class="g" id="clr">Clear temporary allows</button></div></div>
+<script src="engine.js"></script><script src="popup.js"></script></body></html>

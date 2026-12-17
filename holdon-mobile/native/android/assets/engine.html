@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
+<script>var module = { exports: {} };</script>
+<script src="engine.js"></script>
+<script>
+function holdonAnalyze(t){var r=analyzeText(t);return JSON.stringify({score:r.score,lvl:r.lvl,family:r.family?r.family.n:null,verify:r.family?r.family.verify:null,why:r.hits.slice(0,3).map(function(h){return h.r.why})});}
+</script></body></html>

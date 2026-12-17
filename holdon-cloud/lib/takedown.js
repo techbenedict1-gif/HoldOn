@@ -1,0 +1,19 @@
+/* Lawful takedown: find who can actually shut a scam site down (the registrar and the hosting network) and prepare an evidence-backed abuse report.
+   HoldOn prepares reports; a person decides whether to send them. It never attacks, scans aggressively, or contacts the scammers. */
+const E = require('./engine/engine.js');
+const emailOf = ent => { const v = (ent.vcardArray && ent.vcardArray[1]) || []; const e = v.find(x => x[0] === 'email'); return e ? String(e[3]) : null; };
+function abuse(entities = []) { for (const e of entities) { if ((e.roles || []).includes('abuse')) { const m = emailOf(e); if (m) return m; } if (e.entities) { const m = abuse(e.entities); if (m) return m; } } return null; }
+const name = (j, fb) => (j.name || (j.entities || []).map(e => (e.vcardArray && ((e.vcardArray[1] || []).find(x => x[0] === 'fn') || [])[3])).find(Boolean) || fb);
+async function getJson(f, url) { try { const r = await f(url, { headers: { accept: 'application/rdap+json' } }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
+async function buildTakedown(domain, { fetchImpl = globalThis.fetch, evidence = {}, now = Date.now() } = {}) {
+  const host = String(domain).toLowerCase().replace(/^https?:\/\//, '').split('/')[0], reg = E.regDomain(host); const out = { domain: host, targets: [], reports: [], notes: [] };
+  const dj = await getJson(fetchImpl, 'https://rdap.org/domain/' + encodeURIComponent(reg));
+  if (dj) { const email = abuse(dj.entities); const registrar = (dj.entities || []).filter(e => (e.roles || []).includes('registrar')).map(e => (e.vcardArray && ((e.vcardArray[1] || []).find(x => x[0] === 'fn') || [])[3])).find(Boolean) || 'the registrar'; out.targets.push({ role: 'registrar', name: registrar, abuse: email }); out.created = (dj.events || []).find(e => e.eventAction === 'registration') ? (dj.events.find(e => e.eventAction === 'registration').eventDate) : null; } else out.notes.push('Registration data was not available for this domain ending.');
+  let ip = null; try { const r = await fetchImpl('https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(host) + '&type=A', { headers: { accept: 'application/dns-json' } }); const j = await r.json(); ip = ((j.Answer || []).find(a => /^\d+\.\d+\.\d+\.\d+$/.test(a.data)) || {}).data || null; } catch (e) {}
+  if (ip) { const ij = await getJson(fetchImpl, 'https://rdap.org/ip/' + ip); out.ip = ip; if (ij) out.targets.push({ role: 'hosting network', name: name(ij, ij.handle || 'the hosting provider'), abuse: abuse(ij.entities) }); }
+  const when = new Date(now).toISOString(), lines = [evidence.summary || 'This site is being used in a scam.', ...(evidence.reasons || []).map(x => '- ' + x), evidence.reports ? '- Reported by ' + evidence.reports + ' independent people.' : null, evidence.example ? '- Example scam message (personal details removed): "' + String(evidence.example).slice(0, 300) + '"' : null].filter(Boolean).join('\n');
+  for (const t of out.targets) out.reports.push({ to: t.abuse, role: t.role, subject: 'Abuse report: scam / phishing site ' + host, body: `Hello ${t.name} abuse team,\n\nWe are reporting ${host}${out.ip ? ' (IP ' + out.ip + ')' : ''}, which appears to host or support a scam. Observed ${when}.\n\n${lines}\n\nPlease review it under your acceptable-use policy and suspend it if it is confirmed. We can provide more evidence on request.\n\nHoldOn scam-protection team (automated draft, reviewed by a person before sending)` });
+  out.also = [{ name: 'Google Safe Browsing report', url: 'https://safebrowsing.google.com/safebrowsing/report_phish/' }, { name: 'Netcraft takedown report', url: 'https://report.netcraft.com/' }, { name: 'Microsoft unsafe site report', url: 'https://www.microsoft.com/en-us/wdsi/support/report-unsafe-site' }];
+  return out;
+}
+module.exports = { buildTakedown };

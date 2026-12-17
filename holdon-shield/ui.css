@@ -1,0 +1,16 @@
+:root{--bg:#F2F6F7;--card:#fff;--ink:#12202A;--mute:#566872;--line:#D8E1E5;--tide:#0B7A75;--tide-l:#DDF1EF;--amber:#E29A0B;--siren:#CC3326;--siren-l:#FCE4E1;--ok:#1E8E5A}
+@media(prefers-color-scheme:dark){:root{--bg:#0C151B;--card:#141F27;--ink:#E7EFF2;--mute:#9AAEB8;--line:#243541;--tide:#2BB3AB;--tide-l:#12312F;--siren:#F0604F;--siren-l:#3D1B18;--ok:#41C487}}
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:14px}
+h1{font-size:1.4rem}h2{font-size:1rem;margin:14px 0 6px}p{margin:4px 0}.hint{color:var(--mute);font-size:.85rem}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:8px 12px;font-weight:700;background:var(--tide);color:#fff}
+button.g{background:transparent;color:var(--ink);border:1.5px solid var(--line)}button.r{background:var(--siren)}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.tile b{display:block;font-size:1.2rem;color:var(--tide)}.tile span{font-size:.7rem;color:var(--mute)}
+.pill{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:800;font-size:.78rem;color:#fff;background:var(--c,var(--mute))}
+.v0{--c:var(--ok)}.v1{--c:var(--amber)}.v2{--c:#D9661F}.v3{--c:var(--siren)}
+ul{padding-left:18px}li{margin:3px 0}.host{word-break:break-all;font-weight:600}
+.tabs{display:flex;gap:4px;margin:10px 0}.tabs button{flex:1;background:var(--card);color:var(--mute);border:1px solid var(--line)}.tabs button.on{background:var(--tide);color:#fff}
+.bar{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.bar:first-child{border-top:0}

@@ -1,0 +1,26 @@
+[
+ {
+  "examples": 100000,
+  "seconds": 7,
+  "auc": 0.949,
+  "catchAt5pctFalseAlarms": 0.698
+ },
+ {
+  "examples": 400000,
+  "seconds": 23,
+  "auc": 0.9563,
+  "catchAt5pctFalseAlarms": 0.767
+ },
+ {
+  "examples": 1500000,
+  "seconds": 85,
+  "auc": 0.9582,
+  "catchAt5pctFalseAlarms": 0.776
+ },
+ {
+  "examples": 4000000,
+  "seconds": 254,
+  "auc": 0.9594,
+  "catchAt5pctFalseAlarms": 0.793
+ }
+]

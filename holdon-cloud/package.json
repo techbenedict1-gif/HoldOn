@@ -1,0 +1,8 @@
+{
+  "name": "holdon-cloud",
+  "version": "1.0.0",
+  "description": "HoldOn cloud: scam intelligence API, community reputation, emerging-campaign detection, telecom API and usage billing. Zero dependencies.",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js", "test": "node test/test.js", "sync": "node scripts/sync.js" }
+}

@@ -1,0 +1,81 @@
+{
+ "n": 160,
+ "rows": [
+  [
+   "Informal sellers sharing account details",
+   0,
+   0,
+   0.58125
+  ],
+  [
+   "Peer-to-peer crypto traders",
+   0,
+   0,
+   0.00625
+  ],
+  [
+   "Friends and family asking for small help",
+   0,
+   0,
+   0.26875
+  ],
+  [
+   "Nigerian Pidgin speakers",
+   0.0125,
+   0,
+   0
+  ],
+  [
+   "French speakers",
+   0,
+   0,
+   0
+  ],
+  [
+   "Spanish speakers",
+   0,
+   0,
+   0
+  ],
+  [
+   "Swahili speakers",
+   0,
+   0,
+   0
+  ],
+  [
+   "Faith groups and charities",
+   0,
+   0,
+   0
+  ],
+  [
+   "Landlords, lenders and billers",
+   0,
+   0,
+   0
+  ],
+  [
+   "Honest employers and job seekers",
+   0,
+   0,
+   0.125
+  ],
+  [
+   "Genuine customer support",
+   0,
+   0,
+   0.00625
+  ],
+  [
+   "Government, health and safety notices",
+   0,
+   0,
+   0.00625
+  ]
+ ],
+ "worstWarn": 0.0125,
+ "worstBlock": 0,
+ "foreignRecall": 0.225,
+ "date": "2026-11-19"
+}
