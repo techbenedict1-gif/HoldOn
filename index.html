@@ -4,13 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B7A75">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" type="application/manifest+json" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <script>
 window.__holdonInstallPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__holdonInstallPrompt=e});
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+    const upd=w=>w&&w.addEventListener('statechange',()=>{
+      if(w.state==='installed'&&navigator.serviceWorker.controller&&confirm('A new version of HoldOn is ready. Update now?'))w.postMessage({type:'SKIP_WAITING'})
+    });
+    upd(reg.installing);reg.addEventListener('updatefound',()=>upd(reg.installing));
+    let reloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(!reloaded){reloaded=true;location.reload()}
+    });
+  }).catch(()=>{});
+}
 </script>
 <title>HoldOn: pause before you click, pay or reply</title>
 <meta name="description" content="HoldOn checks messages, links and passwords for scam tricks, coaches you through live calls and payments, and helps you recover if it already happened. Works on your device, no account, no keys.">
@@ -1336,10 +1348,6 @@ ib.onclick=async()=>{
 ['visibilitychange','pageshow','focus'].forEach(t=>(t==='visibilitychange'?document:window).addEventListener(t,()=>{if(t!=='visibilitychange'||!document.hidden)checkRelated()}));
 if(window.matchMedia)try{matchMedia('(display-mode: standalone)').addEventListener('change',evalInstall)}catch(e){}
 checkRelated();
-if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').then(reg=>{
-  const upd=w=>w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){if(confirm('A new version of HoldOn is ready. Update now?'))w.postMessage({type:'SKIP_WAITING'})}});
-  upd(reg.installing);reg.addEventListener('updatefound',()=>upd(reg.installing));
-  let r=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!r){r=true;location.reload()}})}).catch(()=>{});
 applyRegion();
 
 /* ---------- start ---------- */

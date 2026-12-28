@@ -10,19 +10,23 @@ test('install state: derived, never persisted', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'); assert.ok(!/localStorage[^;]*install/i.test(html));
   assert.ok(/appinstalled/.test(html) && /beforeinstallprompt/.test(html) && /visibilitychange/.test(html));
   assert.ok(html.slice(0, html.indexOf('</head>')).includes("window.__holdonInstallPrompt=e"));
+  assert.ok(/rel="manifest" type="application\/manifest\+json" href="manifest\.json"/.test(html));
+  assert.ok(html.slice(0, html.indexOf('</head>')).includes("register('sw.js',{updateViaCache:'none'})"));
   assert.ok(/await promptEvent\.prompt\(\)/.test(html) && /choice\.outcome==='accepted'/.test(html));
-  assert.ok(/id="installBtn"/.test(html) && /navigator\.serviceWorker\.register\('sw\.js'\)/.test(html));
+  assert.ok(/id="installBtn"/.test(html));
 });
 test('manifest valid and icons exist', () => {
-  const m = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
+  const m = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
   assert.equal(m.display, 'standalone'); assert.equal(m.orientation, 'portrait'); assert.ok(m.shortcuts.length >= 2);
-  const manifestUrl = new URL('https://holdon.example/HoldOn/manifest.webmanifest');
+  assert.equal(m.prefer_related_applications, false);
+  const manifestUrl = new URL('https://holdon.example/HoldOn/manifest.json');
   assert.ok(new URL(m.start_url, manifestUrl).pathname.startsWith(new URL(m.scope, manifestUrl).pathname));
   for (const i of m.icons) assert.ok(fs.existsSync(path.join(root, i.src)), i.src);
   assert.ok(m.icons.some(i => i.purpose === 'maskable' && i.sizes === '512x512') && m.icons.some(i => i.sizes === '192x192'));
 });
 test('service worker never caches API/authenticated responses', () => {
   const src = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'); const self = { addEventListener() {}, location: { origin: 'https://h.test' } };
+  assert.match(src, /holdon-v4/); assert.match(src, /manifest\.json/);
   const fn = new Function('self', 'caches', 'location', 'URL', src + '\nreturn cacheable;')(self, {}, { origin: 'https://h.test' }, URL);
   const req = (url, h = {}) => ({ method: 'GET', url, headers: { has: k => k in h } });
   assert.equal(fn(req('https://h.test/v1/cases'), new URL('https://h.test/v1/cases')), false);

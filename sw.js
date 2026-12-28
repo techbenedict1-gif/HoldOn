@@ -1,6 +1,6 @@
 /* HoldOn service worker. Shell caching only; never caches API or authenticated responses. */
-const V = 'holdon-v3';
-const SHELL = ['./', './index.html', './offline.html', './install-state.js', './manifest.webmanifest', './icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
+const V = 'holdon-v4';
+const SHELL = ['./', './index.html', './offline.html', './install-state.js', './manifest.json', './icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL))); /* no auto skipWaiting: page asks via SKIP_WAITING so updates are user-visible */ });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('holdon-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
