@@ -9,6 +9,7 @@ test('install state: derived, never persisted', () => {
   assert.equal(I.compute({ standalone: false, hasPrompt: false }).showButton, true); // reappears after uninstall
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'); assert.ok(!/localStorage[^;]*install/i.test(html));
   assert.ok(/appinstalled/.test(html) && /beforeinstallprompt/.test(html) && /visibilitychange/.test(html));
+  assert.ok(html.slice(0, html.indexOf('</head>')).includes("window.__holdonInstallPrompt=e"));
   assert.ok(/await promptEvent\.prompt\(\)/.test(html) && /choice\.outcome==='accepted'/.test(html));
   assert.ok(/id="installBtn"/.test(html) && /navigator\.serviceWorker\.register\('sw\.js'\)/.test(html));
 });

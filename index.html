@@ -8,6 +8,10 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
+<script>
+window.__holdonInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__holdonInstallPrompt=e});
+</script>
 <title>HoldOn: pause before you click, pay or reply</title>
 <meta name="description" content="HoldOn checks messages, links and passwords for scam tricks, coaches you through live calls and payments, and helps you recover if it already happened. Works on your device, no account, no keys.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1309,7 +1313,7 @@ $('#shContacts').innerHTML=contactsForm();bindContacts($('#shContacts'));
 if(location.hash==='#help')openHelp({src:'top'});
 
 /* ---- install + offline ---- */
-let dip=null,relInst=false,installedThisSession=false;const ib=$('#installBtn'),HI=window.HoldOnInstall;
+let dip=window.__holdonInstallPrompt||null,relInst=false,installedThisSession=false;const ib=$('#installBtn'),HI=window.HoldOnInstall;
 const ping=ev=>{try{navigator.sendBeacon&&window.HOLDON_CLOUD&&navigator.sendBeacon(window.HOLDON_CLOUD+'/v1/pwa/event',new Blob([JSON.stringify({event:ev})],{type:'application/json'}))}catch(e){}};
 let shown=false;
 function evalInstall(){
