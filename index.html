@@ -1309,21 +1309,25 @@ $('#shContacts').innerHTML=contactsForm();bindContacts($('#shContacts'));
 if(location.hash==='#help')openHelp({src:'top'});
 
 /* ---- install + offline ---- */
-let dip=null,relInst=false;const ib=$('#installBtn'),HI=window.HoldOnInstall;
+let dip=null,relInst=false,installedThisSession=false;const ib=$('#installBtn'),HI=window.HoldOnInstall;
 const ping=ev=>{try{navigator.sendBeacon&&window.HOLDON_CLOUD&&navigator.sendBeacon(window.HOLDON_CLOUD+'/v1/pwa/event',new Blob([JSON.stringify({event:ev})],{type:'application/json'}))}catch(e){}};
 let shown=false;
 function evalInstall(){
-  const st=HI.compute({standalone:HI.isStandalone(window),hasPrompt:!!dip,relatedInstalled:relInst,ua:navigator.userAgent});
+  const st=HI.compute({standalone:HI.isStandalone(window),hasPrompt:!!dip,relatedInstalled:relInst||installedThisSession,ua:navigator.userAgent});
   ib.hidden=!st.showButton;ib.dataset.state=st.state;ib.title=st.instructions||'';
   if(st.showButton&&!shown){shown=true;ping('button_displayed')}
   return st}
 async function checkRelated(){relInst=false;try{if(navigator.getInstalledRelatedApps){const a=await navigator.getInstalledRelatedApps();relInst=a.length>0}}catch(e){}evalInstall()}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;evalInstall()});
-window.addEventListener('appinstalled',()=>{dip=null;ping('installed');evalInstall()});
+window.addEventListener('appinstalled',()=>{dip=null;installedThisSession=true;ping('installed');evalInstall()});
 ib.textContent='Install HoldOn';
 ib.onclick=async()=>{
-  if(dip){ping('prompt_requested');dip.prompt();let c=null;try{c=await dip.userChoice}catch(e){}
-    ping(c&&c.outcome==='accepted'?'accepted':'dismissed');dip=null;evalInstall();return}
+  if(dip){
+    const promptEvent=dip;dip=null;ping('prompt_requested');
+    try{await promptEvent.prompt();const choice=await promptEvent.userChoice;
+      ping(choice&&choice.outcome==='accepted'?'accepted':'dismissed')}
+    catch(e){ping('prompt_failed');alert('Install HoldOn\n\n'+(HI.HOW[HI.browserKind(navigator.userAgent)]||HI.HOW.other))}
+    evalInstall();return}
   const st=evalInstall();if(st.instructions)alert('Install HoldOn\n\n'+st.instructions)};
 ['visibilitychange','pageshow','focus'].forEach(t=>(t==='visibilitychange'?document:window).addEventListener(t,()=>{if(t!=='visibilitychange'||!document.hidden)checkRelated()}));
 if(window.matchMedia)try{matchMedia('(display-mode: standalone)').addEventListener('change',evalInstall)}catch(e){}

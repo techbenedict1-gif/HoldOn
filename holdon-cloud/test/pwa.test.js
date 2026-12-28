@@ -9,10 +9,14 @@ test('install state: derived, never persisted', () => {
   assert.equal(I.compute({ standalone: false, hasPrompt: false }).showButton, true); // reappears after uninstall
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'); assert.ok(!/localStorage[^;]*install/i.test(html));
   assert.ok(/appinstalled/.test(html) && /beforeinstallprompt/.test(html) && /visibilitychange/.test(html));
+  assert.ok(/await promptEvent\.prompt\(\)/.test(html) && /choice\.outcome==='accepted'/.test(html));
+  assert.ok(/id="installBtn"/.test(html) && /navigator\.serviceWorker\.register\('sw\.js'\)/.test(html));
 });
 test('manifest valid and icons exist', () => {
   const m = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
   assert.equal(m.display, 'standalone'); assert.equal(m.orientation, 'portrait'); assert.ok(m.shortcuts.length >= 2);
+  const manifestUrl = new URL('https://holdon.example/HoldOn/manifest.webmanifest');
+  assert.ok(new URL(m.start_url, manifestUrl).pathname.startsWith(new URL(m.scope, manifestUrl).pathname));
   for (const i of m.icons) assert.ok(fs.existsSync(path.join(root, i.src)), i.src);
   assert.ok(m.icons.some(i => i.purpose === 'maskable' && i.sizes === '512x512') && m.icons.some(i => i.sizes === '192x192'));
 });
