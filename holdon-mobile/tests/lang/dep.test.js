@@ -1,0 +1,8 @@
+const test = require('node:test'), assert = require('node:assert');
+const L = require('../../overlay/src/lib/lang'), D = require('../../overlay/src/lib/lang/dep');
+const P = s => { const t = L.syntax.tagUD(s); return D.parse(t.map(x => x.t), t.map(x => x.ud)); };
+test('subject/object/aux/negation attach to the verb', () => { const p = P('The company did not approve the transaction.'); const by = w => p.find(x => x.form === w); assert.equal(by('company').deprel, 'nsubj'); assert.equal(by('transaction').deprel, 'obj'); assert.equal(by('not').head, by('approve').i); assert.equal(by('approve').deprel, 'root'); });
+test('every token has a head and the tree has one root', () => { const p = P('Someone asked me to send my OTP.'); assert.equal(p.filter(x => x.head === 0).length, 1); assert.ok(p.every(x => x.deprel)); });
+test('proximity is not meaning: object is the noun attached by the parse, not the nearest noun', () => { const p = P('The agent in the bank sent the money to Peter.'); const by = w => p.find(x => x.form === w); assert.equal(by('agent').deprel, 'nsubj'); assert.equal(by('money').deprel, 'obj'); });
+test('empty input does not throw', () => { assert.deepEqual(D.parse([], []), []); });
+test('capability report probes real modules and lists unavailable ones honestly', () => { const c = L.capabilities(); const by = id => c.find(x => x.id === id); assert.equal(by('dependency_parsing').status, 'OPERATIONAL'); assert.equal(by('trained_nli').status, 'UNAVAILABLE'); assert.equal(by('semantic_role_labelling').status, 'UNAVAILABLE'); assert.ok(c.every(x => x.status !== 'OPERATIONAL' || x.kind)); });

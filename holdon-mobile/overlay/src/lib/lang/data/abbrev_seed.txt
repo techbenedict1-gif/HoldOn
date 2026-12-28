@@ -1,0 +1,407 @@
+# abbr|expansion|domain|cue words that make this reading likely (comma separated)|prior 0-1
+otp|one time password|bank|code,sms,verify,secure,share,bank,sent,expire|0.97
+pin|personal identification number|bank|card,atm,enter,secret,digit,share|0.9
+pin|pinned|gen|message,chat,post,top|0.1
+bvn|bank verification number|bank|bank,verify,link,details,account|1
+nin|national identification number|gov|nimc,slip,link,sim,register,identity|1
+atm|automated teller machine|bank|card,cash,withdraw,machine,pin|1
+pos|point of sale|bank|terminal,agent,payment,swipe,merchant,transaction|0.8
+pos|position|gen|job,role,hold,short|0.2
+ussd|unstructured supplementary service data|telco|dial,code,star,hash,short|1
+nip|nibss instant payment|bank|transfer,instant,fund,payment|0.9
+nibss|nigeria inter-bank settlement system|bank|bank,transfer,payment|1
+cbn|central bank of nigeria|gov|bank,regulator,naira,policy,circular|1
+efcc|economic and financial crimes commission|gov|arrest,fraud,crime,petition,invite|1
+icpc|independent corrupt practices commission|gov|corruption,petition|1
+nimc|national identity management commission|gov|nin,slip,identity|1
+firs|federal inland revenue service|gov|tax,tin,remittance|1
+frsc|federal road safety corps|gov|driver,licence,road,plate|1
+ndlea|national drug law enforcement agency|gov|drug,arrest|1
+ncc|nigerian communications commission|gov|telecom,network,sim|0.9
+nafdac|national agency for food and drug administration and control|gov|drug,food,product,registration|1
+jamb|joint admissions and matriculation board|edu|exam,utme,result,admission,score|1
+waec|west african examinations council|edu|exam,result,ssce,score|1
+neco|national examinations council|edu|exam,result,ssce|1
+nysc|national youth service corps|edu|corper,camp,service,posting|1
+nnpc|nigerian national petroleum company|gov|oil,petrol,filling|1
+cac|corporate affairs commission|gov|business,registration,company|1
+kyc|know your customer|bank|verify,identity,account,update,tier|1
+aml|anti money laundering|fin|compliance,bank,transaction|1
+tin|tax identification number|gov|tax,firs,business|0.9
+acct|account|txt|bank,number,send,transfer,details|1
+acc|account|txt|bank,number,send,transfer,details|0.7
+a/c|account|txt|bank,number|1
+acc|accident|gen|road,hospital|0.1
+bal|balance|bank|account,available,ledger,your|1
+bals|balance|txt|account|0.8
+cr|credit|bank|ngn,account,alert,amount|0.9
+dr|debit|bank|ngn,account,alert,amount|0.9
+dr|doctor|med|hospital,clinic,see,appointment|0.7
+dr|drive|gen|road,street|0.1
+txn|transaction|bank|ref,amount,id,successful|1
+trx|transaction|bank|ref,amount,id|0.9
+tnx|thanks|txt|you,so,much|0.9
+thnx|thanks|txt|you,so,much|1
+thx|thanks|txt|you,so,much|1
+tks|thanks|txt|you|0.8
+ty|thank you|txt|so,much,very|0.9
+tyvm|thank you very much|txt|so|1
+pls|please|txt|send,call,help,confirm,reply|1
+plz|please|txt|send,call,help,confirm,reply|1
+plss|please|txt|send,call,help|1
+u|you|txt|are,r,can,have,send|1
+ur|your|txt|account,number,details,name,phone|0.7
+ur|you are|txt|going,not,so,welcome|0.3
+r|are|txt|u,you,we,they|0.9
+ru|are you|txt|there,ok,coming|0.8
+b4|before|txt|go,you,send,now,i|1
+2day|today|txt|come,see,send|1
+2moro|tomorrow|txt|come,see,send|1
+2morrow|tomorrow|txt|come,see,send|1
+tmrw|tomorrow|txt|come,see,send,call|1
+tmr|tomorrow|txt|come,see,send,call|0.9
+tom|tomorrow|txt|call,come,see|0.5
+tonite|tonight|txt|come,see,call|1
+2nite|tonight|txt|come,see,call|1
+gr8|great|txt|job,news,day|1
+l8r|later|txt|see,talk,call|1
+l8|late|txt|am,be,running|0.8
+w/|with|txt|account,details,me,you|1
+w/o|without|txt|account,details,me,you,code|1
+wid|with|txt|me,you,u|0.9
+wit|with|txt|me,you,u|0.9
+bcos|because|txt|i,it,of|1
+cos|because|txt|i,it,of|0.9
+coz|because|txt|i,it,of|1
+cuz|because|txt|i,it,of|1
+bcuz|because|txt|i,it,of|1
+abt|about|txt|it,this,that|0.9
+btw|by the way|txt|also,did,just|1
+fyi|for your information|txt|just,please,note|1
+asap|as soon as possible|gen|please,send,reply,call,urgent|1
+imo|in my opinion|txt|think,i,this|0.95
+imho|in my humble opinion|txt|think,i,this|1
+idk|i do not know|txt|what,why,how|1
+idc|i do not care|txt|about|1
+tbh|to be honest|txt|i,this,it|1
+ngl|not gonna lie|txt|i,this,it|1
+irl|in real life|txt|meet,see|1
+omw|on my way|txt|to,coming,now|1
+brb|be right back|txt|wait,minute|1
+lol|laughing out loud|txt|that,funny|1
+lmao|laughing my ass off|txt|that,funny|1
+rofl|rolling on the floor laughing|txt|funny|1
+smh|shaking my head|txt|this,really|1
+ikr|i know right|txt|so|1
+np|no problem|txt|thanks,it|0.9
+nvm|never mind|txt|forget,it|1
+nb|note well|gen|please,note,important|0.9
+ps|postscript|gen|letter,note|0.6
+ps|playstation|tech|game,console|0.1
+dm|direct message|txt|me,send,twitter,instagram,slide|0.9
+dm|decimetre|gen|length|0.02
+pm|private message|txt|me,send,chat,forum|0.35
+pm|afternoon|gen|am,at,time,clock,tomorrow,today,monday|0.45
+pm|prime minister|gov|minister,government,country,election|0.1
+pm|project manager|work|project,team,sprint|0.1
+am|morning|gen|pm,at,time,clock,tomorrow|0.9
+hr|human resources|work|department,manager,office,interview,recruit|0.7
+hr|hour|gen|within,every,per|0.3
+hrs|hours|gen|within,every,per,24,48|1
+hrs|human resources|work|department|0.1
+min|minute|gen|within,every,per|0.5
+mins|minutes|gen|within,every,per,few|1
+sec|second|gen|wait,just|0.5
+sec|securities and exchange commission|fin|investment,regulator,register|0.3
+secs|seconds|gen|wait,just|1
+msg|message|txt|send,sent,text|1
+txt|text|txt|me,send,message|1
+rply|reply|txt|me,back|1
+rep|representative|work|customer,sales,support|0.4
+mgr|manager|work|bank,account,office|1
+mgt|management|work|company|1
+dept|department|work|office,bank,security|1
+ofc|office|work|come,at|0.7
+ofc|of course|txt|yes,sure|0.3
+govt|government|gov|federal,state,policy|1
+gov|government|gov|federal,state,nigeria|0.7
+org|organisation|gen|non,profit,charity|0.8
+co|company|fin|ltd,limited,business|0.6
+ltd|limited|fin|company,nigeria,business|1
+plc|public limited company|fin|bank,nigeria,company,shares|1
+inc|incorporated|fin|company,usa,business|1
+corp|corporation|fin|company,business|1
+rc|registration number|gov|cac,company,business|0.8
+tel|telephone|gen|number,contact|1
+ph|phone|gen|number,call|0.5
+no|number|gen|account,phone,ref,tel,serial,card|0.35
+nos|numbers|gen|account,phone,ref,tel|0.8
+ref|reference|bank|number,transaction,id,quote,txn|0.9
+amt|amount|bank|transfer,paid,total,pay|1
+amnt|amount|bank|transfer,paid,total,pay|1
+pymt|payment|bank|made,received,due|1
+pmt|payment|bank|made,received,due|1
+pd|paid|bank|received,amount,invoice|0.6
+inv|invoice|fin|payment,due,client|0.7
+rcpt|receipt|fin|payment,attached|1
+stmt|statement|bank|account,bank|1
+trf|transfer|bank|ngn,from,to,nip,ref|1
+tfr|transfer|bank|ngn,from,to|1
+wd|withdrawal|bank|atm,cash,pos|0.7
+dep|deposit|bank|cash,cheque,account|0.7
+fx|foreign exchange|fin|rate,dollar,naira,exchange|1
+ngn|nigerian naira|fin|amount,balance,debit,credit|1
+usd|us dollar|fin|amount,rate,exchange|1
+gbp|british pound|fin|amount,rate,exchange|1
+eur|euro|fin|amount,rate,exchange|1
+n|naira|fin|amount,pay,send,cost,price,thousand,balance|0.7
+k|thousand|fin|naira,send,pay,money,amount,cost,price|0.9
+m|million|fin|naira,dollars,amount|0.4
+bn|billion|fin|naira,dollars,amount|0.9
+roi|return on investment|fin|invest,profit,plan,returns|1
+apr|annual percentage rate|fin|loan,interest,credit|0.8
+apr|april|gen|date,month,on|0.2
+emi|equated monthly instalment|fin|loan,repay,monthly|0.8
+ipo|initial public offering|fin|shares,stock,company|1
+etf|exchange traded fund|fin|invest,stock|1
+nav|net asset value|fin|fund,unit,invest|0.9
+vat|value added tax|fin|invoice,tax,price|1
+wht|withholding tax|fin|tax,invoice,payment|1
+paye|pay as you earn|fin|tax,salary,employee|1
+kyb|know your business|fin|verify,business|1
+tat|turnaround time|work|days,process,request|0.8
+sla|service level agreement|work|support,contract,service|1
+cv|curriculum vitae|work|send,job,resume,application,interview|1
+cv|cardiovascular|med|heart,disease|0.05
+jd|job description|work|role,position,details|0.8
+ceo|chief executive officer|work|company,boss,director|1
+cfo|chief financial officer|work|company,finance|1
+md|managing director|work|company,boss,director|0.7
+md|doctor of medicine|med|dr,hospital|0.2
+gm|general manager|work|company,office|0.4
+gm|good morning|txt|all,everyone,fam,sir,ma|0.6
+gn|good night|txt|all,sleep,dear|0.9
+gd|good|txt|morning,day,night|0.6
+gdm|good morning|txt|sir,ma,all|0.9
+gdn|good night|txt|sir,ma,all|0.9
+ga|good afternoon|txt|sir,ma|0.3
+bday|birthday|txt|happy,your,party|1
+hbd|happy birthday|txt|you,dear|1
+hny|happy new year|txt|all,you|1
+xmas|christmas|gen|festive,gift,season|1
+ntl|national|gen|bank,id|0.3
+ok|okay|txt|sure,fine,alright|1
+k|okay|txt|fine,alright,sure|0.1
+okk|okay|txt|sure,fine|1
+yh|yeah|txt|sure,right,ok|0.9
+yea|yeah|txt|sure,right,ok|1
+nah|no|txt|not,never|1
+wat|what|txt|is,are,do,time|1
+wot|what|txt|is,are,do,time|1
+wen|when|txt|is,are,do,will|1
+whn|when|txt|is,are,do,will|1
+hw|how|txt|are,is,much,do|1
+hv|have|txt|you,u,we,i|1
+hav|have|txt|you,u,we,i|1
+dat|that|txt|is,one,i,was|1
+dis|this|txt|is,one,i,was|0.9
+dem|them|txt|they,tell,give|0.5
+wat's|what is|txt|up,the|1
+whatsapp|whatsapp messenger|tech|chat,message,number,group|1
+wa|whatsapp|txt|message,chat,me,number,contact|0.8
+tg|telegram|txt|join,channel,message|0.8
+ig|instagram|txt|page,follow,dm|0.8
+fb|facebook|txt|page,post,account|0.9
+yt|youtube|txt|video,channel|0.9
+tt|tiktok|txt|video,account|0.6
+sms|short message service|telco|text,message,sent|1
+mms|multimedia messaging service|telco|picture,message|1
+sim|subscriber identity module|telco|card,register,network,swap,line|1
+imei|international mobile equipment identity|telco|phone,device,lost,block|1
+mtn|mtn nigeria|telco|network,data,airtime,line,sim|0.95
+glo|globacom|telco|network,data,airtime,line,sim|0.8
+airtel|airtel nigeria|telco|network,data,airtime,line,sim|0.95
+9mobile|9mobile nigeria|telco|network,data,airtime,line,sim|1
+gb|gigabyte|telco|data,plan,bundle,mb|0.9
+mb|megabyte|telco|data,plan,bundle,gb|0.9
+kb|kilobyte|telco|data,file|0.9
+mbps|megabits per second|telco|speed,internet,network|1
+isp|internet service provider|tech|internet,wifi,network|1
+wifi|wireless internet|tech|password,network,connect|1
+vpn|virtual private network|tech|connect,secure,server,network|1
+url|web address|tech|link,website,click,page|1
+http|hypertext transfer protocol|tech|link,website,url|1
+https|secure hypertext transfer protocol|tech|link,website,url|1
+www|world wide web|tech|link,website,url|1
+tld|top level domain|tech|domain,website|1
+dns|domain name system|tech|domain,website,network|1
+ip|internet protocol address|tech|address,network,server,block|0.5
+ip|intellectual property|legal|rights,patent,copyright|0.3
+ip|in patient|med|hospital|0.05
+ui|user interface|tech|app,design|1
+ux|user experience|tech|app,design|1
+os|operating system|tech|windows,android,phone,update|0.9
+apk|android package|tech|install,download,app,file|1
+app|application|tech|download,install,phone,mobile|1
+sw|software|tech|install,update|0.5
+hw|hardware|tech|device|0.1
+pc|personal computer|tech|laptop,windows|0.8
+pc|piece|gen|number|0.1
+usb|universal serial bus|tech|drive,cable,device|1
+pdf|portable document format|tech|file,attached,document,download|1
+doc|document|tech|file,attached,word,open|0.9
+doc|doctor|med|hospital,see|0.1
+docx|word document|tech|file,attached,open|1
+xls|excel spreadsheet|tech|file,attached,open|1
+zip|compressed archive|tech|file,attached,open,download|1
+exe|executable program|tech|file,download,run,open|1
+2fa|two factor authentication|tech|login,code,secure,enable|1
+mfa|multi factor authentication|tech|login,code,secure,enable|1
+sso|single sign on|tech|login,company|1
+ai|artificial intelligence|tech|model,tool,chat|0.9
+api|application programming interface|tech|developer,key,integration|1
+sdk|software development kit|tech|developer,app|1
+qr|quick response code|tech|scan,code,pay|1
+nft|non fungible token|crypto|token,mint,wallet,collection|1
+btc|bitcoin|crypto|wallet,send,address,buy,trade|1
+eth|ethereum|crypto|wallet,send,address,buy,trade|0.9
+usdt|tether|crypto|wallet,send,address,buy,trade|1
+bnb|binance coin|crypto|wallet,send,trade,binance|1
+dex|decentralised exchange|crypto|swap,trade,wallet|1
+defi|decentralised finance|crypto|yield,staking,wallet|1
+hodl|hold on for dear life|crypto|coin,buy,price|1
+ico|initial coin offering|crypto|token,invest|0.9
+p2p|peer to peer|crypto|trade,buy,sell,binance,transfer|1
+tx|transaction|crypto|hash,wallet,blockchain,confirmed|0.7
+rbc|red blood cells|med|blood,count,test|0.8
+bp|blood pressure|med|high,low,check,hospital|0.9
+bmi|body mass index|med|weight,health|1
+icu|intensive care unit|med|hospital,patient,admitted|1
+er|emergency room|med|hospital,patient,accident|0.6
+er|emergency|gen|hospital|0.1
+opd|outpatient department|med|hospital,clinic,visit|1
+rx|prescription|med|drug,pharmacy,doctor|1
+bid|twice a day|med|drug,take,tablet|0.4
+bid|offer price|fin|auction,tender|0.5
+prn|as needed|med|drug,take|1
+od|once daily|med|drug,take|0.5
+od|overdose|med|drug,hospital|0.2
+tds|three times daily|med|drug,take,tablet|1
+hiv|human immunodeficiency virus|med|test,status,clinic|1
+tb|tuberculosis|med|cough,clinic|0.9
+std|sexually transmitted disease|med|test,clinic|0.7
+std|standard|gen|class,rate|0.3
+covid|coronavirus disease|med|vaccine,test,virus|1
+ct|computed tomography|med|scan,hospital|0.8
+mri|magnetic resonance imaging|med|scan,hospital|1
+ecg|electrocardiogram|med|heart,test|1
+gp|general practitioner|med|doctor,clinic|0.6
+gp|grade point|edu|school,result|0.1
+cgpa|cumulative grade point average|edu|school,result,university|1
+gpa|grade point average|edu|school,result,university|1
+sss|senior secondary school|edu|class,school,exam|0.8
+jss|junior secondary school|edu|class,school,exam|1
+ssce|senior school certificate examination|edu|exam,result,waec|1
+utme|unified tertiary matriculation examination|edu|jamb,exam,score|1
+hnd|higher national diploma|edu|polytechnic,degree|1
+ond|ordinary national diploma|edu|polytechnic,diploma|0.9
+bsc|bachelor of science|edu|degree,university|1
+msc|master of science|edu|degree,university|1
+phd|doctor of philosophy|edu|degree,research|1
+mba|master of business administration|edu|degree,school|1
+uni|university|edu|school,lecture,campus|0.9
+prof|professor|edu|university,lecture|0.9
+lect|lecture|edu|class,university|0.8
+sch|school|edu|fees,class|0.9
+assg|assignment|edu|submit,school|1
+exam|examination|edu|school,result|1
+fees|school fees|edu|pay,school,tuition|0.3
+ngr|nigeria|gen|country,naira|0.7
+lag|lagos|gen|city,state|0.4
+abj|abuja|gen|city,fct|0.9
+ph|port harcourt|gen|city,rivers|0.3
+fct|federal capital territory|gen|abuja,city|1
+usa|united states of america|gen|country,visa|1
+uk|united kingdom|gen|country,visa,london|1
+uae|united arab emirates|gen|dubai,country,visa|1
+dubai|dubai uae|gen|country,visa|0.1
+ni|nigeria|gen|country|0.1
+abeg|please|pcm|help,send,make,no|1
+wahala|trouble|pcm|dey,no,see,get|1
+sabi|know|pcm|you,dey,i,how|1
+oga|boss|pcm|sir,my,na,abeg|1
+dey|is or be|pcm|i,you,e,we,dem,here,there|1
+dem|they or them|pcm|dey,go,don,say,give|0.9
+wetin|what|pcm|dey,be,happen,you,na|1
+wey|that or which|pcm|dey,you,i,na|1
+na|it is|pcm|be,the,me,you,dem,so|0.9
+nau|now|pcm|e,so,oh|0.8
+sef|even|pcm|you,i,e,na|1
+oya|come on or lets go|pcm|go,come,make|1
+chop|eat or spend|pcm|money,food,fund|1
+japa|emigrate|pcm|go,abroad,leave|1
+yab|mock|pcm|dem,you|0.9
+gist|chat or news|pcm|me,dey,make,wetin|1
+jare|please or indeed|pcm|you,leave,na,abeg|1
+sha|anyway|pcm|na,you,i,e|1
+shey|is it|pcm|you,e,na,dem,wey|1
+abi|right or isn't it|pcm|you,na,e,dem,wetin|1
+biko|please|ig|help,send,come,make|1
+nna|father or dear|ig|my,oh,biko|0.8
+daalu|thank you|ig|nne,nna,so,much|1
+nne|mother or dear|ig|my,oh|0.9
+ndewo|hello|ig|nne,nna|1
+sannu|hello|ha|da,aiki,yau|1
+nagode|thank you|ha|sosai,yau|1
+bawo|how|yo|ni,ṣe,o|0.9
+ẹ|you or please|yo|jowo,ku,se|0.3
+jowo|please|yo|e,sir,ma|1
+eku|greeting|yo|ise,aaro,ale|1
+ehn|really|pcm|na,you,dem,wetin|0.9
+omo|child or man|pcm|e,dey,na,you,see,this|0.9
+eh|hey|txt|you,dear,wait|0.5
+ooo|emphasis|pcm|na,dey,abeg|0.9
+o|emphasis|pcm|na,abeg,dey,sha|0.3
+kudi|money|ha|naira,biya,turo|1
+ego|money|ig|naira,ezi,ziga|1
+owo|money|yo|naira,san,fi|1
+sallah|eid celebration|gen|eid,festival,greetings|1
+ig|igbo|gen|language,people,tribe|0.05
+eg|for example|gen|such,like|0.8
+ie|that is|gen|such,meaning|0.9
+etc|and so on|gen|list,more|1
+vs|versus|gen|compare,against|1
+re|regarding|gen|subject,email,message|0.7
+fwd|forward|gen|email,message,send|1
+cc|carbon copy|gen|email,send|0.8
+bcc|blind carbon copy|gen|email,send|1
+attn|attention|gen|letter,email,manager|1
+enc|enclosed|gen|letter,email,attached|0.7
+pp|pages|gen|document|0.2
+dob|date of birth|bank|form,details,verify,account|1
+dl|driver's licence|gov|card,renewal,frsc|0.4
+dl|download|tech|file,link,app|0.4
+id|identification|gov|card,verify,photo,national|0.9
+id|identifier|tech|user,reference,transaction|0.3
+tbc|to be confirmed|gen|date,time,venue|1
+tba|to be announced|gen|date,time,venue|1
+eta|estimated time of arrival|gen|delivery,arrive,time|1
+eod|end of day|work|today,send,report|1
+cob|close of business|work|today,send,report|1
+wfh|work from home|work|today,remote,office|1
+ooo|out of office|work|email,leave,away|0.1
+pto|paid time off|work|leave,holiday|1
+q1|first quarter|fin|report,sales,year|1
+fy|financial year|fin|report,tax,budget|0.9
+ytd|year to date|fin|report,sales,total|1
+ngo|non governmental organisation|gen|charity,donor,aid|1
+un|united nations|gen|aid,organisation,agency|0.8
+who|world health organization|med|health,pandemic,vaccine|0.3
+imf|international monetary fund|fin|loan,economy,country|1
+wb|world bank|fin|loan,economy,country|0.8
+ecowas|economic community of west african states|gen|region,west,africa|1
+au|african union|gen|region,africa|0.7
+nafta|north american free trade agreement|fin|trade|1
+sme|small and medium enterprise|fin|business,loan,grant|1
+msme|micro small and medium enterprise|fin|business,loan,grant|1
+bn|billion|fin|naira,dollars|0.9

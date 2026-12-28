@@ -1,0 +1,45 @@
+{
+ "sealed": {
+  "n": 182,
+  "truth": "91 scam",
+  "v1_alarms": 72,
+  "unified_alarms": 72,
+  "downgraded": 0
+ },
+ "dev": {
+  "n": 178,
+  "truth": "89 scam",
+  "v1_alarms": 67,
+  "unified_alarms": 66,
+  "downgraded": 1
+ },
+ "real_ham_heldout": {
+  "n": 655,
+  "truth": "all legit",
+  "v1_alarms": 92,
+  "unified_alarms": 20,
+  "downgraded": 72
+ },
+ "real_scam_heldout": {
+  "n": 298,
+  "truth": "all scam",
+  "v1_alarms": 270,
+  "unified_alarms": 270,
+  "downgraded": 0
+ },
+ "sealed_detail": {
+  "recall_v1": 0.78,
+  "recall_unified": 0.78,
+  "fa_v1": 1,
+  "fa_unified": 1,
+  "legit": 91
+ },
+ "dev_detail": {
+  "recall_v1": 0.719,
+  "recall_unified": 0.719,
+  "fa_v1": 3,
+  "fa_unified": 2,
+  "legit": 89
+ },
+ "mean_ms_per_message": 7.02
+}

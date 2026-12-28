@@ -1,0 +1,266 @@
+{
+ "trained_on": {
+  "rows": 1609,
+  "scam": 806,
+  "legit": 803,
+  "files": [
+   "data/train/en_pcm.jsonl",
+   "data/train/ng.jsonl",
+   "data/train/round2.jsonl",
+   "data/train/round3.jsonl"
+  ]
+ },
+ "C": 0.1,
+ "threshold_chosen_on_dev": 0.5,
+ "dev": {
+  "auc": 0.9097,
+  "pr_auc": 0.9088,
+  "ece": 0.1063,
+  "at_threshold": {
+   "threshold": 0.5,
+   "precision": 0.769,
+   "recall": 0.899,
+   "f1": 0.829,
+   "fpr": 0.27,
+   "fnr": 0.101,
+   "tp": 80,
+   "fp": 24,
+   "fn": 9,
+   "tn": 65
+  },
+  "at_0_5": {
+   "threshold": 0.5,
+   "precision": 0.769,
+   "recall": 0.899,
+   "f1": 0.829,
+   "fpr": 0.27,
+   "fnr": 0.101,
+   "tp": 80,
+   "fp": 24,
+   "fn": 9,
+   "tn": 65
+  }
+ },
+ "sealed": {
+  "auc": 0.9153,
+  "pr_auc": 0.9094,
+  "ece": 0.1329,
+  "at_threshold": {
+   "threshold": 0.5,
+   "precision": 0.757,
+   "recall": 0.956,
+   "f1": 0.845,
+   "fpr": 0.308,
+   "fnr": 0.044,
+   "tp": 87,
+   "fp": 28,
+   "fn": 4,
+   "tn": 63
+  },
+  "at_0_5": {
+   "threshold": 0.5,
+   "precision": 0.757,
+   "recall": 0.956,
+   "f1": 0.845,
+   "fpr": 0.308,
+   "fnr": 0.044,
+   "tp": 87,
+   "fp": 28,
+   "fn": 4,
+   "tn": 63
+  }
+ },
+ "sealed_per_language": {
+  "en": {
+   "threshold": 0.5,
+   "precision": 0.672,
+   "recall": 0.956,
+   "f1": 0.789,
+   "fpr": 0.467,
+   "fnr": 0.044,
+   "tp": 43,
+   "fp": 21,
+   "fn": 2,
+   "tn": 24,
+   "n": 90
+  },
+  "ha": {
+   "threshold": 0.5,
+   "precision": 1.0,
+   "recall": 0.714,
+   "f1": 0.833,
+   "fpr": 0.0,
+   "fnr": 0.286,
+   "tp": 5,
+   "fp": 0,
+   "fn": 2,
+   "tn": 7,
+   "n": 14
+  },
+  "ig": {
+   "threshold": 0.5,
+   "precision": 0.875,
+   "recall": 1.0,
+   "f1": 0.933,
+   "fpr": 0.143,
+   "fnr": 0.0,
+   "tp": 7,
+   "fp": 1,
+   "fn": 0,
+   "tn": 6,
+   "n": 14
+  },
+  "pcm": {
+   "threshold": 0.5,
+   "precision": 0.833,
+   "recall": 1.0,
+   "f1": 0.909,
+   "fpr": 0.2,
+   "fnr": 0.0,
+   "tp": 25,
+   "fp": 5,
+   "fn": 0,
+   "tn": 20,
+   "n": 50
+  },
+  "yo": {
+   "threshold": 0.5,
+   "precision": 0.875,
+   "recall": 1.0,
+   "f1": 0.933,
+   "fpr": 0.143,
+   "fnr": 0.0,
+   "tp": 7,
+   "fp": 1,
+   "fn": 0,
+   "tn": 6,
+   "n": 14
+  }
+ },
+ "existing_net_baseline": {
+  "dev": {
+   "auc": 0.9716,
+   "pr_auc": 0.9737,
+   "at_0_85": {
+    "threshold": 0.85,
+    "precision": 0.974,
+    "recall": 0.831,
+    "f1": 0.897,
+    "fpr": 0.022,
+    "fnr": 0.169,
+    "tp": 74,
+    "fp": 2,
+    "fn": 15,
+    "tn": 87
+   },
+   "at_0_5": {
+    "threshold": 0.5,
+    "precision": 0.89,
+    "recall": 0.91,
+    "f1": 0.9,
+    "fpr": 0.112,
+    "fnr": 0.09,
+    "tp": 81,
+    "fp": 10,
+    "fn": 8,
+    "tn": 79
+   }
+  },
+  "sealed": {
+   "auc": 0.9814,
+   "pr_auc": 0.986,
+   "at_0_85": {
+    "threshold": 0.85,
+    "precision": 0.988,
+    "recall": 0.868,
+    "f1": 0.924,
+    "fpr": 0.011,
+    "fnr": 0.132,
+    "tp": 79,
+    "fp": 1,
+    "fn": 12,
+    "tn": 90
+   },
+   "at_0_5": {
+    "threshold": 0.5,
+    "precision": 0.879,
+    "recall": 0.956,
+    "f1": 0.916,
+    "fpr": 0.132,
+    "fnr": 0.044,
+    "tp": 87,
+    "fp": 12,
+    "fn": 4,
+    "tn": 79
+   }
+  }
+ },
+ "ablation_no_language_id_features_sealed_auc": 0.9087,
+ "top_weights": [
+  [
+   "log_len",
+   1.435
+  ],
+  [
+   "n_money",
+   0.803
+  ],
+  [
+   "n_urls",
+   0.686
+  ],
+  [
+   "warn_minus_request",
+   -0.368
+  ],
+  [
+   "n_conditional",
+   -0.354
+  ],
+  [
+   "lang_en",
+   -0.353
+  ],
+  [
+   "url_risk_max",
+   0.352
+  ],
+  [
+   "con:PROBLEM_CLAIM",
+   0.346
+  ],
+  [
+   "con:MONEY",
+   0.288
+  ],
+  [
+   "con:SECRET_CREDENTIAL",
+   0.28
+  ],
+  [
+   "con:INFORM_TXN",
+   -0.276
+  ],
+  [
+   "n_imperative",
+   0.273
+  ],
+  [
+   "act:REQUEST_INSTALL_ACCESS",
+   0.271
+  ],
+  [
+   "n_phone",
+   0.27
+  ],
+  [
+   "con:SCHEDULE_MEET",
+   -0.253
+  ]
+ ],
+ "caveats": [
+  "train data is AI-authored and template-like, with no group ids: dev/sealed numbers may differ on real traffic",
+  "sealed set is 182 messages: +-0.04 confidence on rates",
+  "pcm train rows are few (44)"
+ ]
+}

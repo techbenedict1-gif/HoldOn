@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HoldOn DeepLink</title>
+<style>:root{--bg:#F2F6F7;--card:#fff;--ink:#12202A;--mute:#566872;--line:#D8E1E5;--tide:#0B7A75;--siren:#CC3326;--amber:#E29A0B;--ok:#1E8E5A}@media(prefers-color-scheme:dark){:root{--bg:#0C151B;--card:#141F27;--ink:#E7EFF2;--mute:#93A6B0;--line:#26363F}}
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px;max-width:900px;margin:auto;line-height:1.45}h1{font-size:1.4rem}h2{font-size:1rem;margin:18px 0 6px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+input,button{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;margin-top:8px}button{background:var(--tide);color:#fff;border:0;font-weight:600;cursor:pointer}.pill{display:inline-block;padding:4px 12px;border-radius:99px;color:#fff;font-weight:700}
+.likely_harmful{background:var(--siren)}.suspicious{background:var(--amber)}.inconclusive{background:var(--mute)}.likely_legitimate{background:var(--ok)}li{margin:4px 0 4px 18px}.mute{color:var(--mute);font-size:.85rem}pre{white-space:pre-wrap;word-break:break-word;font-size:.78rem;background:var(--bg);padding:8px;border-radius:8px;max-height:260px;overflow:auto}details{margin-top:8px}summary{cursor:pointer;font-weight:600}</style></head><body>
+<h1>Check a link</h1><p class="mute">HoldOn opens the link in a safe, locked-down way. It never logs in, never submits anything and never installs anything.</p>
+<div class="card"><input id="key" type="password" placeholder="Your HoldOn API key (kept only in this page)" autocomplete="off"><input id="url" placeholder="Paste a link or a message containing a link"><button id="go">Investigate</button><div id="st" class="mute" style="margin-top:8px"></div></div><div id="out"></div>
+<script>
+const $=id=>document.getElementById(id);const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const LABEL={likely_harmful:'Looks harmful',suspicious:'Looks suspicious',inconclusive:'Could not tell',likely_legitimate:'Nothing concerning found'};
+async function api(m,p,b){const r=await fetch(p,{method:m,headers:{'content-type':'application/json','x-api-key':$('key').value.trim()},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
+function ul(items){const u=el('ul');items.forEach(i=>u.append(el('li',0,i)));return u}
+function render(j){const o=$('out');o.replaceChildren();const r=j.result;
+ const s=el('div','card');const p=el('span','pill '+r.classification,LABEL[r.classification]);s.append(p,el('p',0,r.summary));s.firstChild.after(el('span','mute','  risk index '+r.risk_score+'/100 (ordinal, not a probability, not calibrated)'));
+ s.append(el('h2',0,'What to do'),ul(r.recommendations));if(r.human_review_recommended)s.append(el('p','mute','A person should review this before anything consequential is decided.'));o.append(s);
+ const t=el('div','card');t.append(el('h2',0,'Technical report'));
+ t.append(el('p','mute','Final address: '+(r.final_url||'not reached')+' · coverage '+r.confidence.coverage.level+' · cost '+r.cost_units+'/'+r.budget_units+' units · '+r.duration_ms+' ms'));
+ const d=(title,node)=>{const x=el('details');x.append(el('summary',0,title),node);t.append(x)};
+ d('Evidence ('+r.factors.length+')',ul(r.factors.map(f=>`${f.reason} [${f.class}, weight ${f.weight}]`)));
+ if(r.mitigating.length)d('Reasons for reassurance',ul(r.mitigating));if(r.unknowns.length)d('What we could not check',ul(r.unknowns));if(r.conflicts.length)d('Conflicting signals',ul(r.conflicts));
+ d('Hypotheses',ul(r.hypotheses.map(h=>`${h.id}: ${h.status}`+(h.supports.length?' (supports: '+h.supports.join(', ')+')':''))));
+ d('Redirect path ('+r.hops.length+')',ul(r.hops.map(h=>`${h.status||h.blocked||h.error||'?'} ${h.url}`+(h.ip?' → '+h.ip:''))));
+ d('Threat-intel sources',ul(r.providers.map(p=>`${p.provider}: ${p.status}${p.verdict?' ('+p.verdict+')':''} — ${p.attribution}`)));
+ if(r.scripts)d('Script findings',ul(r.scripts.findings.map(f=>`${f.reason} [${f.class}]`)));
+ d('Relationship graph',ul(r.graph.edges.map(e=>`${e.from} —${e.rel}→ ${e.to} [${e.confidence}]`)));
+ d('Timeline',ul(r.events.map(e=>`+${e.t}ms ${e.stage}: ${e.msg}`)));
+ if(r.page)d('Page excerpt (untrusted text, shown as plain text)',el('pre',0,r.page.text_excerpt));
+ d('Safety counters',el('pre',0,JSON.stringify(r.safety)));t.append(el('p','mute','Relationships are correlations, not proof, and never identify a person. Results can be wrong; unfamiliar is not the same as dangerous.'));o.append(t)}
+$('go').onclick=async()=>{const v=$('url').value.trim();if(!v)return;$('st').textContent='Starting…';try{const b=/^\s*(https?:\/\/|hxxp)\S+\s*$/i.test(v)?{url:v}:{text:v};let j=await api('POST','/v1/deeplink',b);
+ while(j.status==='queued'||j.status==='running'){$('st').textContent=j.deferred?(j.queued_reason||'Waiting for capacity…'):'Investigating…';await new Promise(r=>setTimeout(r,1000));j=await api('GET','/v1/deeplink/'+j.id)}
+ if(j.status==='error')throw new Error(j.error);$('st').textContent=j.cached?'Showing a recent result for this link.':'Done.';render(j)}catch(e){$('st').textContent='Could not complete: '+e.message}};
+</script></body></html>

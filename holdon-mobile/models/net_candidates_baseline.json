@@ -1,0 +1,110 @@
+{
+ "net": "current",
+ "rows": [
+  {
+   "set": "dev scams (authored)",
+   "kind": "pos",
+   "n": 89,
+   "alarms": 64,
+   "rate": 0.719
+  },
+  {
+   "set": "dev legit (authored)",
+   "kind": "neg",
+   "n": 89,
+   "alarms": 3,
+   "rate": 0.034
+  },
+  {
+   "set": "sealed scams (authored)",
+   "kind": "pos",
+   "n": 91,
+   "alarms": 71,
+   "rate": 0.78
+  },
+  {
+   "set": "sealed legit (authored)",
+   "kind": "neg",
+   "n": 91,
+   "alarms": 1,
+   "rate": 0.011
+  },
+  {
+   "set": "tweets pcm",
+   "kind": "neg",
+   "n": 3016,
+   "alarms": 418,
+   "rate": 0.139
+  },
+  {
+   "set": "tweets yo",
+   "kind": "neg",
+   "n": 4039,
+   "alarms": 199,
+   "rate": 0.049
+  },
+  {
+   "set": "tweets ig",
+   "kind": "neg",
+   "n": 3625,
+   "alarms": 108,
+   "rate": 0.03
+  },
+  {
+   "set": "tweets ha",
+   "kind": "neg",
+   "n": 4917,
+   "alarms": 207,
+   "rate": 0.042
+  },
+  {
+   "set": "ExAIS HAM (g>=50)",
+   "kind": "neg",
+   "n": 1102,
+   "alarms": 167,
+   "rate": 0.152
+  },
+  {
+   "set": "ExAIS SPAM (g>=50)",
+   "kind": "pos",
+   "n": 682,
+   "alarms": 217,
+   "rate": 0.318
+  },
+  {
+   "set": "PsyScam reports (g>=50)",
+   "kind": "pos",
+   "n": 346,
+   "alarms": 313,
+   "rate": 0.905
+  },
+  {
+   "set": "Enron ham 160ch (real email)",
+   "kind": "neg",
+   "n": 1000,
+   "alarms": 324,
+   "rate": 0.324
+  },
+  {
+   "set": "Enron spam 160ch (label!=fraud)",
+   "kind": "pos",
+   "n": 1000,
+   "alarms": 471,
+   "rate": 0.471
+  },
+  {
+   "set": "Enron ham 600ch (real email)",
+   "kind": "neg",
+   "n": 1000,
+   "alarms": 777,
+   "rate": 0.777
+  },
+  {
+   "set": "Enron spam 600ch (label!=fraud)",
+   "kind": "pos",
+   "n": 1000,
+   "alarms": 950,
+   "rate": 0.95
+  }
+ ]
+}

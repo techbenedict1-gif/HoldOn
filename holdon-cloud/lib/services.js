@@ -1,13 +1,13 @@
-/* Orchestrates everything behind the API. Cost rule: spend nothing when the local answer is certain, spend almost nothing (own checks) when
-   it is uncertain, and spend money (paid APIs) only when both still disagree. */
+/* Orchestrates everything behind the API. All checks are free: the local engine first, then HoldOn's own checks (DNS, registration age,
+   page structure). No paid third-party services are used. */
 const E = require('./engine/engine.js'), D = require('./engine/detect.js'), MODEL = require('./engine/model.json');
-const { Executor } = require('./executor'), { buildTakedown } = require('./takedown'), crypto = require('crypto'), { DueProcess } = require('./dueprocess'), { Store } = require('./store'), { Auth } = require('./auth'), { Billing } = require('./billing'), { Governor } = require('./providers'), { Emerging, sha, hostOf } = require('./emerging'), intel = require('./intel');
+const { Executor } = require('./executor'), { buildTakedown } = require('./takedown'), crypto = require('crypto'), { DueProcess } = require('./dueprocess'), { Store } = require('./store'), { Auth } = require('./auth'), { Emerging, sha, hostOf } = require('./emerging'), intel = require('./intel');
 const redact = t => String(t || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '<email>').replace(/\d{6,}/g, m => '#'.repeat(m.length)).slice(0, 800);
 const POLICY = { strict: { block: 55, quarantine: 35 }, balanced: { block: 70, quarantine: 45 }, permissive: { block: 85, quarantine: 65 } };
 class Services {
   constructor({ store, env = {}, fetchImpl, now, lookup } = {}) {
     this.env = env; this.s = store || new Store(null); this.f = fetchImpl || globalThis.fetch; this.lookup = lookup;
-    this.auth = new Auth(this.s, env); this.billing = new Billing(this.s, env); this.gov = new Governor(this.s, env, this.f, now); this.em = new Emerging(this.s, { now }); this.dp = new DueProcess(this.s, { now, fetchImpl: this.f }); this.em.dp = this.dp; this.exec = new Executor(this.s, { dp: this.dp, now, adapters: this.adapters() });
+    this.auth = new Auth(this.s, env); this.em = new Emerging(this.s, { now }); this.dp = new DueProcess(this.s, { now, fetchImpl: this.f }); this.em.dp = this.dp; this.exec = new Executor(this.s, { dp: this.dp, now, adapters: this.adapters() });
   }
   repBoost(r, reasons) {
     let score = r.score;
@@ -16,11 +16,10 @@ class Services {
     return score;
   }
   async deepUrl(url, local) {
-    let cogs = 0; const notes = []; let score = local; const host = hostOf(url); if (!host) return { score, notes, cogs };
-    const di = await intel.domainIntel(host, { fetchImpl: this.f }); cogs += 0.00002; di.reasons.forEach(x => notes.push(x)); score = Math.max(score, Math.round(local + di.score * (1 - local / 100) * 0.6));
-    if (di.live !== false && score >= 8 && score < 85) { try { const pg = await intel.fetchPage(url, { fetchImpl: this.f, lookup: this.lookup }); const a = intel.analyzeHtml(pg.html, pg.url); cogs += 0.00005; a.reasons.forEach(x => notes.push(x)); score = Math.max(score, Math.round(local + a.score * (1 - local / 100))); } catch (e) { /* page unreachable or blocked by the safety guard */ } }
-    const g = await this.gov.assess('url', url, { score }); cogs += g.cost || 0; if (g.sources.length > 1 || g.cached) notes.push(g.verdict === 'malicious' ? 'Flagged by a threat-intelligence service' : g.verdict === 'clean' ? 'Not flagged by threat-intelligence services' : 'No threat-intelligence verdict'); score = g.verdict === 'clean' ? Math.min(score, Math.max(local, 25)) : Math.max(score, g.score);
-    return { score: Math.min(99, score), notes, cogs, verdict: g.verdict };
+    const notes = []; let score = local; const host = hostOf(url); if (!host) return { score, notes };
+    const di = await intel.domainIntel(host, { fetchImpl: this.f }); di.reasons.forEach(x => notes.push(x)); score = Math.max(score, Math.round(local + di.score * (1 - local / 100) * 0.6));
+    if (di.live !== false && score >= 8 && score < 85) { try { const pg = await intel.fetchPage(url, { fetchImpl: this.f, lookup: this.lookup }); const a = intel.analyzeHtml(pg.html, pg.url); a.reasons.forEach(x => notes.push(x)); score = Math.max(score, Math.round(local + a.score * (1 - local / 100))); } catch (e) { /* page unreachable or blocked by the safety guard */ } }
+    return { score: Math.min(99, score), notes, verdict: score >= 70 ? 'suspicious' : 'checked' };
   }
   /** Main consumer endpoint. */
   async scan(tenant, body, reporterId) {
@@ -28,6 +27,7 @@ class Services {
     if (body.text) {
       r = D.assess(String(body.text).slice(0, 4000), MODEL); score = r.score; out.family = r.alarm ? (r.family && r.family.n) : null; out.verify = r.alarm && r.family ? r.family.verify : null; out.stage = r.stage; out.state = r.state; out.alarm = r.alarm;
       r.hits.slice(0, 5).forEach(h => out.reasons.push(h.r.why)); score = this.repBoost(r, out.reasons);
+      try { const U = require('./orchestrator'); const u = U.assessUnified(String(body.text).slice(0, 4000), { history: Array.isArray(body.history) ? body.history.slice(-20) : undefined }); out.unified = { outcome: u.outcome, outcomeText: u.outcomeText, recommendedAction: u.recommendedAction, evidence: u.evidence, messageTypes: u.reasoning && u.reasoning.messageTypes, hypotheses: u.reasoning && u.reasoning.hypotheses.map(h => ({ id: h.id, label: h.label, plausibility: h.plausibility, verify: h.verify })), uncertainty: u.reasoning && u.reasoning.metacognition.reasonsToDoubt, modules: u.modules, shadow: u.shadow }; if (body.debug === true) out.unified.debug = { ledger: u.reasoning && u.reasoning.ledger, metacognition: u.reasoning && u.reasoning.metacognition }; if (U.config.enforceContext) out.alarm = u.alarm; } catch (e) { out.unified = { error: 'unified analysis unavailable', detail: String(e && e.message).slice(0, 80) }; }
       const camp = this.em.match(body.text); if (camp && camp.status !== 'watch') { score = Math.max(score, camp.status === 'confirmed' ? 92 : 80); out.reasons.unshift('Matches an active scam campaign seen by other people'); out.campaign = camp.id; }
       out.tactics = { asks: r.tactics.asks.map(a => a.t), levers: r.tactics.levers.map(l => l.t) };
       out.novel = !!(r.ml && r.ml.scam > 0.5 && r.ml.topP < 0.5) || (!r.family && r.tactics.asks.length > 0 && r.tactics.levers.length > 0);
@@ -37,8 +37,7 @@ class Services {
     if (body.url) { const l = E.analyzeURL(body.url); score = Math.max(score, l.score); const rep = l.host && this.em.lookup('domain', l.host); if (rep && rep.s >= 70 && rep.n >= 3) { score = Math.max(score, 90); out.reasons.push('Reported as a scam by ' + rep.n + ' independent people'); } l.flags.slice(0, 4).forEach(f => out.reasons.push(f.text)); }
     if (body.phone) { const p = E.analyzePhone(body.phone, body.home || null, body.claim || ''); score = Math.max(score, p.score); p.flags.slice(0, 3).forEach(f => out.reasons.push(f.text)); const rep = this.em.lookup('phone', p.digits); if (rep && rep.s >= 70 && rep.n >= 3) { score = Math.max(score, 90); out.reasons.push('This number has been reported by ' + rep.n + ' people'); } }
     if (body.deep && target && score < 85) {
-      if (!this.billing.allowed(tenant, 'deep')) out.deep = { skipped: 'quota', upgrade: true };
-      else { const d = await this.deepUrl(target, score); score = Math.max(score, d.score); out.deep = { checked: target, verdict: d.verdict || 'checked', notes: d.notes }; this.billing.meter(tenant, 'deep', 1, d.cogs); out.reasons.push(...d.notes.slice(0, 3)); }
+      const d = await this.deepUrl(target, score); score = Math.max(score, d.score); out.deep = { checked: target, verdict: d.verdict || 'checked', notes: d.notes }; out.reasons.push(...d.notes.slice(0, 3));
     }
     out.score = Math.min(99, Math.round(score)); const comm = out.reasons.some(x => /independent people|active scam campaign/.test(x)); if (comm) { out.alarm = true; out.state = out.score >= 70 ? 'scam' : 'warn'; } if (r && !r.strong && !comm && out.score > 64) out.score = 64; out.lvl = out.state === 'scam' ? 3 : out.state === 'warn' ? 2 : out.score >= 15 ? 1 : 0; if (!out.state) out.state = out.score >= 70 ? 'scam' : out.score >= 40 ? 'warn' : out.score >= 15 ? 'note' : 'clear'; return out;
   }
@@ -64,7 +63,7 @@ class Services {
       res.push(out);
       if (opts.ingest && score >= pol.quarantine && ev.size >= 1) this.em.ingest({ text: m.text, urls: r.links.map(l => l.raw), numbers: sender && numeric ? [sender] : [], label: 'scam', reporter: this.telcoReporter(tenant, sender || String(m.id)), ml: r.ml, fam: r.family && r.family.n, bucket: 'telco:' + tenant.id + ':' + (sender || m.id) });
     }
-    this.billing.meter(tenant, 'sms', messages.length, messages.length * 0.00001); return res;
+    return res;
   }
   adapters() {
     const self = this; const noop = async () => {};

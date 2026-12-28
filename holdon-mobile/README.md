@@ -23,23 +23,23 @@ Test without a phone: `bash tests/run.sh` (51 checks across every screen in a si
 Every detected scam gets: why it looks suspicious, what the scam does next, how to verify, how to end it safely, and where to report it. HoldOn deliberately does **not** help people contact or confront scammers. That tips them off, can put the user at risk, and is not what shuts scams down. Blocking, reporting and cutting off the money is.
 
 ## The model: what is real and what is not
-- **Design.** Scam stories are unbounded, but every scam must pull a psychological lever and make an irreversible ask. The generator (`tools/atoms.js`, `tools/corpus_v3.js`) builds 60 story pretexts from levers, asks, multilingual fragments, obfuscation (leetspeak, spaced letters, look-alike letters) and hard legitimate negatives (scary words with no ask, safety warnings, official notices). `tools/train_stream.js` trains a softmax model on **2.4 million streamed examples** (about 4 minutes). `src/lib/tactics.js` finds the lever and the ask directly and explains them.
-- **It is synthetic.** I had no real labelled data, so this proves the pipeline and the method, not world-class accuracy. Real labelled messages from your users, operators and banks are the missing ingredient.
-- **Unseen stories.** `node tools/leaveout.js` trains on 50 stories and tests on 16 it never saw, using phrasing it never saw. The model caught 96% of scams while wrongly flagging at most 1% of legitimate messages (100% on seen stories). It is a relative measure: the test comes from the same generator.
-- **Hand-written messages** (214 messages, four sets, the last one blind), `node tools/eval.js`:
+- **Layers.** Explainable rules and tactics, the earlier linear model, and a new neural text layer (`src/lib/net.js`, one hidden layer over word and character n-grams, about 0.7 MB, offline) that also reads Pidgin, Hausa, Yoruba and Igbo. `aether.js` investigates several evidence items together.
+- **Training data.** About 1,500 written messages (`data/train`) plus generated ones. All of it is AI-written or template-generated. There is no real labelled data.
+- **Sealed test** (`data/sealed.jsonl`, 182 messages written by a separate AI that did not see the code; not used for training or tuning):
 
-| Level | Scams caught | Legitimate messages wrongly flagged |
+| | Scams raising an alarm | Honest messages alarmed |
 |---|---|---|
-| Alarm (strong evidence only) | 56% | 0 of 98 |
-| Any notice, including the gentle "can't tell, verify" note | 90% | 7 of 98 (gentle) |
+| Previous engine | 20% | 3 of 91 |
+| This version | 78% | 1 of 91 |
 
-The system is deliberately conservative: a false accusation is worse than a missed scam. Only strong evidence can raise an alarm, and community and campaign context from the cloud lifts recall further.
-- **Fairness audit** (`node tools/fairness.js`): 1,920 honest messages from 12 groups (informal sellers, crypto traders, friends, Pidgin, French, Spanish and Swahili speakers, faith groups, landlords and lenders, employers, support teams, public notices) in wording the model never trained on: 0.1% raised an alarm and none were blocked. The first version blocked 54% of honest informal sellers, which is why this audit exists. Details: `../holdon-cloud/docs/RESPONSIBLE_AI.md`.
-- **Improving it for real:** collect real labelled data (the "It was a scam / It was safe" buttons, operator feedback, the cloud review queue and confirmed campaigns), add it to a `.jsonl` file, retrain, and re-test on a fresh blind set every time. Report recall at a fixed false-positive rate, not just accuracy.
+  Igbo is weakest (43% alarm). Per-language groups are only about 14 messages, so treat them as rough. The test and training text share an AI author style, so real-world results will likely be lower.
+- **Fairness audit** (`node tools/fairness.js`): average 0.2% of honest messages alarmed, worst group 1.3%. Honest employers, friends and informal sellers are all near zero alarms, but many honest sellers (80%) and employers (14%) still get the gentle "verify first" note. Igbo scam catch is still weak (about 43% alarm on a tiny sample). The audit's honest wording overlaps in style with training text, so real traffic will do worse.
+- **Retrain:** `node tools/make_dataset.js && python3 tools/train_net.py data/dev.jsonl && node tools/build_web.js`, then copy the changed files to the cloud with `node ../holdon-cloud/scripts/sync.js`.
+- **Improving it for real:** collect real reported messages with consent, have native speakers check the Hausa, Yoruba and Igbo text, and test on a new sealed set each time.
+- **Not updated:** the older browser extension, root `index.html` and Android prototype still use the old rules-only engine.
 
-## Cloud and money
-`../holdon-cloud` is the server: community reputation, automatic discovery of new campaigns, a telecom API, cost-controlled paid-provider integration and billing. In the app, Shield > Community protection connects to it (off by default) and Plans shows the tiers. See `../holdon-cloud/README.md` and `../holdon-cloud/docs/BUSINESS.md`.
-
+## Cloud (optional, free)
+`../holdon-cloud` is the server: community reputation, automatic discovery of new campaigns and a telecom API. HoldOn is free: no plans, quotas or payments. In the app, Shield > Community protection connects to it (off by default).
 
 ## What else is in here
 - **File scanner (Check > File).** Reads a file's real type from its bytes, looks inside archives and documents, and flags programs disguised as documents, macros, password-protected archives, hidden PDF actions and malicious scripts. Static and on-device; a clean result is not proof of safety. It cannot clean other apps or scan device memory (the phone's operating system forbids that).
@@ -47,7 +47,6 @@ The system is deliberately conservative: a false accusation is worse than a miss
 - **Evidence pack and takedown (on any alarm).** One tap builds a redacted evidence pack with a SHA-256 fingerprint for your bank or the police, and, with community protection on, drafts a takedown report for the scam site's registrar and host.
 - **Robustness.** `node tools/redteam.js` attacks the detector with 11 evasion tricks (look-alike letters, hidden characters, leetspeak, spaced letters, synonyms, padding, defanged links, emoji noise, odd casing, reordering, number words). A normalisation layer plus augmented training raised alarm retention from 78% to 96% (and 100% for any notice).
 - **Speed.** `node tools/bench.js`: about 2,500 new messages a second on one core (median 0.2 ms), and 278,000 a second for repeated text, which is what scam campaigns send.
-- **Does more data help? Does depth help?** `node tools/scaling.js` and `tools/dnn_eval.js` answer with data. AUC on hand-written messages: 0.949 at 100k training examples, 0.956 at 400k, 0.958 at 1.5M, 0.959 at 4M: flat. A deep network (`research/`) scored lower on real messages (AUC 0.924 vs 0.958) because it overfit the synthetic data, so it is NOT used for decisions. The real next gain is real labelled data, not more synthetic data or a bigger network.
 - **Train at any scale.** `node tools/train_parallel.js --n 100000000 --workers 8` trains across all cores with checkpoints and resume (about 20 minutes for 100 million on 8 cores). Mix in real data with `--extra data/real.jsonl` (`tools/import_dataset.js` converts public datasets). `tools/active_learning.js` picks which messages a human should label next.
 
 ## What no app can do (and what HoldOn does instead)
@@ -61,7 +60,7 @@ The system is deliberately conservative: a false accusation is worse than a miss
 Surveys from security vendors report that about half of small businesses leave security to an untrained employee or the owner, and few have an incident plan. HoldOn targets that gap: payment-change verification with an audit record, lookalike-domain checks, shareable rules and staff drills, one-tap contacts to your IT lead and bank, and no data leaving the phone (easy privacy review). Large buyers will next ask for: an admin console and managed config push (MDM), SSO, a managed threat feed with a commercial licence (the free OpenPhish feed is non-commercial), a security audit, and uptime guarantees. Those are the roadmap, not features today.
 
 ## Before you publish
-- Replace the OpenPhish feed in `native/android/Util.kt` and the extension with a licensed source if you earn money.
+- Replace the OpenPhish feed in `native/android/Util.kt` and the extension with a licensed source if its licence does not allow your use.
 - Have native speakers review the Pidgin strings, then add Hausa, Yoruba, Igbo, French and Swahili in `src/lib/i18n.js`.
 - Confirm every phone number and website in `src/lib/help.js` against the official source.
 - Never log or upload message text. Keep that promise in your privacy policy.

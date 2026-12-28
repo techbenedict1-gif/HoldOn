@@ -1,0 +1,106 @@
+{
+ "threshold": 0.1,
+ "note": "final test; sets were not used for training or threshold selection (real sets: hash-group half not used in tuning). pos sets: alarms = recall numerator; neg sets: alarms = false alarms",
+ "rows": [
+  {
+   "set": "ordinary tweets pcm (NaijaSenti test)",
+   "n": 3016,
+   "kind": "neg",
+   "V1_alarms": 418,
+   "V1_rate": 0.139,
+   "legacy_veto_alarms": 305,
+   "open_veto_alarms": 76,
+   "open_rate": 0.025
+  },
+  {
+   "set": "ordinary tweets yo",
+   "n": 4039,
+   "kind": "neg",
+   "V1_alarms": 199,
+   "V1_rate": 0.049,
+   "legacy_veto_alarms": 137,
+   "open_veto_alarms": 69,
+   "open_rate": 0.017
+  },
+  {
+   "set": "ordinary tweets ig",
+   "n": 3625,
+   "kind": "neg",
+   "V1_alarms": 108,
+   "V1_rate": 0.03,
+   "legacy_veto_alarms": 59,
+   "open_veto_alarms": 59,
+   "open_rate": 0.016
+  },
+  {
+   "set": "ordinary tweets ha",
+   "n": 4917,
+   "kind": "neg",
+   "V1_alarms": 207,
+   "V1_rate": 0.042,
+   "legacy_veto_alarms": 133,
+   "open_veto_alarms": 141,
+   "open_rate": 0.029
+  },
+  {
+   "set": "real SMS HAM (ExAIS, group>=60)",
+   "n": 875,
+   "kind": "neg",
+   "V1_alarms": 149,
+   "V1_rate": 0.17,
+   "legacy_veto_alarms": 54,
+   "open_veto_alarms": 131,
+   "open_rate": 0.15
+  },
+  {
+   "set": "real SMS SPAM (ExAIS, group>=60)",
+   "n": 554,
+   "kind": "pos",
+   "V1_alarms": 190,
+   "V1_rate": 0.343,
+   "legacy_veto_alarms": 87,
+   "open_veto_alarms": 186,
+   "open_rate": 0.336
+  },
+  {
+   "set": "real scam reports (PsyScam, group>=60)",
+   "n": 295,
+   "kind": "pos",
+   "V1_alarms": 262,
+   "V1_rate": 0.888,
+   "legacy_veto_alarms": 262,
+   "open_veto_alarms": 262,
+   "open_rate": 0.888
+  },
+  {
+   "set": "authored scams dev (synthetic)",
+   "n": 89,
+   "kind": "pos",
+   "V1_alarms": 63,
+   "V1_rate": 0.708,
+   "legacy_veto_alarms": 63,
+   "open_veto_alarms": 63,
+   "open_rate": 0.708
+  },
+  {
+   "set": "authored scams sealed (synthetic)",
+   "n": 91,
+   "kind": "pos",
+   "V1_alarms": 71,
+   "V1_rate": 0.78,
+   "legacy_veto_alarms": 71,
+   "open_veto_alarms": 71,
+   "open_rate": 0.78
+  },
+  {
+   "set": "authored legit dev+sealed (synthetic)",
+   "n": 180,
+   "kind": "neg",
+   "V1_alarms": 4,
+   "V1_rate": 0.022,
+   "legacy_veto_alarms": 3,
+   "open_veto_alarms": 4,
+   "open_rate": 0.022
+  }
+ ]
+}

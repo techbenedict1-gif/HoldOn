@@ -1,0 +1,59 @@
+{
+ "file": "en_gum-ud-test.conllu",
+ "tokens": 28397,
+ "accuracy": 0.9395,
+ "tokens_per_sec": 67773,
+ "perTag": {
+  "DET": 0.991,
+  "NOUN": 0.949,
+  "ADP": 0.963,
+  "ADJ": 0.865,
+  "PROPN": 0.817,
+  "PUNCT": 0.998,
+  "ADV": 0.892,
+  "CCONJ": 0.991,
+  "AUX": 0.975,
+  "NUM": 0.973,
+  "SYM": 0.444,
+  "VERB": 0.905,
+  "PRON": 0.981,
+  "SCONJ": 0.821,
+  "PART": 0.969,
+  "X": 0.061,
+  "INTJ": 0.625
+ },
+ "topConfusions": [
+  [
+   "PROPN>NOUN",
+   241
+  ],
+  [
+   "VERB>NOUN",
+   172
+  ],
+  [
+   "ADJ>NOUN",
+   135
+  ],
+  [
+   "NOUN>ADJ",
+   89
+  ],
+  [
+   "VERB>ADJ",
+   78
+  ],
+  [
+   "NOUN>PROPN",
+   64
+  ],
+  [
+   "NOUN>VERB",
+   61
+  ],
+  [
+   "PROPN>ADJ",
+   59
+  ]
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "note": "local-only real email probe; spam label != fraud label; first 600 chars; deterministic sample by md5",
+ "unique_after_dedup": 29846,
+ "sets": {
+  "ham (real corporate email)": {
+   "n": 1500,
+   "v1_alarms": 1016,
+   "v1_rate": 0.677,
+   "legacy_veto_alarms": 955,
+   "open_veto_alarms": 1014
+  },
+  "spam (Enron-Spam label)": {
+   "n": 1500,
+   "v1_alarms": 1272,
+   "v1_rate": 0.848,
+   "legacy_veto_alarms": 1231,
+   "open_veto_alarms": 1261
+  }
+ },
+ "detokenised": true,
+ "sample_ham_alarms": [
+  "re: clustering for power. jaesoo, as we discussed last week on wednesday meeting can you, please, implement cl",
+  "fw: enron board of directors. fyi - if you go into \" file - - > properties \", it shows the author being jeff s",
+  "packet analysis software. hi stinson, as per our discussion, here is the e - mail from jim on the subject. i c",
+  "re: lsu seminar visit. jim, i can send you copies of the reprints of some papers i wrote or co - authored. ple",
+  "re:. lance schuler has a few comments to the draft i circulated last night. once i receive those from him, i'l",
+  "fyi bpa transmission. dear traders and schedulers: the following information is fyi. diana scholtes may have g",
+  "hpl meter # 985892 south katy gas unit no. 2 # 1. daren: during the month of september and october 2000, gas f",
+  "restart plans. louise, i know this isn't \" due \" until the 7 th, but we have been using a detailed activity li",
+  "request submitted: access request for leann. walton @ enron. com. you have received this email because you are",
+  "eol average deal count as of 08 - 30 - 00. the following files contain a graphical view of the average deal co",
+  "re:. hey louise, how are you? thank you so much for your concern regarding my son. he broke his elbow on sunda",
+  "schedule crawler: hourahead failure. start date: 1 / 21 / 02; hourahead hour: 15; hourahead schedule download "
+ ]
+}

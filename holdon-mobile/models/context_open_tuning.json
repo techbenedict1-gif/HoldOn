@@ -1,0 +1,106 @@
+{
+ "rule": ">=98% retention of V1-caught synthetic AND real PsyScam (group<50) scams AND >=95% retention of V1-caught real ExAIS SPAM (short real SMS; guards against the model just learning not-a-tweet); maximise FP removal",
+ "validation": "NaijaSenti validation + 20% held-out authored scam groups + PsyScam/ExAIS groups with hash<50 (the other half is the final test)",
+ "grid": [
+  {
+   "t": 0.02,
+   "fp_removed": 0.58,
+   "synth_ret": 1,
+   "psy_real_ret": 1,
+   "psy_n": 331,
+   "exais_spam_ret": 1,
+   "exais_ham_removed": 0.012,
+   "ncsu_real_smish_ret": 1,
+   "ncsu_n": 1564
+  },
+  {
+   "t": 0.05,
+   "fp_removed": 0.807,
+   "synth_ret": 0.993,
+   "psy_real_ret": 1,
+   "psy_n": 331,
+   "exais_spam_ret": 0.991,
+   "exais_ham_removed": 0.024,
+   "ncsu_real_smish_ret": 1,
+   "ncsu_n": 1564
+  },
+  {
+   "t": 0.08,
+   "fp_removed": 0.891,
+   "synth_ret": 0.986,
+   "psy_real_ret": 1,
+   "psy_n": 331,
+   "exais_spam_ret": 0.97,
+   "exais_ham_removed": 0.024,
+   "ncsu_real_smish_ret": 0.999,
+   "ncsu_n": 1564
+  },
+  {
+   "t": 0.1,
+   "fp_removed": 0.914,
+   "synth_ret": 0.986,
+   "psy_real_ret": 1,
+   "psy_n": 331,
+   "exais_spam_ret": 0.97,
+   "exais_ham_removed": 0.036,
+   "ncsu_real_smish_ret": 0.999,
+   "ncsu_n": 1564
+  },
+  {
+   "t": 0.15,
+   "fp_removed": 0.957,
+   "synth_ret": 0.971,
+   "psy_real_ret": 1,
+   "psy_n": 331,
+   "exais_spam_ret": 0.957,
+   "exais_ham_removed": 0.072,
+   "ncsu_real_smish_ret": 0.999,
+   "ncsu_n": 1564
+  },
+  {
+   "t": 0.2,
+   "fp_removed": 0.975,
+   "synth_ret": 0.95,
+   "psy_real_ret": 1,
+   "psy_n": 331,
+   "exais_spam_ret": 0.932,
+   "exais_ham_removed": 0.09,
+   "ncsu_real_smish_ret": 0.999,
+   "ncsu_n": 1564
+  },
+  {
+   "t": 0.3,
+   "fp_removed": 0.99,
+   "synth_ret": 0.943,
+   "psy_real_ret": 1,
+   "psy_n": 331,
+   "exais_spam_ret": 0.898,
+   "exais_ham_removed": 0.204,
+   "ncsu_real_smish_ret": 0.999,
+   "ncsu_n": 1564
+  },
+  {
+   "t": 0.4,
+   "fp_removed": 0.996,
+   "synth_ret": 0.929,
+   "psy_real_ret": 1,
+   "psy_n": 331,
+   "exais_spam_ret": 0.843,
+   "exais_ham_removed": 0.275,
+   "ncsu_real_smish_ret": 0.999,
+   "ncsu_n": 1564
+  },
+  {
+   "t": 0.5,
+   "fp_removed": 0.996,
+   "synth_ret": 0.886,
+   "psy_real_ret": 0.994,
+   "psy_n": 331,
+   "exais_spam_ret": 0.821,
+   "exais_ham_removed": 0.347,
+   "ncsu_real_smish_ret": 0.999,
+   "ncsu_n": 1564
+  }
+ ],
+ "chosen": 0.1
+}

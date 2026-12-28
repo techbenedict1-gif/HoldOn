@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B7A75">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <title>HoldOn: pause before you click, pay or reply</title>
@@ -189,7 +190,7 @@ a.btn{text-decoration:none;display:inline-block}
         <option value="CA">Canada</option><option value="ZA">South Africa</option><option value="KE">Kenya</option>
       </select>
     </label>
-    <button class="btn ghost" id="installBtn" hidden>Install app</button>
+    <button class="btn ghost" id="installBtn">Install HoldOn</button>
     <button class="btn red" id="sosBtn">Get help</button>
   </header>
 
@@ -368,6 +369,7 @@ a.btn{text-decoration:none;display:inline-block}
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="sh"><div class="shh"><h2 id="shTitle">Get help</h2><button class="btn ghost" id="shX">Close</button></div><div class="seg s5" id="shTabs"></div><div id="shBody"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="install-state.js"></script>
 <script>
 /*LOGIC-START*/
 'use strict';
@@ -1307,10 +1309,29 @@ $('#shContacts').innerHTML=contactsForm();bindContacts($('#shContacts'));
 if(location.hash==='#help')openHelp({src:'top'});
 
 /* ---- install + offline ---- */
-let dip=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#installBtn').hidden=false});
-$('#installBtn').onclick=async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(e){}dip=null;$('#installBtn').hidden=true};
-if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+let dip=null,relInst=false;const ib=$('#installBtn'),HI=window.HoldOnInstall;
+const ping=ev=>{try{navigator.sendBeacon&&window.HOLDON_CLOUD&&navigator.sendBeacon(window.HOLDON_CLOUD+'/v1/pwa/event',new Blob([JSON.stringify({event:ev})],{type:'application/json'}))}catch(e){}};
+let shown=false;
+function evalInstall(){
+  const st=HI.compute({standalone:HI.isStandalone(window),hasPrompt:!!dip,relatedInstalled:relInst,ua:navigator.userAgent});
+  ib.hidden=!st.showButton;ib.dataset.state=st.state;ib.title=st.instructions||'';
+  if(st.showButton&&!shown){shown=true;ping('button_displayed')}
+  return st}
+async function checkRelated(){relInst=false;try{if(navigator.getInstalledRelatedApps){const a=await navigator.getInstalledRelatedApps();relInst=a.length>0}}catch(e){}evalInstall()}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;evalInstall()});
+window.addEventListener('appinstalled',()=>{dip=null;ping('installed');evalInstall()});
+ib.textContent='Install HoldOn';
+ib.onclick=async()=>{
+  if(dip){ping('prompt_requested');dip.prompt();let c=null;try{c=await dip.userChoice}catch(e){}
+    ping(c&&c.outcome==='accepted'?'accepted':'dismissed');dip=null;evalInstall();return}
+  const st=evalInstall();if(st.instructions)alert('Install HoldOn\n\n'+st.instructions)};
+['visibilitychange','pageshow','focus'].forEach(t=>(t==='visibilitychange'?document:window).addEventListener(t,()=>{if(t!=='visibilitychange'||!document.hidden)checkRelated()}));
+if(window.matchMedia)try{matchMedia('(display-mode: standalone)').addEventListener('change',evalInstall)}catch(e){}
+checkRelated();
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').then(reg=>{
+  const upd=w=>w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){if(confirm('A new version of HoldOn is ready. Update now?'))w.postMessage({type:'SKIP_WAITING'})}});
+  upd(reg.installing);reg.addEventListener('updatefound',()=>upd(reg.installing));
+  let r=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!r){r=true;location.reload()}})}).catch(()=>{});
 applyRegion();
 
 /* ---------- start ---------- */

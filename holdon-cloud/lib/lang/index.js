@@ -1,0 +1,15 @@
+/* HoldOn language engine: public API. Everything here is deterministic, offline and never logs or sends message text.
+     analyzeMessage(raw)  -> full language analysis (repair, language, grammar, concepts, acts, entities, explanation, discourse)
+     define / lexicon     -> dictionary access (core pack on device; full SQLite on the server via lexicon_full.attach())
+     similarity(a, b)     -> soft semantic similarity (not an entailment test)
+     graph                -> knowledge graph queries  */
+const Lx = require('./lexicon'), M = require('./morph'), T = require('./tokenize'), Sp = require('./spell'), Ab = require('./abbrev'), Lo = require('./local'), En = require('./entities'), Sy = require('./syntax'), Sm = require('./semantic'), Di = require('./discourse'), Fu = require('./fusion'), G = require('./graph');
+const Pa = require('./pattern');
+const Rel = require('./relations'), Cap = require('./capabilities'), Em = require('./emoji'), Dp = require('./dep'), Co = require('./coref'), Kg = require('./kgraph');
+const VERSION = '1.4.0';
+function analyzeMessage(raw, opt) { const a = Fu.analyze(raw, opt); const u = a.understood; const d = Di.analyzeMessage(a.repaired, u); const out = { version: VERSION, pos: (() => { try { return Sy.tagUD(a.repaired); } catch (e) { return null; } })(), repaired: a.repaired, obfuscation: a.obfuscation, language: a.lang, acts: a.acts, explain: a.explain, discourse: d, entities: a.entities.map(e => ({ type: e.type, subtype: e.subtype, text: e.text, canonical: e.canonical, risk: e.domain ? e.domain.risk : undefined, flags: e.domain ? e.domain.flags : undefined })), claims: a.claims, grammar: u.analysis.grammar, temporal: u.analysis.temporal, features: a.features, ms: a.ms }; out.stance = (() => { try { return Rel.stance(a.repaired); } catch (e) { return null; } })(); out.coref = (() => { try { const r = Co.resolve(a.repaired); return { pronouns: r.pronouns.map(p => ({ text: p.text, resolution: p.resolution, chosen: p.chosen, candidates: p.candidates.map(c => c.text) })) }; } catch (e) { return null; } })();
+  out.emoji = (() => { try { return /[^\x00-\x7f]/.test(a.repaired) ? (r => r.emojiCount ? r : null)(Em.interpret(a.repaired)) : null; } catch (e) { return null; } })();
+  out.conceptsBySentence = u.concepts.map(c => c.concepts); out.patterns = Pa.match(out); delete out.conceptsBySentence; return out; }
+function define(word, pos) { const core = []; for (const p of pos ? [pos] : ['n', 'v', 'a', 'r']) for (const s of Lx.senses(word, p)) core.push({ pos: s.pos, definition: s.gloss, example: s.example, synonyms: (s.members || []).filter(m => m !== word), antonyms: s.antonyms || [], domainFile: s.lexname }); return core; }
+function capabilities() { return Cap.report(module.exports); }
+module.exports = { capabilities, VERSION, analyzeMessage, define, lexicon: Lx, morph: M, tokenize: T, spell: Sp, abbrev: Ab, local: Lo, entities: En, syntax: Sy, semantic: Sm, discourse: Di, fusion: Fu, pattern: Pa, graph: G, similarity: Sm.similarity, dep: Dp, emoji: Em, relations: Rel, relate: Rel.relate, stance: Rel.stance, coref: Co, kgraph: Kg, understand: Sm.understand };

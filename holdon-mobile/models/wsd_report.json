@@ -1,0 +1,67 @@
+{
+ "dev": [
+  13,
+  20
+ ],
+ "test": [
+  10,
+  16
+ ],
+ "accuracy_dev": 0.65,
+ "accuracy_test": 0.625,
+ "errors": [
+  {
+   "sent": "The charge on my card was wrong.",
+   "picked": "(criminal law) a pleading describing some wrong or offense"
+  },
+  {
+   "sent": "The police will charge him with fraud.",
+   "picked": "to make a rush at or sudden attack upon, as in battle"
+  },
+  {
+   "sent": "We caught a large bass in the lake.",
+   "picked": "the lowest part of the musical range"
+  },
+  {
+   "sent": "He deposited a cheque at the counter.",
+   "picked": null
+  },
+  {
+   "sent": "Transfer the money to my account.",
+   "picked": "a short account of the news"
+  },
+  {
+   "sent": "The mouse ran across the floor.",
+   "picked": "a hand-operated electronic device that controls the coordina"
+  },
+  {
+   "sent": "The company issued new shares.",
+   "picked": null
+  },
+  {
+   "sent": "He works at a bank downtown.",
+   "picked": "sloping land (especially the slope beside a body of water)"
+  },
+  {
+   "sent": "Her account of the accident was clear.",
+   "picked": "a short account of the news"
+  },
+  {
+   "sent": "A bat flew out of the cave.",
+   "picked": "(baseball) a turn trying to get a hit"
+  },
+  {
+   "sent": "He fixed the spring in the clock.",
+   "picked": "the season of growth; spring; the beginning of spring"
+  },
+  {
+   "sent": "Please charge my phone.",
+   "picked": "to make a rush at or sudden attack upon, as in battle"
+  },
+  {
+   "sent": "The stock market fell today.",
+   "picked": "repeated too often; overfamiliar through overuse"
+  }
+ ],
+ "note": "authored smoke set, tiny; not a benchmark"
+}

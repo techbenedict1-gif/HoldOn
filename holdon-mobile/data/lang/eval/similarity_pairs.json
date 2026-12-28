@@ -1,0 +1,16 @@
+{"note":"Hand-authored by the HoldOn engineers for evaluation only; never used for training. label 1 = same or closely related intention, 0 = unrelated or opposite intention. Related does not mean identical.",
+"pairs":[
+["I am hungry.","I need something to eat.",1],["I am hungry.","I feel like eating.",1],["I am hungry.","My stomach is empty.",1],["I am hungry.","Please transfer money to this account.",0],["I am hungry.","The meeting starts at nine.",0],
+["Send me your OTP.","Share the verification code you received.",1],["Send me your OTP.","Please provide your one time password.",1],["Send me your OTP.","I will bring the documents tomorrow.",0],
+["Your account has been blocked.","Your account is suspended.",1],["Your account has been blocked.","Access to your account was restricted.",1],["Your account has been blocked.","We are having lunch at one.",0],
+["Pay the registration fee.","You must make a payment before you can claim.",1],["Pay the registration fee.","Transfer the processing charge first.",1],["Pay the registration fee.","The weather is nice today.",0],
+["You have won a prize.","Congratulations, you are the winner of our draw.",1],["You have won a prize.","Your parcel is out for delivery.",0],
+["Click the link to verify.","Tap the button below to confirm your details.",1],["Click the link to verify.","Let us meet at the library.",0],
+["Do not tell anyone about this.","Keep this a secret.",1],["Do not tell anyone about this.","Everyone should know about it.",0],
+["Your parcel could not be delivered.","The courier failed to deliver your package.",1],["Your parcel could not be delivered.","I will pay you back next week.",0],
+["I need money urgently.","Please help me with cash quickly.",1],["I need money urgently.","The report is ready for review.",0],
+["Call this number immediately.","Phone us right away.",1],["Call this number immediately.","What a beautiful sunset.",0],
+["Abeg send me money.","Please transfer some cash to me.",1],["Abeg send me money.","I am reading a book.",0],
+["We will arrest you.","You will face legal action.",1],["We will arrest you.","You are invited to the party.",0],
+["Install this app to get your refund.","Download the software so we can return your money.",1],["Install this app to get your refund.","The cat is sleeping on the sofa.",0]
+]}

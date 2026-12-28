@@ -1,0 +1,46 @@
+{
+ "models": [
+  {
+   "id": "holdon_pos_ewt_v1",
+   "file": "overlay/src/lib/lang/data/pos_model.json",
+   "sha256": "5efe27e4730b81f123d2d70724c2304f862ea14900b1b2512de9d5540551b8a8",
+   "type": "averaged perceptron UPOS tagger (54,980 features, tag dictionary of frequent unambiguous words)",
+   "trained_on": "UD English-EWT train (CC BY-SA 4.0): derived model carries share-alike attribution",
+   "reproduce": "python3 -I tools/pos/train_pos.py <EWT dir> overlay/src/lib/lang/data/pos_model.json --prune 0.3",
+   "results_gold_tokens": {
+    "ewt_test": 0.9423,
+    "ewt_dev": 0.9417,
+    "gum_test_out_of_domain": 0.9395,
+    "lines_test_out_of_domain": 0.9235
+   },
+   "results_end_to_end_with_holdon_tokenizer_ewt_test": 0.9347,
+   "size_bytes": 3014132,
+   "speed": "~67,000 tokens/s on desktop CPU",
+   "limitations": [
+    "PROPN/NOUN confusion is the largest error (about 400 of 1,450 errors on EWT test)",
+    "trained on web text, not SMS; no measurement on scam text exists",
+    "no dependency parser or NER model yet"
+   ]
+  },
+  {
+   "id": "holdon_context_v1",
+   "file": "overlay/src/lib/context/context_model.json",
+   "type": "hashed n-gram logistic regression",
+   "trained_on": "authored train + real SMS/reports without stated licence",
+   "status": "SHADOW ONLY",
+   "see": "docs/CHECKPOINT.md"
+  },
+  {
+   "id": "holdon_vectors_48d",
+   "file": "overlay/src/lib/lang/data/vectors.json",
+   "type": "PPMI+SVD word vectors, retrofitted to WordNet",
+   "trained_on": "OEWN glosses + authored train",
+   "note": "NOT a pretrained neural model; similarity AUC 0.714 on 32 authored pairs"
+  },
+  {
+   "id": "pretrained_neural_models",
+   "status": "NOT INCLUDED",
+   "reason": "HuggingFace and model hosts are blocked in this environment; no weights could be downloaded or verified. Integration point: tools/pos and pos_ml.js interfaces accept any replacement model with the same tag(words) contract."
+  }
+ ]
+}

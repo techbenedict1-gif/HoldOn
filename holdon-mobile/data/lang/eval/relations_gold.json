@@ -1,0 +1,23 @@
+{"note":"AUTHORED smoke set written after the module was built; small, not a benchmark. label groups: same=equivalent/near/entails, opp=contradiction/converse, diff=different_event/unrelated",
+"pairs":[
+["The manager hired a clerk.","The manager employed a clerk.","same"],
+["The manager hired a clerk.","The manager fired a clerk.","opp"],
+["The bank accepted the application.","The bank rejected the application.","opp"],
+["The bank accepted the application.","The bank did not accept the application.","opp"],
+["Tunde borrowed a book.","Tunde lent a book.","opp"],
+["The teacher praised the student.","The teacher criticised the student.","diff"],
+["Ada opened the door.","Ada closed the door.","opp"],
+["The shop sold a phone.","The shop bought a phone.","opp"],
+["The customer paid the invoice.","The customer paid the bill.","same"],
+["The driver repaired the engine.","The driver broke the engine.","diff"],
+["The student read a book.","The student never read a book.","opp"],
+["Every student passed the exam.","No student passed the exam.","opp"],
+["The company bought a house.","The firm purchased a home.","same"],
+["The doctor treated the patient.","The doctor ignored the patient.","diff"],
+["The agent sent the money.","The agent received the money.","opp"],
+["The woman washed the car.","The woman painted the car.","diff"],
+["The company approved the loan.","The firm approved the loan.","same"],
+["The company approved the loan.","The company did not approve the loan.","opp"],
+["The man stole a phone.","The man stole a mobile.","same"],
+["The girl wrote a letter.","The girl never wrote a letter.","opp"]
+]}

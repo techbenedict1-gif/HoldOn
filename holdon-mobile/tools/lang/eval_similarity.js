@@ -1,0 +1,7 @@
+#!/usr/bin/env node
+/* Evaluates HoldOn semantic similarity on the authored pair set (data/lang/eval/similarity_pairs.json). Reports ROC-AUC of score vs label and accuracy at the best threshold. */
+const Sm = require('../../overlay/src/lib/lang/semantic'); const P = require('../../data/lang/eval/similarity_pairs.json').pairs;
+const sc = P.map(p => ({ s: Sm.similarity(p[0], p[1]).score, y: p[2], p })); let pos = 0, tot = 0; for (const a of sc) for (const b of sc) if (a.y === 1 && b.y === 0) { tot++; pos += a.s > b.s ? 1 : a.s === b.s ? 0.5 : 0; }
+const auc = pos / tot; let best = { acc: 0 }; for (const t of sc.map(x => x.s)) { const acc = sc.filter(x => (x.s >= t ? 1 : 0) === x.y).length / sc.length; if (acc > best.acc) best = { acc, t }; }
+const out = { pairs: P.length, auc: +auc.toFixed(3), best_accuracy: +best.acc.toFixed(3), threshold: +best.t.toFixed(3), mean_related: +(sc.filter(x => x.y).reduce((a, x) => a + x.s, 0) / sc.filter(x => x.y).length).toFixed(3), mean_unrelated: +(sc.filter(x => !x.y).reduce((a, x) => a + x.s, 0) / sc.filter(x => !x.y).length).toFixed(3) };
+console.log(JSON.stringify(out)); if (process.argv.includes('-v')) sc.sort((a, b) => b.s - a.s).forEach(x => console.log(x.s.toFixed(3), x.y, x.p[0], '|', x.p[1])); if (process.argv.includes('--json')) require('fs').writeFileSync(process.argv[process.argv.indexOf('--json') + 1], JSON.stringify(out, null, 1));

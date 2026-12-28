@@ -1,0 +1,70 @@
+{
+ "n_scam": 91,
+ "n_legit": 91,
+ "perturbations": {
+  "leet": {
+   "recall_raw": 0.791,
+   "recall_after_repair": 0.791,
+   "false_alarm_raw": 0,
+   "false_alarm_after_repair": 0,
+   "scam_texts_changed_by_repair": 45,
+   "mean_repair_ms": 1.73
+  },
+  "spaced": {
+   "recall_raw": 0.78,
+   "recall_after_repair": 0.78,
+   "false_alarm_raw": 0.011,
+   "false_alarm_after_repair": 0.011,
+   "scam_texts_changed_by_repair": 42,
+   "mean_repair_ms": 0.38
+  },
+  "homoglyph": {
+   "recall_raw": 0.78,
+   "recall_after_repair": 0.78,
+   "false_alarm_raw": 0.011,
+   "false_alarm_after_repair": 0.011,
+   "scam_texts_changed_by_repair": 48,
+   "mean_repair_ms": 0.34
+  },
+  "zerowidth": {
+   "recall_raw": 0.78,
+   "recall_after_repair": 0.78,
+   "false_alarm_raw": 0.011,
+   "false_alarm_after_repair": 0.011,
+   "scam_texts_changed_by_repair": 60,
+   "mean_repair_ms": 0.26
+  },
+  "typos": {
+   "recall_raw": 0.747,
+   "recall_after_repair": 0.747,
+   "false_alarm_raw": 0,
+   "false_alarm_after_repair": 0,
+   "scam_texts_changed_by_repair": 38,
+   "mean_repair_ms": 4.49
+  },
+  "defang": {
+   "recall_raw": 0.78,
+   "recall_after_repair": 0.78,
+   "false_alarm_raw": 0.011,
+   "false_alarm_after_repair": 0.011,
+   "scam_texts_changed_by_repair": 4,
+   "mean_repair_ms": 0.29
+  },
+  "mixed": {
+   "recall_raw": 0.758,
+   "recall_after_repair": 0.769,
+   "false_alarm_raw": 0.022,
+   "false_alarm_after_repair": 0.022,
+   "scam_texts_changed_by_repair": 61,
+   "mean_repair_ms": 5.56
+  },
+  "clean": {
+   "recall_raw": 0.78,
+   "recall_after_repair": 0.78,
+   "false_alarm_raw": 0.011,
+   "false_alarm_after_repair": 0.011,
+   "scam_texts_changed_by_repair": 4,
+   "mean_repair_ms": 0.25
+  }
+ }
+}

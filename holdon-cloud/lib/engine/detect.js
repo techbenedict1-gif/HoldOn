@@ -4,7 +4,9 @@ const E = require('./engine');
 const { predict } = require('./ml');
 const { tactics } = require('./tactics');
 const { normalizeText } = require('./normalize');
-const ST = require('./stack'), STACKER = require('./stacker.json');
+const { probability } = require('./net'), NET = require('./net.json');
+/* Thresholds on the neural layer, chosen on the development set (data/dev.jsonl), never on the sealed set. */
+const P_ALARM = 0.85, P_SCAM = 0.95, P_VERIFY = 0.5, P_CALM = 0.25;
 let MODEL = null;
 /** Rules that describe ordinary commerce (asking for payment, delivery, receipts) can never be strong evidence on their own. */
 const WEAK = new Set(['rcpt', 'del', 'mon', 'cry', 'clk', 'chan', 'greet', 'auth', 'caps', 'urg']);
@@ -30,14 +32,24 @@ function assessUncached(raw, model) {
   }
   const strong = mlStrong || strongRule(r, t) || t.asks.some(a => a.id === 'cred' || a.id === 'access') || (t.asks.length > 0 && t.levers.some(l => ['fear', 'secrecy', 'authority'].includes(l.id))) || r.hits.some(h => h.r.id === 'blk');
   if (!strong && score > 64) score = 64;
-  // States decide how loud the app is. Only strong evidence can raise an alarm. Everything else is a gentle "check who you are dealing with".
-  const alarm = strong && score >= 40;
-  const state = score < 15 ? 'clear' : score < 40 ? 'note' : !strong ? 'verify' : score >= 70 ? 'scam' : 'warn';
+  // Two independent opinions: the explainable layers above, and the neural text layer (which also reads Pidgin, Hausa, Yoruba and Igbo).
+  const p = probability(NET, text), hard = t.asks.some(a => a.id === 'cred' || a.id === 'access') || r.hits.some(h => h.r.id === 'blk') || r.links.some(l => l.score >= 60);
+  let alarm = strong && score >= 40;
+  if (alarm && !hard && p < P_CALM) alarm = false; // the words matched a rule, but the message as a whole reads as ordinary
+  // Asking to be paid is ordinary trade. With no pressure, no link and no secret requested, it gets "verify first", never an alarm.
+  const trade = !hard && !t.levers.length && !r.links.length && t.asks.some(a => a.id === 'pay') && t.asks.every(a => a.id === 'pay' || a.id === 'channel');
+  if (trade && !r.hits.some(h => h.r.w >= 0.3 && !WEAK.has(h.r.id))) alarm = false;
+  const netAlarm = !trade && p >= P_ALARM && (!t.safe || p >= P_SCAM);
+  if (netAlarm) { alarm = true; score = Math.max(score, Math.round(p * 100) - (p >= P_SCAM ? 0 : 15)); }
+  let state;
+  if (alarm) state = score >= 70 ? 'scam' : 'warn';
+  else if (p >= P_VERIFY) { state = 'verify'; score = Math.min(Math.max(score, 40), 64); }
+  else if (p < P_CALM && !hard) { state = 'clear'; score = Math.min(score, 14); }
+  else { score = Math.min(score, 64); state = score < 15 ? 'clear' : score < 40 ? 'note' : 'verify'; }
   const lvl = state === 'scam' ? 3 : state === 'warn' ? 2 : (state === 'verify' || state === 'note') ? 1 : 0;
-  // The learned layer is used only to report how sure we are. It is NOT allowed to raise alarms: at its strictest setting it caught a few more scams
-  // but raised 13x more alarms on honest groups, and protecting honest people comes first.
-  let confidence = null; if (ml) { const p = ST.predictStack(STACKER, ST.vector(r, t, ml, text)); const sure = state === 'clear' || state === 'note' ? 1 - p : p; confidence = { p: +p.toFixed(3), level: sure >= 0.9 ? 'high' : sure >= 0.65 ? 'medium' : 'low' }; }
-  const evidence = [r.score >= 40 && 'rules', (t.asks.length && t.levers.length) && 'structure', (ml && ml.scam >= 0.8) && 'model'].filter(Boolean);
-  return { ...r, rulesScore: r.score, ml, tactics: t, score, lvl, strong, alarm, state, evidence, confidence, text };
+  const sure = alarm || state === 'verify' ? p : 1 - p;
+  const confidence = { p: +p.toFixed(3), level: sure >= 0.9 ? 'high' : sure >= 0.65 ? 'medium' : 'low' };
+  const evidence = [r.score >= 40 && 'rules', (t.asks.length && t.levers.length) && 'structure', p >= P_ALARM && 'model'].filter(Boolean);
+  return { ...r, rulesScore: r.score, ml, tactics: t, score, lvl, strong: strong || netAlarm, alarm, state, evidence, confidence, prob: p, text };
 }
 module.exports = { assess, setModel, clearCache };

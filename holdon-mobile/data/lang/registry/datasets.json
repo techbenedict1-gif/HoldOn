@@ -1,0 +1,276 @@
+{
+  "datasets": [
+    {
+      "id": "exais_funaab_sms",
+      "publisher": "Federal University of Agriculture Abeokuta (Onashoga, Abayomi-Alli, Sodiya, Ojo 2015)",
+      "source_url": "https://github.com/AbayomiAlli/SMS-Spam-Dataset",
+      "downloaded": "2026-12-22",
+      "archive_sha256": "5911f5bb8ec6a6bf29068de1a44f27cad660d2334a446f2e3cf11220d8bdf222",
+      "licence": "NONE STATED in repo",
+      "commercial_use": "unverified - treat as NOT permitted",
+      "redistribution": "NO - not bundled; local evaluation only",
+      "records_raw": 5240,
+      "records_kept_after_dedup": 3789,
+      "labels": {
+        "SPAM": 1429,
+        "HAM": 2360
+      },
+      "label_definition": "SPAM = unwanted SMS (promos, network notices, junk) as judged by 20 volunteers; NOT a fraud label",
+      "collection": "20 consenting university volunteers, 2014, real phones, both inbound and outbound",
+      "verification": "volunteer-labelled, 114 label conflicts among duplicates",
+      "kind": "real",
+      "known_biases": "one campus community, 2014 era, spam!=fraud, contains personal chat, outgoing messages",
+      "privacy": "phones/emails/long numbers redacted at ingest; contact metadata dropped",
+      "review": "obtain written permission from authors before any bundling"
+    },
+    {
+      "id": "psyscam_d2",
+      "publisher": "PsyScam authors (EMNLP 2025 submission)",
+      "source_url": "https://github.com/KiteFlyKid/PsyScam",
+      "downloaded": "2026-12-22",
+      "archive_sha256": "7457ce652f26c3e339018544aa2915cc9338506d1995bc6867e71863bd2c7652",
+      "licence": "NONE STATED; full set 'available on request, research only'",
+      "commercial_use": "unverified - treat as NOT permitted",
+      "redistribution": "NO - not bundled; local evaluation only",
+      "records_raw": 730,
+      "records_kept_after_dedup": 730,
+      "labels": {
+        "SCAM_REPORT": 730
+      },
+      "label_definition": "victim-submitted scam reports (BBB-style); psychological-technique annotations in column PTs",
+      "collection": "user-submitted scam reports from public tracker; mostly US",
+      "verification": "unverified user reports (annotations by authors)",
+      "kind": "real, unverified reports",
+      "known_biases": "US-centric, positives only, narrative mixed with scam text, tracker was source of toll/phishing waves",
+      "privacy": "emails/phones/numbers redacted at ingest",
+      "review": "request licence from authors"
+    },
+    {
+      "id": "oewn_2024",
+      "publisher": "Open English WordNet",
+      "licence": "CC BY 4.0",
+      "commercial_use": "yes",
+      "redistribution": "yes with attribution",
+      "kind": "expert-built lexicon",
+      "records_raw": 120630,
+      "downloaded": "2026-12-20"
+    },
+    {
+      "id": "ud_english_ewt",
+      "publisher": "Universal Dependencies",
+      "source_url": "https://github.com/UniversalDependencies/UD_English-EWT",
+      "licence": "CC BY-SA 4.0 (some text subsets have other terms, see README)",
+      "commercial_use": "yes with share-alike",
+      "redistribution": "with share-alike",
+      "kind": "expert-annotated web text",
+      "downloaded": "2026-12-21",
+      "used_for": "measurement only so far; also non-email genres (reviews/answers/newsgroup/weblog, train split only) as formal LEGITIMATE text for net_formal.json (trained model derived from CC BY-SA 4.0 data: keep share-alike attribution)"
+    },
+    {
+      "id": "csc_geo",
+      "publisher": "dr5hn",
+      "source_url": "https://github.com/dr5hn/countries-states-cities-database",
+      "licence": "ODbL 1.0",
+      "commercial_use": "yes with share-alike database terms",
+      "kind": "public geography",
+      "downloaded": "2026-12-21",
+      "used_for": "entity gazetteer (data/geo_africa.json)"
+    },
+    {
+      "id": "ud_english_gum",
+      "publisher": "Georgetown University (GUM)",
+      "source_url": "https://github.com/UniversalDependencies/UD_English-GUM",
+      "licence": "CC BY-NC-SA 4.0",
+      "commercial_use": "NO",
+      "redistribution": "NO (not bundled)",
+      "kind": "expert-annotated multi-genre text",
+      "downloaded": "2026-12-22",
+      "used_for": "EXCLUDED: non-commercial licence, locked out of training AND evaluation (owner decision 2026-12-26). Not used; any earlier figure derived from it is withdrawn.",
+      "records_raw": null,
+      "status": "excluded_noncommercial"
+    },
+    {
+      "id": "ud_english_lines",
+      "publisher": "Linkoping University (LinES)",
+      "source_url": "https://github.com/UniversalDependencies/UD_English-LinES",
+      "licence": "CC BY-NC-SA 4.0",
+      "commercial_use": "NO",
+      "redistribution": "NO (not bundled)",
+      "kind": "expert-annotated parallel text",
+      "downloaded": "2026-12-22",
+      "used_for": "EXCLUDED: non-commercial licence, locked out of training AND evaluation (owner decision 2026-12-26). Not used; any earlier figure derived from it is withdrawn.",
+      "records_raw": null,
+      "status": "excluded_noncommercial"
+    },
+    {
+      "id": "gemoji",
+      "publisher": "GitHub, Inc.",
+      "source_url": "https://github.com/github/gemoji",
+      "commit": "fadaeaf1f1a9be82b321316a6c5502e43138b2f6",
+      "downloaded": "2026-12-24",
+      "licence": "MIT (Copyright 2019 GitHub, Inc.)",
+      "commercial_use": "yes (MIT)",
+      "redistribution": "YES with licence notice",
+      "kind": "reference",
+      "used_for": "emoji names/categories/tags knowledge base only (no training)",
+      "bundled_as": "overlay/src/lib/lang/data/emoji_kb.json (1,870 entries, 128 KB; built by tools/emoji/build_emoji_kb.js)",
+      "status": "downloaded+processed+integrated+tested",
+      "known_biases": "no Unicode CLDR annotations (unicode.org and raw.githubusercontent blocked here); no sentiment/sarcasm labels; GitHub-era emoji set"
+    },
+    {
+      "id": "naijasenti",
+      "publisher": "HausaNLP / Muhammad et al. 2022 (NaijaSenti v1.0.0)",
+      "source_url": "https://github.com/hausanlp/NaijaSenti",
+      "downloaded": "2026-12-24",
+      "licence": "CC BY 4.0",
+      "commercial_use": "yes with attribution",
+      "redistribution": "YES with attribution (not bundled here for size; rebuild via tools/data/pipeline.py)",
+      "kind": "real",
+      "records_raw": 63550,
+      "records_kept_after_dedup": 61017,
+      "labels": {
+        "note": "sentiment only (pos/neg/neu); NOT fraud labels; all stored as risk_label=unverified"
+      },
+      "used_for": "real Nigerian-language (pcm/yo/ig/ha) ORDINARY text: false-alarm probing and negatives for the open context model",
+      "known_biases": "Twitter, 2019-2021, sentiment-annotated; not SMS; no scams",
+      "privacy": "@mentions redacted at ingest"
+    },
+    {
+      "id": "frequencywords",
+      "publisher": "hermitdave/FrequencyWords",
+      "source_url": "https://github.com/hermitdave/FrequencyWords",
+      "downloaded": "2026-12-24",
+      "licence": "code MIT; content CC BY-SA 4.0",
+      "commercial_use": "yes with share-alike",
+      "redistribution": "share-alike only",
+      "kind": "reference",
+      "used_for": "cloned (2 GB) but NOT yet used",
+      "status": "cloned, unused"
+    },
+    {
+      "id": "masakhaner",
+      "publisher": "Masakhane",
+      "source_url": "https://github.com/masakhane-io/masakhane-ner",
+      "downloaded": "2026-12-24",
+      "licence": "dataset CC BY-NC 4.0",
+      "commercial_use": "NO",
+      "redistribution": "NO for commercial products; evaluation only",
+      "kind": "real",
+      "used_for": "EXCLUDED: non-commercial licence, locked out of training AND evaluation (owner decision 2026-12-26). Not used; any earlier figure derived from it is withdrawn.",
+      "status": "excluded_noncommercial"
+    },
+    {
+      "id": "enron_spam",
+      "publisher": "Metsis, Androutsopoulos, Paliouras (CEAS 2006); CSV mirror by MWiechmann",
+      "source_url": "https://github.com/MWiechmann/enron_spam_data",
+      "commit": "e73c300263040f84b954e969ac06821c31cff47a",
+      "downloaded": "2026-12-25",
+      "archive_sha256": "see data/lang/registry (not computed)",
+      "licence": "mirror repo GPL-3.0; underlying corpus terms not stated in the mirror",
+      "commercial_use": "unverified - treat as NOT permitted",
+      "redistribution": "NO - local evaluation only, not bundled, not used for training",
+      "records_raw": 33716,
+      "records_kept_after_dedup": 29846,
+      "labels": {
+        "spam": 17171,
+        "ham": 16545
+      },
+      "label_definition": "spam/ham as assigned by the original authors; spam is promotional/junk mail, NOT a fraud label",
+      "collection": "Enron employee mail (ham) plus separately collected spam, 1999-2005",
+      "verification": "authors' labelling; not human-verified for fraud",
+      "kind": "real",
+      "known_biases": "corporate US English, 2000s, pre-tokenised and lower-cased, long emails (median 675 chars), spam mostly pharma/promo",
+      "privacy": "contains real names/addresses of corporate staff; not stored in the HoldOn database; probe prints only 110-char excerpts of ham alarms locally",
+      "used_for": "evaluation only: V1/veto false-alarm probe on long formal English (tools/data/probe_enron.js, tools/net/eval_formal.js)"
+    },
+    {
+      "id": "ncsu_sms_gateways",
+      "publisher": "NC State / Nahapetyan, Prasad, Childs, Oest, Ladwig, Kapravelos, Reaves (IEEE S&P 2024)",
+      "source_url": "https://github.com/wspr-ncsu/sms-phishing",
+      "commit": "a4f18cedc9909cbf8234eea3c2028080a1e95cd4",
+      "downloaded": "2026-12-25",
+      "archive_sha256": "5ea77d3fe964e95f6323f3f6688b109fe23ded86ba0b0a5433c0df9cc637b220 (tree hash, tools/acquire)",
+      "licence": "MIT (LICENSE file read)",
+      "commercial_use": "yes (MIT, keep notice)",
+      "redistribution": "YES with MIT notice (not bundled here for size/privacy; rebuild via acquisition engine)",
+      "records_raw": 68029,
+      "records_kept_after_dedup": 14282,
+      "labels": {
+        "flag": "phishing (VirusTotal/APWG flagged); automated, not human-verified"
+      },
+      "label_definition": "messages collected from public SMS gateways that VirusTotal or APWG marked as phishing; includes gambling/promo spam",
+      "collection": "public SMS gateways, 2022",
+      "verification": "automated flags only",
+      "kind": "real",
+      "known_biases": "mostly English/Latin script, US/EU-centred destinations, many near-identical campaign messages (5,979 campaigns after near-dup grouping), no legitimate counterpart, no African/Nigerian-language content",
+      "privacy": "destination phone numbers DROPPED at ingest; numbers inside messages redacted",
+      "used_for": "real-world scam recall test (tools/data/eval_ncsu.js) and training of open context model v0.3 and candidate net (exact group <40 only; 40-59 tuning; >=60 final test)"
+    }
+  ],
+  "blocked_or_unverified": [
+    {
+      "id": "PhishTank (data.phishtank.com)",
+      "status": "BLOCKED by session network allowlist (HTTP 403 at proxy)",
+      "action": "ask user to allow host or supply file; licence not yet verified"
+    },
+    {
+      "id": "URLhaus abuse.ch",
+      "status": "BLOCKED by session network allowlist (HTTP 403 at proxy)",
+      "action": "ask user to allow host or supply file; licence not yet verified"
+    },
+    {
+      "id": "UCI SMS Spam Collection (archive.ics.uci.edu)",
+      "status": "BLOCKED by session network allowlist (HTTP 403 at proxy)",
+      "action": "ask user to allow host or supply file; licence not yet verified"
+    },
+    {
+      "id": "OpenPhish",
+      "status": "BLOCKED by session network allowlist (HTTP 403 at proxy)",
+      "action": "ask user to allow host or supply file; licence not yet verified"
+    },
+    {
+      "id": "arXiv/papers",
+      "status": "BLOCKED by session network allowlist (HTTP 403 at proxy)",
+      "action": "ask user to allow host or supply file; licence not yet verified"
+    },
+    {
+      "id": "HuggingFace (ScamBench training corpus: CC-BY-SA-4.0, but SYNTHETIC per its own tags)",
+      "status": "BLOCKED by session network allowlist (HTTP 403 at proxy)",
+      "action": "ask user to allow host or supply file; licence not yet verified"
+    },
+    {
+      "id": "github.com/mshenoda/spam-messages-dataset (guessed name)",
+      "status": "add_repo refused: repository not reachable (likely wrong name or private); no data",
+      "action": "verify the exact repository name/URL with the user before retrying"
+    },
+    {
+      "id": "github.com/stefan-it/nigerian-pidgin, diptamath/Nigerian-Pidgin-sentiment, okwudiliofor/scam-sms, ThiagoAmbrosio/smishing-dataset (guessed names)",
+      "status": "add_repo refused: not reachable; no data acquired; names were guesses, not verified resources",
+      "action": "verify the exact repository name/URL with the user before retrying"
+    },
+    {
+      "id": "github.com/GregaVrbancic/Phishing-Dataset",
+      "status": "reachable but URL-feature vectors, not message text; not downloaded",
+      "action": "verify the exact repository name/URL with the user before retrying"
+    },
+    {
+      "id": "smish_dt (MarazMia aggregator)",
+      "status": "cloned to quarantine; NO licence file; aggregates 14 upstream sets (not independent)",
+      "action": "use upstream originals with stated licences; ask maintainer"
+    },
+    {
+      "id": "spamhunter, spstudy_super, kor_smishing, revised_indian_sms, phishing_dataset_url_features",
+      "status": "cloned to quarantine; NO licence file",
+      "action": "contact authors; do not use for training/eval claims until licence stated"
+    },
+    {
+      "id": "uci_sms_spam / urlhaus / openphish / phishtank hosts",
+      "status": "BLOCKED by network allowlist (403 / DNS) - recorded in data/acquire/ledger.jsonl",
+      "action": "ask user to allow hosts or supply files"
+    }
+  ],
+  "not_found": [
+    "AfriScam: no public repo found by search; may not exist publicly",
+    "Bongoscam (Swahili, ~1.5k): author's post only; no verified repo/licence"
+  ]
+}

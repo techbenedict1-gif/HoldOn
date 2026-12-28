@@ -17,7 +17,6 @@ export async function lookup(c, kind, value) {
 export const reportScam = (c, b) => api(c, '/v1/report', { method: 'POST', body: JSON.stringify(b) });
 export const fetchFeed = (c, since) => api(c, '/v1/feed?since=' + (since || 0));
 export const strategies = c => api(c, '/v1/strategies');
-export const plans = c => api(c, '/v1/billing/plans');
 /** Adds community evidence to a local result. A failure never breaks the local answer. */
 export async function enrich(c, r) {
   if (!ready(c)) return r; const out = [];

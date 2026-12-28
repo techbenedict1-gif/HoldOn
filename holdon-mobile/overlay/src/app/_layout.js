@@ -27,5 +27,5 @@ export default function Layout() {
   return h(React.Fragment, null,
     h(StatusBar, { style: 'auto' }), h(Guards),
     h(Tabs, { screenOptions: { headerShown: false, tabBarActiveTintColor: c.tide, tabBarInactiveTintColor: c.mute, tabBarStyle: { backgroundColor: c.card, borderTopColor: c.line }, tabBarLabelStyle: { fontWeight: '700', fontSize: 11 } } },
-      tab('index', 'Check', 'shield-checkmark'), tab('verify', 'Verify', 'search'), tab('rescue', 'It happened', 'medkit'), tab('train', 'Train', 'school'), tab('shield', 'Shield', 'lock-closed'), h(Tabs.Screen, { key: 'plans', name: 'plans', options: { href: null } }), h(Tabs.Screen, { key: 'alerts', name: 'alerts', options: { href: null } })));
+      tab('index', 'Check', 'shield-checkmark'), tab('verify', 'Verify', 'search'), tab('rescue', 'It happened', 'medkit'), tab('train', 'Train', 'school'), tab('shield', 'Shield', 'lock-closed'), h(Tabs.Screen, { key: 'alerts', name: 'alerts', options: { href: null } })));
 }

@@ -4,6 +4,9 @@ const E = require('./engine');
 const D = require('./detect');
 
 /** Full assessment of a message: rules + trained model. Runs entirely on the device. */
+import { assessUnified } from './orchestrator';
+/** Unified assessment (V1 + language + patterns + context + conversation) with evidence and observable module runs. */
+export const analyzeUnified = (text, opts) => assessUnified(String(text || ''), opts);
 export const analyze = text => D.assess(String(text || ''), MODEL);
 export const analyzeURL = u => E.analyzeURL(u);
 export const analyzePhone = (n, home, claim) => E.analyzePhone(n, home, claim);

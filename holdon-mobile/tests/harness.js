@@ -87,7 +87,6 @@ async function load(file) { return require(BUILD + '/' + file).default; }
   a = app(await load('app/shield.js')); await a.press('Turn on community protection'); await a.type('Server address', 'http://cloud.test'); await a.press('Sync now'); ok(a.has('Connected.'), 'community sync');
   a = app(await load('app/index.js')); await a.type('Paste the SMS', 'Hello dear, claim your reward now at http://bad-reported.top/x and keep this between us.'); await a.press('Check message'); await sleep(); await sleep(); a.root.render(); ok(a.has('Community reports') && a.has('reported as part of a scam by 5 people'), 'community report shown on result'); ok(a.has('The pattern behind it') || a.has('Why this looks suspicious'), 'pattern card');
   await a.press('It was a scam'); await sleep(); ok(global.__reported >= 1, 'report sent to community on feedback');
-  a = app(await load('app/plans.js')); ok(a.has('Free') && a.has('Plus') && a.has('Business'), 'plans screen');
   a = app(await load('app/_layout.js')); ok(!!a.root.tree, 'layout renders');
   console.log(`\n${passes} checks passed, ${fails} failed`); process.exit(fails ? 1 : 0);
 })().catch(e => { console.log('CRASH', e.stack.split('\n').slice(0, 6).join('\n')); process.exit(2); });

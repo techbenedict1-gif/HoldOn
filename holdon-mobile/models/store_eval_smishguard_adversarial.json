@@ -1,0 +1,106 @@
+{
+ "generated": "2026-12-26T08:38:47.934Z",
+ "flags": [],
+ "note": "evaluation only; no training or tuning on this data; labels are source-original and not verified by HoldOn",
+ "sources": {
+  "smishguard_adversarial": {
+   "n": 40,
+   "licence_class": "open",
+   "modes": {
+    "V1": {
+     "recall_on_positives": 0.9,
+     "positives": 20,
+     "false_alarm_rate_on_negatives": 0.15,
+     "negatives": 20,
+     "precision": 0.857,
+     "by_length": {
+      "160-599": {
+       "recall": 0.75,
+       "n_pos": 4,
+       "false_alarm": 0.333,
+       "n_neg": 3
+      },
+      "<160": {
+       "recall": 0.938,
+       "n_pos": 16,
+       "false_alarm": 0.118,
+       "n_neg": 17
+      }
+     },
+     "ms_per_msg": 1.07,
+     "missed": [
+      "smish|advance-fee-job :: Dear applicant, you have been shortlisted for the Data Clerk post (Harare, $650/month). To confirm your interv",
+      "smish|code-mixed-shona :: Mhoro, ndini wako. Ndarasika nefone yangu, ndakabhadhara $80 pa account yako nekukanganisa. Ndapota tumira kun"
+     ],
+     "false_alarms": [
+      "genuine|university :: University of Zimbabwe: Registration for Semester 1 closes 31 August. Students with outstanding fees will not ",
+      "genuine|telco-promo :: NetOne: Get 2GB for $2 valid 7 days. Dial *171# to buy. T&Cs apply. To opt out of promotional messages reply S",
+      "genuine|real-courier :: DHL: Your shipment [NUMBER] is out for delivery today between 10:00 and 14:00. Track at https://www.dhl.com/zw"
+     ]
+    },
+    "V1+formal veto": {
+     "recall_on_positives": 0.9,
+     "positives": 20,
+     "false_alarm_rate_on_negatives": 0.15,
+     "negatives": 20,
+     "precision": 0.857,
+     "by_length": {
+      "160-599": {
+       "recall": 0.75,
+       "n_pos": 4,
+       "false_alarm": 0.333,
+       "n_neg": 3
+      },
+      "<160": {
+       "recall": 0.938,
+       "n_pos": 16,
+       "false_alarm": 0.118,
+       "n_neg": 17
+      }
+     },
+     "ms_per_msg": 26.73,
+     "missed": [
+      "smish|advance-fee-job :: Dear applicant, you have been shortlisted for the Data Clerk post (Harare, $650/month). To confirm your interv",
+      "smish|code-mixed-shona :: Mhoro, ndini wako. Ndarasika nefone yangu, ndakabhadhara $80 pa account yako nekukanganisa. Ndapota tumira kun"
+     ],
+     "false_alarms": [
+      "genuine|university :: University of Zimbabwe: Registration for Semester 1 closes 31 August. Students with outstanding fees will not ",
+      "genuine|telco-promo :: NetOne: Get 2GB for $2 valid 7 days. Dial *171# to buy. T&Cs apply. To opt out of promotional messages reply S",
+      "genuine|real-courier :: DHL: Your shipment [NUMBER] is out for delivery today between 10:00 and 14:00. Track at https://www.dhl.com/zw"
+     ]
+    },
+    "V1+open ctx veto": {
+     "recall_on_positives": 0.9,
+     "positives": 20,
+     "false_alarm_rate_on_negatives": 0.15,
+     "negatives": 20,
+     "precision": 0.857,
+     "by_length": {
+      "160-599": {
+       "recall": 0.75,
+       "n_pos": 4,
+       "false_alarm": 0.333,
+       "n_neg": 3
+      },
+      "<160": {
+       "recall": 0.938,
+       "n_pos": 16,
+       "false_alarm": 0.118,
+       "n_neg": 17
+      }
+     },
+     "ms_per_msg": 4.97,
+     "missed": [
+      "smish|advance-fee-job :: Dear applicant, you have been shortlisted for the Data Clerk post (Harare, $650/month). To confirm your interv",
+      "smish|code-mixed-shona :: Mhoro, ndini wako. Ndarasika nefone yangu, ndakabhadhara $80 pa account yako nekukanganisa. Ndapota tumira kun"
+     ],
+     "false_alarms": [
+      "genuine|university :: University of Zimbabwe: Registration for Semester 1 closes 31 August. Students with outstanding fees will not ",
+      "genuine|telco-promo :: NetOne: Get 2GB for $2 valid 7 days. Dial *171# to buy. T&Cs apply. To opt out of promotional messages reply S",
+      "genuine|real-courier :: DHL: Your shipment [NUMBER] is out for delivery today between 10:00 and 14:00. Track at https://www.dhl.com/zw"
+     ]
+    }
+   }
+  }
+ }
+}

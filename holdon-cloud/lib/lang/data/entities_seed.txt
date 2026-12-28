@@ -1,0 +1,202 @@
+# id|name|type|country|domain|aliases (;)|official domains (;) only when certain|ambiguous common word (1)
+gtbank|Guaranty Trust Bank|bank|NG|banking|GTBank;GTB;GT Bank;GTCO;Guaranty Trust;Guaranty Trust Holding|gtbank.com;gtco.com|
+access|Access Bank|bank|NG|banking|Access Bank Plc;AccessBank;Access More;Access Holdings|accessbankplc.com;accessbankng.com|1
+zenith|Zenith Bank|bank|NG|banking|Zenith;ZenithBank;Zenith Bank Plc|zenithbank.com|
+uba|United Bank for Africa|bank|NG|banking|UBA;U.B.A;UBA Group|ubagroup.com|
+firstbank|First Bank of Nigeria|bank|NG|banking|FirstBank;First Bank;FBN;FBNHoldings;First Bank Nigeria|firstbanknigeria.com;fbnholdings.com|1
+fidelity|Fidelity Bank|bank|NG|banking|Fidelity;FidelityBank|fidelitybank.ng|1
+fcmb|First City Monument Bank|bank|NG|banking|FCMB;First City Monument|fcmb.com|
+sterling|Sterling Bank|bank|NG|banking|SterlingBank;Sterling One|sterling.ng|1
+stanbic|Stanbic IBTC Bank|bank|NG|banking|Stanbic;Stanbic IBTC;IBTC|stanbicibtcbank.com|
+unionbank|Union Bank of Nigeria|bank|NG|banking|Union Bank;UnionBank|unionbankng.com|1
+wema|Wema Bank|bank|NG|banking|Wema;ALAT;ALAT by Wema|wemabank.com;alat.ng|
+polaris|Polaris Bank|bank|NG|banking|Polaris;Skye Bank|polarisbanklimited.com|1
+keystone|Keystone Bank|bank|NG|banking|Keystone|keystonebankng.com|1
+ecobank|Ecobank Nigeria|bank|NG|banking|Ecobank;Eco Bank|ecobank.com|
+heritage|Heritage Bank|bank|NG|banking|Heritage|hbng.com|1
+unity|Unity Bank|bank|NG|banking|Unity|unitybankng.com|1
+jaiz|Jaiz Bank|bank|NG|banking|Jaiz|jaizbankplc.com|
+providus|Providus Bank|bank|NG|banking|Providus|providusbank.com|
+titan|Titan Trust Bank|bank|NG|banking|Titan Trust;Titan Bank|titantrustbank.com|1
+globus|Globus Bank|bank|NG|banking|Globus|globusbank.com|1
+lotus|Lotus Bank|bank|NG|banking|Lotus|lotusbank.com|1
+parallex|Parallex Bank|bank|NG|banking|Parallex|parallexbank.com|
+suntrust|SunTrust Bank Nigeria|bank|NG|banking|SunTrust|suntrustng.com|1
+taj|TAJBank|bank|NG|banking|TAJ Bank;Taj Bank|tajbank.com|
+optimus|Optimus Bank|bank|NG|banking|Optimus|optimusbank.com|1
+premium|PremiumTrust Bank|bank|NG|banking|Premium Trust;PremiumTrust|premiumtrustbank.com|1
+citibank|Citibank Nigeria|bank|NG|banking|Citibank;Citi;Citi Bank|citibank.com;citi.com|
+standardchartered|Standard Chartered Bank|bank|GB|banking|Standard Chartered;StanChart;SCB|sc.com|
+hsbc|HSBC|bank|GB|banking|HSBC Bank|hsbc.com|
+barclays|Barclays|bank|GB|banking|Barclays Bank|barclays.co.uk|
+chase|JPMorgan Chase|bank|US|banking|Chase;JP Morgan;JPMorgan|chase.com;jpmorgan.com|1
+bofa|Bank of America|bank|US|banking|BofA;BoA|bankofamerica.com|
+wellsfargo|Wells Fargo|bank|US|banking|Wells Fargo Bank|wellsfargo.com|
+opay|OPay|fintech|NG|banking|Opay;O-Pay;OPay Digital;Opay Nigeria|opayweb.com|
+palmpay|PalmPay|fintech|NG|banking|Palmpay;Palm Pay|palmpay.com|
+moniepoint|Moniepoint|fintech|NG|banking|Monie Point;TeamApt;Moniepoint MFB|moniepoint.com|
+kuda|Kuda Bank|fintech|NG|banking|Kuda;Kuda MFB|kuda.com|
+paystack|Paystack|fintech|NG|payments|Pay Stack|paystack.com|
+flutterwave|Flutterwave|fintech|NG|payments|Flutter Wave;Rave;Barter|flutterwave.com|
+carbon|Carbon|fintech|NG|banking|Carbon Credit;Paylater|getcarbon.co|1
+fairmoney|FairMoney|fintech|NG|banking|Fair Money|fairmoney.io|
+branch|Branch|fintech|NG|banking|Branch International|branch.co|1
+piggyvest|PiggyVest|fintech|NG|investment|Piggy Vest;Piggy;Risevest|piggyvest.com|
+cowrywise|Cowrywise|fintech|NG|investment|Cowry Wise|cowrywise.com|
+risevest|Risevest|fintech|NG|investment|Rise Vest;Rise|risevest.com|1
+chippercash|Chipper Cash|fintech|US|banking|Chipper|chippercash.com|
+paga|Paga|fintech|NG|payments|Paga Nigeria|mypaga.com|
+interswitch|Interswitch|fintech|NG|payments|Quickteller;Verve;Interswitch Group|interswitchgroup.com;quickteller.com|
+remita|Remita|fintech|NG|payments|SystemSpecs;Remita Pay|remita.net|
+nibss|NIBSS|regulator|NG|banking|Nigeria Inter-Bank Settlement System;NIBSS Plc|nibss-plc.com.ng|
+cbn|Central Bank of Nigeria|regulator|NG|government|CBN;C.B.N|cbn.gov.ng|
+efcc|Economic and Financial Crimes Commission|government|NG|government|EFCC;E.F.C.C|efcc.gov.ng|
+icpc|Independent Corrupt Practices Commission|government|NG|government|ICPC|icpc.gov.ng|
+nimc|National Identity Management Commission|government|NG|government|NIMC;NIN Office|nimc.gov.ng|
+firs|Federal Inland Revenue Service|government|NG|government|FIRS|firs.gov.ng|
+frsc|Federal Road Safety Corps|government|NG|government|FRSC;Road Safety|frsc.gov.ng|
+ndlea|National Drug Law Enforcement Agency|government|NG|government|NDLEA|ndlea.gov.ng|
+ncc|Nigerian Communications Commission|regulator|NG|telecom|NCC|ncc.gov.ng|
+nafdac|NAFDAC|regulator|NG|government|National Agency for Food and Drug Administration and Control|nafdac.gov.ng|
+jamb|JAMB|government|NG|education|Joint Admissions and Matriculation Board;UTME Board|jamb.gov.ng;jamb.org.ng|
+waec|WAEC|government|NG|education|West African Examinations Council|waecdirect.org;waecnigeria.org|
+neco|NECO|government|NG|education|National Examinations Council|neco.gov.ng|
+nysc|NYSC|government|NG|education|National Youth Service Corps;Youth Corps|nysc.gov.ng|
+cac|Corporate Affairs Commission|government|NG|government|CAC|cac.gov.ng|
+inec|INEC|government|NG|government|Independent National Electoral Commission|inecnigeria.org|
+sec|Securities and Exchange Commission|regulator|NG|investment|SEC Nigeria;SEC|sec.gov.ng|1
+pencom|PenCom|regulator|NG|government|National Pension Commission;Pension Commission;PenCom Nigeria|pencom.gov.ng|
+ndic|NDIC|regulator|NG|banking|Nigeria Deposit Insurance Corporation|ndic.gov.ng|
+nnpc|NNPC|government|NG|government|Nigerian National Petroleum Company;NNPC Limited;NNPCL|nnpcgroup.com|
+nipost|NIPOST|government|NG|logistics|Nigerian Postal Service;Nigeria Post|nipost.gov.ng|
+customs|Nigeria Customs Service|government|NG|government|Customs;NCS;Nigerian Customs|customs.gov.ng|1
+immigration|Nigeria Immigration Service|government|NG|government|NIS;Immigration;Nigerian Immigration|immigration.gov.ng|1
+police|Nigeria Police Force|government|NG|government|NPF;Police;Nigerian Police|npf.gov.ng|1
+dss|Department of State Services|government|NG|government|DSS;SSS;State Security Service|dss.gov.ng|
+nelfund|NELFUND|government|NG|education|Nigerian Education Loan Fund;Student Loan|nelf.gov.ng|
+nsitf|NSITF|government|NG|government|Nigeria Social Insurance Trust Fund|nsitf.gov.ng|
+itf|ITF|government|NG|government|Industrial Training Fund|itf.gov.ng|
+ncs|NCS|government|NG|government|Nigerian Correctional Service|corrections.gov.ng|
+mtn|MTN Nigeria|telco|NG|telecom|MTN;MTN NG;MyMTN;MTN Group;Y'ello|mtn.ng;mtn.com;mtnonline.com|
+airtel|Airtel Nigeria|telco|NG|telecom|Airtel;Airtel NG;MyAirtel|airtel.com.ng;airtel.africa|
+glo|Globacom|telco|NG|telecom|Glo;GLO;Glo Nigeria;Glo World|gloworld.com|1
+ninemobile|9mobile|telco|NG|telecom|9Mobile;Nine Mobile;Etisalat|9mobile.com.ng|
+smile|Smile Communications|telco|NG|telecom|Smile;Smile Nigeria|smile.com.ng|1
+spectranet|Spectranet|telco|NG|telecom|Spectranet Nigeria|spectranet.com.ng|
+starlink|Starlink|telco|US|telecom|Starlink Nigeria|starlink.com|
+dstv|DStv|brand|NG|media|DSTV;MultiChoice;GOtv;GOTV;Gotv|dstv.com;gotvafrica.com;multichoice.com|
+startimes|StarTimes|brand|NG|media|Star Times|startimes.com|
+ikedc|Ikeja Electric|utility|NG|utility|IKEDC;Ikeja Electricity|ikejaelectric.com|
+ekedc|Eko Electricity|utility|NG|utility|EKEDC;Eko Disco|ekedp.com|
+phed|PHED|utility|NG|utility|Port Harcourt Electricity Distribution|phed.com.ng|
+aedc|AEDC|utility|NG|utility|Abuja Electricity Distribution Company;Abuja Disco|abujaelectricity.com|
+jumia|Jumia|ecommerce|NG|ecommerce|Jumia Nigeria;Jumia Pay;JumiaPay|jumia.com.ng;jumia.com|
+konga|Konga|ecommerce|NG|ecommerce|Konga Nigeria|konga.com|
+jiji|Jiji|ecommerce|NG|ecommerce|Jiji.ng;Jiji Nigeria|jiji.ng|
+temu|Temu|ecommerce|CN|ecommerce|Temu App|temu.com|
+shein|Shein|ecommerce|CN|ecommerce|SHEIN|shein.com|
+aliexpress|AliExpress|ecommerce|CN|ecommerce|Ali Express;Alibaba|aliexpress.com;alibaba.com|
+amazon|Amazon|ecommerce|US|ecommerce|Amazon Prime;Amazon Pay;AWS|amazon.com|
+ebay|eBay|ecommerce|US|ecommerce|E-bay|ebay.com|
+olx|OLX|ecommerce|IN|ecommerce|OLX Nigeria|olx.com.ng|
+paypal|PayPal|fintech|US|payments|Pay Pal;Paypal Inc|paypal.com|
+visa|Visa|payment_network|US|payments|VISA;Visa Card;Verve Visa|visa.com|1
+mastercard|Mastercard|payment_network|US|payments|Master Card;MasterCard|mastercard.com|
+verve|Verve|payment_network|NG|payments|Verve Card;Verve International|myverveapp.com|1
+wise|Wise|fintech|GB|payments|TransferWise;Transfer Wise|wise.com|1
+westernunion|Western Union|fintech|US|payments|WU;Western Union Money Transfer|westernunion.com|
+moneygram|MoneyGram|fintech|US|payments|Money Gram|moneygram.com|
+stripe|Stripe|fintech|US|payments|Stripe Inc|stripe.com|1
+payoneer|Payoneer|fintech|US|payments|Payoneer Inc|payoneer.com|
+remitly|Remitly|fintech|US|payments|Remitly Inc|remitly.com|
+sendwave|Sendwave|fintech|US|payments|Send Wave|sendwave.com|
+lemfi|LemFi|fintech|GB|payments|Lemonade Finance;Lem Fi|lemfi.com|
+cashapp|Cash App|fintech|US|payments|CashApp|cash.app|
+zelle|Zelle|fintech|US|payments|Zelle Pay|zellepay.com|
+venmo|Venmo|fintech|US|payments|Venmo Inc|venmo.com|
+binance|Binance|crypto_exchange|MT|crypto|Binance.com;Binance P2P;BNB Chain|binance.com|
+coinbase|Coinbase|crypto_exchange|US|crypto|Coin Base|coinbase.com|
+luno|Luno|crypto_exchange|GB|crypto|Luno Nigeria|luno.com|
+quidax|Quidax|crypto_exchange|NG|crypto|Quidax Nigeria|quidax.com|
+yellowcard|Yellow Card|crypto_exchange|US|crypto|YellowCard;Yellow Card Financial|yellowcard.io|
+bybit|Bybit|crypto_exchange|AE|crypto|ByBit|bybit.com|
+kucoin|KuCoin|crypto_exchange|SC|crypto|Ku Coin|kucoin.com|
+metamask|MetaMask|crypto_wallet|US|crypto|Meta Mask|metamask.io|
+trustwallet|Trust Wallet|crypto_wallet|US|crypto|TrustWallet|trustwallet.com|
+bitget|Bitget|crypto_exchange|SC|crypto|Bit Get|bitget.com|
+whatsapp|WhatsApp|social|US|social_media|Whatsapp;WA;Whatsapp Business;WhatsApp Business|whatsapp.com;wa.me|
+facebook|Facebook|social|US|social_media|FB;Meta;Face Book|facebook.com;fb.com;meta.com|
+instagram|Instagram|social|US|social_media|IG;Insta|instagram.com|
+tiktok|TikTok|social|CN|social_media|Tik Tok|tiktok.com|
+telegram|Telegram|social|AE|social_media|TG;Telegram Messenger|telegram.org;t.me|
+twitter|X (Twitter)|social|US|social_media|Twitter;X;Tweet|twitter.com;x.com|1
+linkedin|LinkedIn|social|US|social_media|Linked In|linkedin.com|
+snapchat|Snapchat|social|US|social_media|Snap;Snap Chat|snapchat.com|
+youtube|YouTube|social|US|social_media|You Tube;YT|youtube.com;youtu.be|
+google|Google|tech|US|technology|Google LLC;Gmail;Google Pay;Google Drive;Google Play|google.com;gmail.com;googlemail.com|
+microsoft|Microsoft|tech|US|technology|MS;Windows;Microsoft 365;Office 365;Outlook;Hotmail|microsoft.com;outlook.com;live.com;office.com|
+apple|Apple|tech|US|technology|iCloud;Apple ID;Apple Inc;iTunes|apple.com;icloud.com|1
+netflix|Netflix|brand|US|media|Netflix Inc|netflix.com|
+spotify|Spotify|brand|SE|media|Spotify AB|spotify.com|
+uber|Uber|brand|US|transport|Uber Nigeria|uber.com|
+bolt|Bolt|brand|EE|transport|Bolt Nigeria;Taxify|bolt.eu|1
+airbnb|Airbnb|brand|US|travel|Air bnb|airbnb.com|
+bookingcom|Booking.com|brand|NL|travel|Booking|booking.com|1
+zoom|Zoom|tech|US|technology|Zoom Video|zoom.us|1
+dropbox|Dropbox|tech|US|technology|Drop Box|dropbox.com|
+github|GitHub|tech|US|technology|Git Hub|github.com|
+anydesk|AnyDesk|tech|DE|technology|Any Desk|anydesk.com|
+teamviewer|TeamViewer|tech|DE|technology|Team Viewer|teamviewer.com|
+dhl|DHL|courier|DE|logistics|DHL Express;DHL Nigeria|dhl.com|
+fedex|FedEx|courier|US|logistics|Fed Ex;Federal Express|fedex.com|
+ups|UPS|courier|US|logistics|United Parcel Service|ups.com|
+gig|GIG Logistics|courier|NG|logistics|GIGL;GIG;God Is Good Motors|giglogistics.com|1
+kwik|Kwik Delivery|courier|NG|logistics|Kwik|kwik.delivery|
+sendbox|Sendbox|courier|NG|logistics|Send Box|sendbox.co|
+royalmail|Royal Mail|courier|GB|logistics|RoyalMail|royalmail.com|
+usps|USPS|courier|US|logistics|US Postal Service;United States Postal Service|usps.com|
+ethiopian|Ethiopian Airlines|airline|ET|travel|Ethiopian|ethiopianairlines.com|1
+airpeace|Air Peace|airline|NG|travel|AirPeace|flyairpeace.com|
+arik|Arik Air|airline|NG|travel|Arik|arikair.com|
+britishairways|British Airways|airline|GB|travel|BA|britishairways.com|
+emirates|Emirates|airline|AE|travel|Emirates Airlines|emirates.com|1
+turkish|Turkish Airlines|airline|TR|travel|THY|turkishairlines.com|1
+shell|Shell|employer|GB|energy|Shell Nigeria;SPDC;Shell Petroleum|shell.com|1
+chevron|Chevron|employer|US|energy|Chevron Nigeria|chevron.com|
+totalenergies|TotalEnergies|employer|FR|energy|Total;Total Nigeria|totalenergies.com|1
+dangote|Dangote Group|employer|NG|manufacturing|Dangote;Dangote Cement;Dangote Refinery|dangote.com;dangotecement.com|
+mtnfoundation|MTN Foundation|charity|NG|charity|MTN Foundation|mtnfoundation.org|
+unicef|UNICEF|international_org|US|charity|Unicef|unicef.org|
+un|United Nations|international_org|US|government|UN;U.N|un.org|1
+who|World Health Organization|international_org|CH|healthcare|WHO|who.int|1
+worldbank|World Bank|international_org|US|finance|The World Bank;WB|worldbank.org|
+imf|International Monetary Fund|international_org|US|finance|IMF|imf.org|
+usembassy|US Embassy|government|US|government|American Embassy;US Consulate;United States Embassy|usembassy.gov|
+ukvi|UK Visas and Immigration|government|GB|government|UKVI;Home Office|gov.uk|
+irs|Internal Revenue Service|government|US|government|IRS|irs.gov|
+hmrc|HM Revenue and Customs|government|GB|government|HMRC|gov.uk|
+unilag|University of Lagos|university|NG|education|UNILAG;UniLag|unilag.edu.ng|
+ui|University of Ibadan|university|NG|education|UI;U.I;Ibadan University|ui.edu.ng|1
+oau|Obafemi Awolowo University|university|NG|education|OAU;Ife|oauife.edu.ng|
+unn|University of Nigeria Nsukka|university|NG|education|UNN;Nsukka|unn.edu.ng|
+abu|Ahmadu Bello University|university|NG|education|ABU;ABU Zaria|abu.edu.ng|
+covenant|Covenant University|university|NG|education|CU|covenantuniversity.edu.ng|1
+lasu|Lagos State University|university|NG|education|LASU|lasu.edu.ng|
+unical|University of Calabar|university|NG|education|UNICAL|unical.edu.ng|
+uniben|University of Benin|university|NG|education|UNIBEN|uniben.edu|
+futa|Federal University of Technology Akure|university|NG|education|FUTA|futa.edu.ng|
+harvard|Harvard University|university|US|education|Harvard|harvard.edu|
+oxford|University of Oxford|university|GB|education|Oxford|ox.ac.uk|
+chevening|Chevening Scholarship|scholarship|GB|education|Chevening|chevening.org|
+commonwealth|Commonwealth Scholarship|scholarship|GB|education|Commonwealth Scholarships|cscuk.fcdo.gov.uk|1
+daad|DAAD|scholarship|DE|education|DAAD Scholarship|daad.de|
+fulbright|Fulbright|scholarship|US|education|Fulbright Scholarship|fulbright.org|
+pfizer|Pfizer|brand|US|healthcare|Pfizer Inc|pfizer.com|
+hygeia|Hygeia HMO|insurer|NG|insurance|Hygeia|hygeiahmo.com|
+leadway|Leadway Assurance|insurer|NG|insurance|Leadway|leadway.com|
+axamansard|AXA Mansard|insurer|NG|insurance|AXA;Mansard|axamansard.com|
+aiico|AIICO Insurance|insurer|NG|insurance|AIICO|aiicoplc.com|
+nhis|NHIA|government|NG|healthcare|NHIS;National Health Insurance Authority|nhia.gov.ng|
+lagos|Lagos State Government|government|NG|government|LASG;Lagos State|lagosstate.gov.ng|1
+fmbn|Federal Mortgage Bank of Nigeria|government|NG|government|FMBN|fmbn.gov.ng|
+npa|Nigerian Ports Authority|government|NG|government|NPA|nigerianports.gov.ng|1

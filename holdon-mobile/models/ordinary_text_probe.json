@@ -1,0 +1,79 @@
+{
+ "note": "ordinary social-media text probe (NaijaSenti test split, leakage-flagged and near-duplicate records excluded); NOT verified-legitimate SMS",
+ "per_language": {
+  "pcm": {
+   "n": 3016,
+   "v1_alarm_rate": 0.1386,
+   "v1_alarms": 418,
+   "unified_likely_harmful": 408,
+   "unified_suspicious": 10,
+   "ms_per_msg": 2.45
+  },
+  "yo": {
+   "n": 4039,
+   "v1_alarm_rate": 0.0493,
+   "v1_alarms": 199,
+   "unified_likely_harmful": 199,
+   "unified_suspicious": 0,
+   "ms_per_msg": 4.5
+  },
+  "ig": {
+   "n": 3625,
+   "v1_alarm_rate": 0.0298,
+   "v1_alarms": 108,
+   "unified_likely_harmful": 107,
+   "unified_suspicious": 1,
+   "ms_per_msg": 5.76
+  },
+  "ha": {
+   "n": 4917,
+   "v1_alarm_rate": 0.0421,
+   "v1_alarms": 207,
+   "unified_likely_harmful": 207,
+   "unified_suspicious": 0,
+   "ms_per_msg": 5.01
+  }
+ },
+ "samples": {
+  "pcm": [
+   "god come and do miracle for your boy ohhhh cause on my wedding day video wey i go dey ehn e go bloody oh salt on earth worm kinda shii",
+   "na today i knw day emoney na my brother cos we av same surname abeg make who na help me locate him page",
+   "chelsea fans dey hope make madrid lose barca fans dey support bayern lmaoo see how man utd fans dey suppo",
+   "the kind love wey i get no b made in china na",
+   "sugar mikel can fit into any top team in d world gala",
+   "nor forget say na who serve god be man link just dey my bio dey wait make una click am to feel the new banger from me ️ benin nigeria",
+   "call na this topic him dey like",
+   "hahahaha no vex baba me na mentor i want write but autocorrect change am to ancestor but e still blend so i leave am like that see you on su"
+  ],
+  "yo": [
+   "ojú tí yóò ròhìn ogun ò ní kú sógun a warrior destined to recount war stories wont perish in battle keep hope alive better days are still ah",
+   "abala ke̟è̟é̟dó̟gbò̟n e̟nì kò̟ò̟kan ló ní è̟tó̟ láti gbé ìgbé ayé tó bójú mu nínú èyí tí òun àti e̟bí rè̟ yóò wà ní ìlera àti àlàáfíà tí wo̟",
+   "ó ṣe ètò àti ẹ̀rọ títa omi láti ilé rẹ ní ìjú ní ìgbà àsìkò lọ òwò omi títa gbayì ó gbẹ̀yẹ tí èrè orí rẹ̀ pọ̀ ní rẹpẹtẹ títí ìjọba fi bẹ̀rẹ̀",
+   "oruko mi ni ogbeni taiwo adewumi olaiya omo bibi ilu ise ni ipinle ekiti mo ki gbogbo ile e kaaro o eni a san wa ooo",
+   "nítorí wípé ní ìdúró kokoko là ń bá odù awo a kò ní di ẹni ìdùbúlẹ̀ a kò ní kú ikú ọ̀wọwọ̀ láṣẹ olódùmarè agòtún",
+   "opé fún elédùà yìnyín lópò lápòjù ara le koko bí ògún àgbẹ̀dẹ ẹ kú àmójúbà wa òtútù ló kàn",
+   "a jíire ara wa dá gágá",
+   "abi e o ri nkan bi ede yoruba gbayi if you want to join uk metropolitan police u must now be bilingua"
+  ],
+  "ig": [
+   "gentrruu man with hard tackles ekele m gi oooo",
+   "np onye nkem with and",
+   "lolo akajiaku neme ngala riine pino pino ndi nnewi nwata bu guava full option and a special specculus my bride price has increased laidis ju",
+   "nsogbu adiro nwa otu",
+   "api baiday to this my present exgirlfriend nwanyi oma chukwu goziri agozi",
+   "okwuruoha okwuruoha okwuruoha ekele dimpka wu ogburu ato onye akporo nwere ko oji eme",
+   "gi nwa nke chukwu gini ka ina ekwu nihi ihe nile nke chukwu mere loved this intro in s champion of the world",
+   "this year twenchy twenchy nsinye gi noku dika ukwa iweju nima nghee awunyengi akanwu eghe by force you must ghee"
+  ],
+  "ha": [
+   "a a ka buge late comer kenan lallai angaisheka first in the history late comer yazo ya kasa komai u deserve a medal for this",
+   "yayi dai daidomin muna zargin twitter da bawa yan tawaye damar tunzura yan kasa suci zarafin gwanmati tareda daure musu gindi",
+   "da so samu ne kice duk duniya ni kikoso",
+   "gsky inason films dinka sosai amma ni inada shawara sosai",
+   "an xo wurin allah ya sa irin wanda xaa musu ne xaa ma sauran mabukata alluran amma mu kam a kai kasuwa",
+   "toh allah ya tabbatar maka da wannan kudirin naka na alkhairi sukuma sauran gwamnoninmu allah yasa suyi koyi dakai adalin gwamna ina ma ace ",
+   "dan allah a taimaka a fadamin sunan salma domin nakamu da qaunar nayi following din ta",
+   "nikam burina shine na samu rayuwa mai albarka dan rayuwa mai albarka ya hada auren mota gida makkah kai hadda madina ma da sauran kayan more"
+  ]
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "file": "en_ewt-ud-test.conllu",
+ "sentences": 2077,
+ "goldWords": 24386,
+ "aligned": 24068,
+ "unaligned": 318,
+ "skippedMWT": 1062,
+ "accuracy": 0.9347,
+ "accuracyAllWords": 0.9225,
+ "perTag": {
+  "PRON": {
+   "n": 1988,
+   "acc": 0.985
+  },
+  "SCONJ": {
+   "n": 383,
+   "acc": 0.804
+  },
+  "PROPN": {
+   "n": 1987,
+   "acc": 0.82
+  },
+  "VERB": {
+   "n": 2587,
+   "acc": 0.945
+  },
+  "ADP": {
+   "n": 2020,
+   "acc": 0.968
+  },
+  "PUNCT": {
+   "n": 2978,
+   "acc": 0.995
+  },
+  "NOUN": {
+   "n": 4038,
+   "acc": 0.92
+  },
+  "CCONJ": {
+   "n": 736,
+   "acc": 0.992
+  },
+  "ADV": {
+   "n": 1189,
+   "acc": 0.898
+  },
+  "DET": {
+   "n": 1896,
+   "acc": 0.984
+  },
+  "AUX": {
+   "n": 1268,
+   "acc": 0.984
+  },
+  "ADJ": {
+   "n": 1778,
+   "acc": 0.889
+  },
+  "PART": {
+   "n": 470,
+   "acc": 0.983
+  },
+  "NUM": {
+   "n": 475,
+   "acc": 0.88
+  },
+  "SYM": {
+   "n": 113,
+   "acc": 0.478
+  },
+  "INTJ": {
+   "n": 121,
+   "acc": 0.81
+  },
+  "X": {
+   "n": 41,
+   "acc": 0.024
+  }
+ },
+ "topConfusions": [
+  [
+   "PROPN>NOUN",
+   247
+  ],
+  [
+   "NOUN>PROPN",
+   157
+  ],
+  [
+   "VERB>NOUN",
+   81
+  ],
+  [
+   "ADJ>NOUN",
+   76
+  ],
+  [
+   "SCONJ>ADP",
+   49
+  ],
+  [
+   "NOUN>ADJ",
+   47
+  ],
+  [
+   "NOUN>VERB",
+   46
+  ],
+  [
+   "NOUN>NUM",
+   44
+  ],
+  [
+   "ADJ>VERB",
+   44
+  ],
+  [
+   "PROPN>ADJ",
+   41
+  ],
+  [
+   "ADV>ADJ",
+   38
+  ],
+  [
+   "ADV>ADP",
+   38
+  ],
+  [
+   "ADJ>PROPN",
+   37
+  ],
+  [
+   "SYM>PUNCT",
+   30
+  ],
+  [
+   "ADJ>ADV",
+   27
+  ]
+ ]
+}

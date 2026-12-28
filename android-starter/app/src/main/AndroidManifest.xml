@@ -5,6 +5,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <!-- Play restricts this. Declare "device security / antivirus" as the core purpose in Play Console. -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Not requested: READ_SMS, RECORD_AUDIO, READ_CALL_LOG, MANAGE_EXTERNAL_STORAGE. HoldOn does not read private app databases or record calls. -->
 
     <application android:label="HoldOn" android:icon="@android:drawable/ic_lock_idle_lock" android:allowBackup="false">
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">
@@ -13,6 +15,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <receiver android:name=".HoldOnBootRecovery" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <!-- User turns this on in Settings > Notification access. -->
         <service android:name=".NotificationGuardService" android:exported="true"

@@ -1,0 +1,88 @@
+{
+ "rule": ">=98% retention of V1-caught synthetic AND real PsyScam (group<50) scams AND >=95% retention of V1-caught real ExAIS SPAM (short real SMS; guards against the model just learning not-a-tweet); maximise FP removal",
+ "validation": "NaijaSenti validation + 20% held-out authored scam groups + PsyScam/ExAIS groups with hash<50 (the other half is the final test)",
+ "grid": [
+  {
+   "t": 0.02,
+   "fp_removed": 0.762,
+   "synth_ret": 1,
+   "psy_real_ret": 1,
+   "psy_n": 342,
+   "exais_spam_ret": 1,
+   "exais_ham_removed": 0.005
+  },
+  {
+   "t": 0.05,
+   "fp_removed": 0.869,
+   "synth_ret": 1,
+   "psy_real_ret": 1,
+   "psy_n": 342,
+   "exais_spam_ret": 0.989,
+   "exais_ham_removed": 0.041
+  },
+  {
+   "t": 0.08,
+   "fp_removed": 0.908,
+   "synth_ret": 1,
+   "psy_real_ret": 1,
+   "psy_n": 342,
+   "exais_spam_ret": 0.966,
+   "exais_ham_removed": 0.098
+  },
+  {
+   "t": 0.1,
+   "fp_removed": 0.927,
+   "synth_ret": 1,
+   "psy_real_ret": 1,
+   "psy_n": 342,
+   "exais_spam_ret": 0.958,
+   "exais_ham_removed": 0.119
+  },
+  {
+   "t": 0.15,
+   "fp_removed": 0.95,
+   "synth_ret": 1,
+   "psy_real_ret": 1,
+   "psy_n": 342,
+   "exais_spam_ret": 0.917,
+   "exais_ham_removed": 0.155
+  },
+  {
+   "t": 0.2,
+   "fp_removed": 0.966,
+   "synth_ret": 1,
+   "psy_real_ret": 1,
+   "psy_n": 342,
+   "exais_spam_ret": 0.883,
+   "exais_ham_removed": 0.207
+  },
+  {
+   "t": 0.3,
+   "fp_removed": 0.979,
+   "synth_ret": 1,
+   "psy_real_ret": 1,
+   "psy_n": 342,
+   "exais_spam_ret": 0.819,
+   "exais_ham_removed": 0.285
+  },
+  {
+   "t": 0.4,
+   "fp_removed": 0.989,
+   "synth_ret": 1,
+   "psy_real_ret": 0.994,
+   "psy_n": 342,
+   "exais_spam_ret": 0.743,
+   "exais_ham_removed": 0.321
+  },
+  {
+   "t": 0.5,
+   "fp_removed": 0.995,
+   "synth_ret": 1,
+   "psy_real_ret": 0.988,
+   "psy_n": 342,
+   "exais_spam_ret": 0.623,
+   "exais_ham_removed": 0.368
+  }
+ ],
+ "chosen": 0.1
+}

@@ -1,0 +1,489 @@
+{
+ "version": 1,
+ "note": "Every entry is a candidate until the ledger shows status=acquired. licence_status: open | eval_only | to_verify | unknown. upstream_origin groups mirrors/aggregators so they are not counted as independent sources.",
+ "sources": [
+  {
+   "id": "naijasenti",
+   "name": "NaijaSenti v1.0.0",
+   "category": "social_text_multilingual",
+   "adapter": "git",
+   "url": "https://github.com/hausanlp/naijasenti",
+   "licence_status": "open",
+   "licence_note": "CC BY 4.0",
+   "upstream_origin": "twitter-2019-2021/naijasenti",
+   "languages": [
+    "pcm",
+    "yo",
+    "ig",
+    "ha"
+   ],
+   "regions": [
+    "NG"
+   ],
+   "record_kind": "real_sentiment_labelled",
+   "use_policy": "train+eval (negatives/ordinary text only)",
+   "enabled": true,
+   "local_path": "/home/claude/hausanlp/naijasenti"
+  },
+  {
+   "id": "gemoji",
+   "name": "github/gemoji",
+   "category": "knowledge_emoji",
+   "adapter": "git",
+   "url": "https://github.com/github/gemoji",
+   "licence_status": "open",
+   "licence_note": "MIT",
+   "upstream_origin": "github/gemoji",
+   "languages": [
+    "en"
+   ],
+   "regions": [
+    "global"
+   ],
+   "record_kind": "knowledge",
+   "use_policy": "knowledge lookup",
+   "enabled": true,
+   "local_path": "/home/claude/github/gemoji"
+  },
+  {
+   "id": "ud_ewt",
+   "name": "UD English-EWT",
+   "category": "linguistic_treebank",
+   "adapter": "git",
+   "url": "https://github.com/UniversalDependencies/UD_English-EWT",
+   "licence_status": "open",
+   "licence_note": "CC BY-SA 4.0",
+   "upstream_origin": "LDC EWT web text",
+   "languages": [
+    "en"
+   ],
+   "regions": [
+    "US"
+   ],
+   "record_kind": "real_annotated",
+   "use_policy": "train (POS/parser/formal legit text, non-email genres) ",
+   "enabled": true,
+   "local_path": "/home/claude/ud/ewt"
+  },
+  {
+   "id": "enron_spam",
+   "name": "Enron-Spam CSV mirror (MWiechmann)",
+   "category": "email_spam_ham",
+   "adapter": "git",
+   "url": "https://github.com/MWiechmann/enron_spam_data",
+   "licence_status": "eval_only",
+   "licence_note": "mirror repo GPL-3.0; underlying corpus terms unstated; spam!=fraud",
+   "upstream_origin": "Metsis et al. 2006 Enron-Spam (Enron emails + SpamAssassin/Honeypot/BG spam)",
+   "languages": [
+    "en"
+   ],
+   "regions": [
+    "US"
+   ],
+   "record_kind": "real_weak_labelled",
+   "use_policy": "evaluation only",
+   "enabled": true,
+   "local_path": "/home/claude/mwiechmann/enron_spam_data"
+  },
+  {
+   "id": "exais_funaab",
+   "name": "ExAIS/FUNAAB SMS spam (Abayomi-Alli)",
+   "category": "sms_spam_ham",
+   "adapter": "git",
+   "url": "https://github.com/AbayomiAlli/SMS-Spam-Dataset",
+   "licence_status": "unknown",
+   "licence_note": "no licence stated; local evaluation used so far; numbers provisional until authors clarify",
+   "upstream_origin": "ExAIS 2015",
+   "languages": [
+    "en"
+   ],
+   "regions": [
+    "NG"
+   ],
+   "record_kind": "real_weak_labelled",
+   "use_policy": "quarantine (no training; evaluation figures provisional)",
+   "enabled": true,
+   "local_path": "/home/claude/holdon_src/holdon/holdon-mobile/data/lang/real_local"
+  },
+  {
+   "id": "frequencywords",
+   "name": "hermitdave/FrequencyWords",
+   "category": "language_frequency",
+   "adapter": "git",
+   "url": "https://github.com/hermitdave/FrequencyWords",
+   "licence_status": "open",
+   "licence_note": "content CC BY-SA 4.0 (OpenSubtitles-derived)",
+   "upstream_origin": "OpenSubtitles",
+   "languages": [
+    "multi"
+   ],
+   "regions": [
+    "global"
+   ],
+   "record_kind": "knowledge",
+   "use_policy": "knowledge lookup (not yet used)",
+   "enabled": true,
+   "local_path": "/home/claude/hermitdave/frequencywords"
+  },
+  {
+   "id": "masakhaner",
+   "name": "MasakhaNER",
+   "category": "ner_african",
+   "adapter": "git",
+   "url": "https://github.com/masakhane-io/masakhane-ner",
+   "licence_status": "eval_only",
+   "licence_note": "dataset CC BY-NC 4.0 (non-commercial)",
+   "upstream_origin": "news-african",
+   "languages": [
+    "yo",
+    "ig",
+    "ha",
+    "pcm",
+    "sw",
+    "others"
+   ],
+   "regions": [
+    "AFRICA"
+   ],
+   "record_kind": "real_annotated",
+   "use_policy": "evaluation only (non-commercial)",
+   "enabled": true,
+   "local_path": "/home/claude/masakhane-io/masakhane-ner"
+  },
+  {
+   "id": "smish_dt",
+   "name": "SMISH_DT smishing data hub (MarazMia)",
+   "category": "smishing_phishing",
+   "adapter": "git",
+   "url": "https://github.com/MarazMia/smish_dt",
+   "licence_status": "to_verify",
+   "licence_note": "inspect LICENSE after quarantine clone",
+   "upstream_origin": "AGGREGATOR of 14 upstream datasets (Enron, UCI, ExAIS, Mendeley, Super, SpamHunter, SMS Gateways, Smishtank...) - NOT independent of them",
+   "languages": [
+    "en",
+    "ko",
+    "bn",
+    "hi"
+   ],
+   "regions": [
+    "global"
+   ],
+   "record_kind": "real_labelled",
+   "use_policy": "quarantine until licence verified",
+   "enabled": true
+  },
+  {
+   "id": "spamhunter",
+   "name": "SpamHunter dataset (opmusic)",
+   "category": "smishing_phishing",
+   "adapter": "git",
+   "url": "https://github.com/opmusic/SpamHunter_dataset",
+   "licence_status": "to_verify",
+   "licence_note": "inspect LICENSE after quarantine clone",
+   "upstream_origin": "SpamHunter 2022",
+   "languages": [
+    "en"
+   ],
+   "regions": [
+    "unknown"
+   ],
+   "record_kind": "real_labelled",
+   "use_policy": "quarantine until licence verified",
+   "enabled": true
+  },
+  {
+   "id": "sms_gateways_ncsu",
+   "name": "SMS phishing via SMS gateways (wspr-ncsu)",
+   "category": "smishing_phishing",
+   "adapter": "git",
+   "url": "https://github.com/wspr-ncsu/sms-phishing",
+   "licence_status": "open",
+   "licence_note": "MIT (LICENSE file read 2026-12-25); messages collected from public gateways, flagged by VirusTotal/APWG (automated, not human-verified)",
+   "upstream_origin": "NCSU 2023 public-gateway SMS",
+   "languages": [
+    "en"
+   ],
+   "regions": [
+    "US"
+   ],
+   "record_kind": "real_labelled",
+   "use_policy": "train+eval candidate (weak real labels)",
+   "enabled": true
+  },
+  {
+   "id": "spstudy_super",
+   "name": "SMS spam \"Super Dataset\" (smspamresearch/spstudy)",
+   "category": "smishing_phishing",
+   "adapter": "git",
+   "url": "https://github.com/smspamresearch/spstudy",
+   "licence_status": "to_verify",
+   "licence_note": "inspect LICENSE after quarantine clone",
+   "upstream_origin": "Super Dataset 2024 (merges earlier sets)",
+   "languages": [
+    "en"
+   ],
+   "regions": [
+    "global"
+   ],
+   "record_kind": "real_labelled",
+   "use_policy": "quarantine until licence verified",
+   "enabled": true
+  },
+  {
+   "id": "kor_smishing",
+   "name": "Korean smishing dataset (Ez-Sy01)",
+   "category": "smishing_phishing",
+   "adapter": "git",
+   "url": "https://github.com/Ez-Sy01/KOR_phishing_Detect-Dataset",
+   "licence_status": "to_verify",
+   "licence_note": "inspect LICENSE after quarantine clone",
+   "upstream_origin": "Kor-Smishing 2024",
+   "languages": [
+    "ko"
+   ],
+   "regions": [
+    "KR"
+   ],
+   "record_kind": "real_labelled",
+   "use_policy": "quarantine until licence verified",
+   "enabled": true
+  },
+  {
+   "id": "revised_indian_sms",
+   "name": "Multilingual SMS spam (shshnk158)",
+   "category": "smishing_phishing",
+   "adapter": "git",
+   "url": "https://github.com/shshnk158/Multilingual-SMS-spam-detection-using-RNN",
+   "licence_status": "to_verify",
+   "licence_note": "inspect LICENSE after quarantine clone",
+   "upstream_origin": "RevisedIndian 2018",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "regions": [
+    "IN"
+   ],
+   "record_kind": "real_labelled",
+   "use_policy": "quarantine until licence verified",
+   "enabled": true
+  },
+  {
+   "id": "phishing_dataset_url_features",
+   "name": "GregaVrbancic Phishing-Dataset (URL feature vectors)",
+   "category": "url_features",
+   "adapter": "git",
+   "url": "https://github.com/GregaVrbancic/Phishing-Dataset",
+   "licence_status": "to_verify",
+   "licence_note": "inspect LICENSE after quarantine clone",
+   "upstream_origin": "Vrbancic 2020",
+   "languages": [
+    "n/a"
+   ],
+   "regions": [
+    "n/a"
+   ],
+   "record_kind": "real_labelled",
+   "use_policy": "quarantine until licence verified",
+   "enabled": true
+  },
+  {
+   "id": "uci_sms_spam",
+   "name": "UCI SMS Spam Collection",
+   "category": "sms_spam_ham",
+   "adapter": "http",
+   "url": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+   "licence_status": "open",
+   "licence_note": "CC BY 4.0 per UCI page",
+   "upstream_origin": "uci_sms_spam",
+   "languages": [
+    "n/a"
+   ],
+   "regions": [
+    "global"
+   ],
+   "record_kind": "real_feed",
+   "use_policy": "knowledge/eval",
+   "enabled": true,
+   "filename": "sms+spam+collection.zip",
+   "extract": true
+  },
+  {
+   "id": "phishtank_feed",
+   "name": "PhishTank verified online feed",
+   "category": "url_threat_feed",
+   "adapter": "http",
+   "url": "http://data.phishtank.com/data/online-valid.csv",
+   "licence_status": "eval_only",
+   "licence_note": "terms: attribution, API key recommended",
+   "upstream_origin": "phishtank_feed",
+   "languages": [
+    "n/a"
+   ],
+   "regions": [
+    "global"
+   ],
+   "record_kind": "real_feed",
+   "use_policy": "knowledge/eval",
+   "enabled": true,
+   "filename": "online-valid.csv"
+  },
+  {
+   "id": "urlhaus_recent",
+   "name": "abuse.ch URLhaus recent CSV",
+   "category": "url_threat_feed",
+   "adapter": "http",
+   "url": "https://urlhaus.abuse.ch/downloads/csv_recent/",
+   "licence_status": "open",
+   "licence_note": "CC0 per abuse.ch",
+   "upstream_origin": "urlhaus_recent",
+   "languages": [
+    "n/a"
+   ],
+   "regions": [
+    "global"
+   ],
+   "record_kind": "real_feed",
+   "use_policy": "knowledge/eval",
+   "enabled": true,
+   "filename": "feed"
+  },
+  {
+   "id": "openphish_community",
+   "name": "OpenPhish community feed",
+   "category": "url_threat_feed",
+   "adapter": "http",
+   "url": "https://openphish.com/feed.txt",
+   "licence_status": "eval_only",
+   "licence_note": "community feed: non-commercial terms",
+   "upstream_origin": "openphish_community",
+   "languages": [
+    "n/a"
+   ],
+   "regions": [
+    "global"
+   ],
+   "record_kind": "real_feed",
+   "use_policy": "knowledge/eval",
+   "enabled": true,
+   "filename": "feed.txt"
+  },
+  {
+   "id": "phishfuzzer",
+   "name": "PhishFuzzer (DataPhish)",
+   "category": "email_phishing",
+   "adapter": "git",
+   "url": "https://github.com/DataPhish/PhishFuzzer",
+   "licence_status": "noncommercial",
+   "licence_note": "CC BY-NC 4.0; excluded from training AND evaluation per owner decision 2026-12-26; clone deleted",
+   "record_kind": "mixed_real_seed_and_synthetic",
+   "use_policy": "EXCLUDED (non-commercial)",
+   "enabled": false,
+   "upstream_origin": "Toth, Gruschka, Bisztray 2026 (original seed emails + LLM variants)"
+  },
+  {
+   "id": "phishing_pot",
+   "name": "Phishing Pot (rf-peixoto)",
+   "category": "email_phishing",
+   "adapter": "git",
+   "url": "https://github.com/rf-peixoto/phishing_pot",
+   "licence_status": "noncommercial",
+   "licence_note": "CC BY-NC 4.0; excluded from training AND evaluation (owner decision 2026-12-26); clone deleted",
+   "record_kind": "real_phishing_email_eml",
+   "use_policy": "EXCLUDED (non-commercial)",
+   "enabled": false,
+   "upstream_origin": "Phishing Pot (rf-peixoto) (original collection)"
+  },
+  {
+   "id": "smishguard",
+   "name": "SmishGuard (Zimbabwe generator)",
+   "category": "sms_synthetic",
+   "adapter": "git",
+   "url": "https://github.com/ipridem/smishguard",
+   "licence_status": "open",
+   "licence_note": "MIT (LICENSE file)",
+   "record_kind": "synthetic",
+   "use_policy": "synthetic only; never counted as real or as evaluation truth",
+   "enabled": true,
+   "upstream_origin": "SmishGuard (Zimbabwe generator) (original collection)"
+  },
+  {
+   "id": "mendeley_sms_phishing_mishra",
+   "name": "SMS Phishing Dataset (Mishra & Soni) 5,971 msgs",
+   "category": "scam_sms",
+   "adapter": "manual",
+   "url": "https://data.mendeley.com/datasets/f45bkkt8pr",
+   "licence_status": "open",
+   "licence_note": "CC BY 4.0 per landing page (verify on download)",
+   "upstream_origin": "Mishra & Soni 2022 (primary)",
+   "languages": [
+    "en"
+   ],
+   "regions": [
+    "multi"
+   ],
+   "record_kind": "real_labelled_ham_spam_smish",
+   "use_policy": "after upload: register -> licence gate; training only if open",
+   "enabled": true
+  },
+  {
+   "id": "mendeley_financial_scams_bn_en",
+   "name": "Financial scams detection dataset (English+Bangla, consented real messages)",
+   "category": "scam_sms",
+   "adapter": "manual",
+   "url": "https://data.mendeley.com/datasets/znsk27yk3h/2",
+   "licence_status": "to_verify",
+   "licence_note": "licence not read (host blocked)",
+   "upstream_origin": "Mendeley Data (primary)",
+   "languages": [
+    "en",
+    "bn"
+   ],
+   "regions": [
+    "multi"
+   ],
+   "record_kind": "real_labelled_scam_ham",
+   "use_policy": "after upload: register -> licence gate; training only if open",
+   "enabled": true
+  },
+  {
+   "id": "hf_moz_smishing",
+   "name": "MOZ-Smishing (Mozambique mobile-money smishing, AfricaNLP 2025)",
+   "category": "scam_sms",
+   "adapter": "manual",
+   "url": "https://aclanthology.org/2025.africanlp-1.23/",
+   "licence_status": "to_verify",
+   "licence_note": "paper says open licence; HF host blocked",
+   "upstream_origin": "Ali et al. 2025 (primary)",
+   "languages": [
+    "pt",
+    "en"
+   ],
+   "regions": [
+    "multi"
+   ],
+   "record_kind": "crowdsourced_ham_smish",
+   "use_policy": "after upload: register -> licence gate; training only if open",
+   "enabled": true
+  },
+  {
+   "id": "zenodo_phishing_email_curated",
+   "name": "Phishing Email Curated Datasets (Champa et al., 449 MB CEAS_08 etc.)",
+   "category": "phish_email",
+   "adapter": "manual",
+   "url": "https://zenodo.org/records/8339691",
+   "licence_status": "to_verify",
+   "licence_note": "aggregates Enron/SpamAssassin/Nazario/Nigerian; not independent; licence to verify",
+   "upstream_origin": "aggregate of older corpora (MIRROR)",
+   "languages": [
+    "en"
+   ],
+   "regions": [
+    "multi"
+   ],
+   "record_kind": "aggregate_email",
+   "use_policy": "after upload: register -> licence gate; training only if open",
+   "enabled": true
+  }
+ ]
+}

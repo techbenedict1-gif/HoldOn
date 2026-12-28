@@ -1,0 +1,36 @@
+{
+ "id": "phishing-database-active",
+ "kind": "time-sensitive-threat-intel",
+ "publisher": "Phishing.Database (Mitchell Krog, Nissar Chababy, contributors)",
+ "source": "https://github.com/mitchellkrogza/phishing.database",
+ "upstreamCommit": "8220afb2ec547ab8522fb04d60e38e8fd38a9a46",
+ "snapshotDate": "2026-12-21T23:30:28+01:00",
+ "builtAt": "2026-12-22T05:14:55.495Z",
+ "licence": "MIT",
+ "commercialUse": true,
+ "redistribution": true,
+ "attribution": "Copyright (c) 2018-2025 Mitchell Krog, Nissar Chababy, Phishing.Database Contributors (MIT)",
+ "provenanceNote": "Aggregated community feed; entries are tested for liveness by PyFunceble but are NOT individually human-verified. Listing is an indicator, not proof.",
+ "records": {
+  "activeDomainFile": 393419,
+  "activeLinkFile": 60665,
+  "uniqueHostsInPack": 395169,
+  "hashedEntries": 395169,
+  "hashBits": 48,
+  "hostsAddedFromLinks": 7850,
+  "rejected": {
+   "badFormat": 6085,
+   "dup": 15
+  }
+ },
+ "ttlDays": 14,
+ "expiresAt": "2027-01-04T22:30:28.000Z",
+ "afterExpiryBehaviour": "lookups return status \"stale\" (never \"active threat\") until the pack is refreshed",
+ "sha256": "44cfd2ec884b5959af3e49e524e4eb37e4c6e0cc578c2bd37f512d3acf725df7",
+ "bytes": 3161371,
+ "knownLimits": [
+  "no legitimate negatives",
+  "shared-hosting parent domains may be listed for one bad subpath",
+  "no first-seen per record (snapshot-level date only)"
+ ]
+}

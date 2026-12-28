@@ -1,0 +1,106 @@
+{
+ "generated": "2026-12-26T18:27:53.310Z",
+ "note": "indicative; labels are source-original; the intent module was written from the directive examples, not tuned on these sets",
+ "sets": {
+  "NCSU real smishing (scam)": {
+   "n": 2500,
+   "polarity": "scam/spam",
+   "note": "real, automated labels; test split",
+   "alarm_V1": 0.672,
+   "alarm_with_intent": 0.672,
+   "would_raise": 1,
+   "would_veto": 0,
+   "ms_per_msg": 13.01,
+   "examples_raised": [
+    "Your package is scheduled for tomorrow 09.08.2022, please pay the customs fees: https://rmtrackid-b86f36.ingre"
+   ],
+   "examples_vetoed": []
+  },
+  "smishguard smish (scam)": {
+   "n": 20,
+   "polarity": "scam/spam",
+   "note": "authored by third party, n=20",
+   "alarm_V1": 0.9,
+   "alarm_with_intent": 0.9,
+   "would_raise": 0,
+   "would_veto": 0,
+   "ms_per_msg": 5.15,
+   "examples_raised": [],
+   "examples_vetoed": []
+  },
+  "smishguard genuine (legit)": {
+   "n": 20,
+   "polarity": "legit",
+   "note": "authored by third party, n=20, includes a fraud-warning message",
+   "alarm_V1": 0.15,
+   "alarm_with_intent": 0.15,
+   "would_raise": 0,
+   "would_veto": 0,
+   "ms_per_msg": 3.45,
+   "examples_raised": [],
+   "examples_vetoed": []
+  },
+  "ExAIS HAM (legit, unknown licence)": {
+   "n": 875,
+   "polarity": "legit",
+   "note": "real Nigerian SMS; test split",
+   "alarm_V1": 0.17,
+   "alarm_with_intent": 0.17,
+   "would_raise": 0,
+   "would_veto": 0,
+   "ms_per_msg": 6.47,
+   "examples_raised": [],
+   "examples_vetoed": []
+  },
+  "ExAIS SPAM (spam, not fraud)": {
+   "n": 554,
+   "polarity": "scam/spam",
+   "note": "spam is NOT confirmed fraud: recall proxy only",
+   "alarm_V1": 0.343,
+   "alarm_with_intent": 0.343,
+   "would_raise": 0,
+   "would_veto": 0,
+   "ms_per_msg": 4.99,
+   "examples_raised": [],
+   "examples_vetoed": []
+  },
+  "NaijaSenti tweets (ordinary text)": {
+   "n": 3000,
+   "polarity": "legit",
+   "note": "ordinary tweets, 4 languages; test split",
+   "alarm_V1": 0.123,
+   "alarm_with_intent": 0.123,
+   "would_raise": 0,
+   "would_veto": 0,
+   "ms_per_msg": 3.65,
+   "examples_raised": [],
+   "examples_vetoed": []
+  },
+  "authored scams (HoldOn-authored)": {
+   "n": 384,
+   "polarity": "scam/spam",
+   "note": "synthetic, same author as detector rules: NOT independent",
+   "alarm_V1": 0.898,
+   "alarm_with_intent": 0.901,
+   "would_raise": 1,
+   "would_veto": 0,
+   "ms_per_msg": 3.08,
+   "examples_raised": [
+    "Just a quick one, the school has introduced a new portal for fees. Parents are to pay into the PTA secretary's"
+   ],
+   "examples_vetoed": []
+  },
+  "authored legit (HoldOn-authored)": {
+   "n": 412,
+   "polarity": "legit",
+   "note": "synthetic: NOT independent",
+   "alarm_V1": 0.007,
+   "alarm_with_intent": 0.007,
+   "would_raise": 0,
+   "would_veto": 0,
+   "ms_per_msg": 2.11,
+   "examples_raised": [],
+   "examples_vetoed": []
+  }
+ }
+}

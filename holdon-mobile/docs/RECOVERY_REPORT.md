@@ -1,0 +1,2 @@
+# Recovery report (2026-12-24)
+Workspace /home/claude/holdon_src/holdon was intact after the pause: tests/lang 96 pass before this session's emoji work (105 after), cloud 61, UI 50. No interrupted half-written operations found (the emoji KB build and tests completed). Nothing was re-downloaded; existing datasets (OEWN 2024, UD EWT/GUM/LinES, ExAIS, PsyScam, dr5hn geography) were reused. Authoritative state: docs/NEXT_SESSION.md and docs/CHECKPOINT.md.

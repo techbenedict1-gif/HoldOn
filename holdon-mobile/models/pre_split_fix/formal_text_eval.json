@@ -1,0 +1,227 @@
+{
+ "threshold": 0.3,
+ "minChars": 160,
+ "note": "pos sets: alarms = recall numerator; neg sets: alarms = false alarms. Enron spam label is NOT a fraud label; PsyScam are long victim reports; authored sets are synthetic. exais/psyscam use grp>=50 half only (grp parity bug: halves by md5 tail). Local-only data, never bundled.",
+ "rows": [
+  {
+   "set": "dev_scam",
+   "kind": "pos",
+   "role": "tune",
+   "n": 89,
+   "alarms_default": 64,
+   "rate_default": 0.719,
+   "alarms_formal_veto": 64,
+   "rate_formal_veto": 0.719
+  },
+  {
+   "set": "dev_legit",
+   "kind": "neg",
+   "role": "tune",
+   "n": 89,
+   "alarms_default": 3,
+   "rate_default": 0.034,
+   "alarms_formal_veto": 3,
+   "rate_formal_veto": 0.034
+  },
+  {
+   "set": "sealed_scam",
+   "kind": "pos",
+   "role": "test",
+   "n": 91,
+   "alarms_default": 71,
+   "rate_default": 0.78,
+   "alarms_formal_veto": 70,
+   "rate_formal_veto": 0.769
+  },
+  {
+   "set": "sealed_legit",
+   "kind": "neg",
+   "role": "test",
+   "n": 91,
+   "alarms_default": 1,
+   "rate_default": 0.011,
+   "alarms_formal_veto": 1,
+   "rate_formal_veto": 0.011
+  },
+  {
+   "set": "tweets_pcm",
+   "kind": "neg",
+   "role": "test",
+   "n": 3016,
+   "alarms_default": 418,
+   "rate_default": 0.139,
+   "alarms_formal_veto": 327,
+   "rate_formal_veto": 0.108
+  },
+  {
+   "set": "tweets_yo",
+   "kind": "neg",
+   "role": "test",
+   "n": 4039,
+   "alarms_default": 199,
+   "rate_default": 0.049,
+   "alarms_formal_veto": 173,
+   "rate_formal_veto": 0.043
+  },
+  {
+   "set": "tweets_ig",
+   "kind": "neg",
+   "role": "test",
+   "n": 3625,
+   "alarms_default": 108,
+   "rate_default": 0.03,
+   "alarms_formal_veto": 103,
+   "rate_formal_veto": 0.028
+  },
+  {
+   "set": "tweets_ha",
+   "kind": "neg",
+   "role": "test",
+   "n": 4917,
+   "alarms_default": 207,
+   "rate_default": 0.042,
+   "alarms_formal_veto": 189,
+   "rate_formal_veto": 0.038
+  },
+  {
+   "set": "exais_ham_tune",
+   "kind": "neg",
+   "role": "tune",
+   "n": 571,
+   "alarms_default": 89,
+   "rate_default": 0.156,
+   "alarms_formal_veto": 71,
+   "rate_formal_veto": 0.124
+  },
+  {
+   "set": "exais_ham_test",
+   "kind": "neg",
+   "role": "test",
+   "n": 531,
+   "alarms_default": 78,
+   "rate_default": 0.147,
+   "alarms_formal_veto": 66,
+   "rate_formal_veto": 0.124
+  },
+  {
+   "set": "exais_spam_tune",
+   "kind": "pos",
+   "role": "tune",
+   "n": 344,
+   "alarms_default": 106,
+   "rate_default": 0.308,
+   "alarms_formal_veto": 103,
+   "rate_formal_veto": 0.299
+  },
+  {
+   "set": "exais_spam_test",
+   "kind": "pos",
+   "role": "test",
+   "n": 338,
+   "alarms_default": 111,
+   "rate_default": 0.328,
+   "alarms_formal_veto": 104,
+   "rate_formal_veto": 0.308
+  },
+  {
+   "set": "psyscam_tune",
+   "kind": "pos",
+   "role": "tune",
+   "n": 161,
+   "alarms_default": 144,
+   "rate_default": 0.894,
+   "alarms_formal_veto": 97,
+   "rate_formal_veto": 0.602
+  },
+  {
+   "set": "psyscam_test",
+   "kind": "pos",
+   "role": "test",
+   "n": 185,
+   "alarms_default": 169,
+   "rate_default": 0.914,
+   "alarms_formal_veto": 113,
+   "rate_formal_veto": 0.611
+  },
+  {
+   "set": "enron_ham160_tune",
+   "kind": "neg",
+   "role": "tune",
+   "n": 500,
+   "alarms_default": 155,
+   "rate_default": 0.31,
+   "alarms_formal_veto": 155,
+   "rate_formal_veto": 0.31
+  },
+  {
+   "set": "enron_ham160_test",
+   "kind": "neg",
+   "role": "test",
+   "n": 500,
+   "alarms_default": 169,
+   "rate_default": 0.338,
+   "alarms_formal_veto": 169,
+   "rate_formal_veto": 0.338
+  },
+  {
+   "set": "enron_spam160_tune",
+   "kind": "pos",
+   "role": "tune",
+   "n": 500,
+   "alarms_default": 239,
+   "rate_default": 0.478,
+   "alarms_formal_veto": 239,
+   "rate_formal_veto": 0.478
+  },
+  {
+   "set": "enron_spam160_test",
+   "kind": "pos",
+   "role": "test",
+   "n": 500,
+   "alarms_default": 232,
+   "rate_default": 0.464,
+   "alarms_formal_veto": 232,
+   "rate_formal_veto": 0.464
+  },
+  {
+   "set": "enron_ham600_tune",
+   "kind": "neg",
+   "role": "tune",
+   "n": 500,
+   "alarms_default": 394,
+   "rate_default": 0.788,
+   "alarms_formal_veto": 63,
+   "rate_formal_veto": 0.126
+  },
+  {
+   "set": "enron_ham600_test",
+   "kind": "neg",
+   "role": "test",
+   "n": 500,
+   "alarms_default": 383,
+   "rate_default": 0.766,
+   "alarms_formal_veto": 63,
+   "rate_formal_veto": 0.126
+  },
+  {
+   "set": "enron_spam600_tune",
+   "kind": "pos",
+   "role": "tune",
+   "n": 500,
+   "alarms_default": 476,
+   "rate_default": 0.952,
+   "alarms_formal_veto": 165,
+   "rate_formal_veto": 0.33
+  },
+  {
+   "set": "enron_spam600_test",
+   "kind": "pos",
+   "role": "test",
+   "n": 500,
+   "alarms_default": 474,
+   "rate_default": 0.948,
+   "alarms_formal_veto": 157,
+   "rate_formal_veto": 0.314
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+'use strict';
+/* Evidence comparison: submitted text vs a retrieved source. Shows EXACT differences and what they could mean, including benign explanations (updates, corrections, formatting).
+   Never concludes malice from a difference alone. */
+const C = require('./claims'), L = require('./lineage');
+const ATTR = ['money', 'date', 'phone', 'email', 'account', 'url'];
+function attrs(text) { const o = {}; for (const t of ['money', 'date', 'phone', 'email', 'account']) o[t] = [...new Set([...text.matchAll(C.RE[t])].map(m => C.norm(m[0], t)))]; const urlx = require('../deeplink/urlx'); o.url = [...new Set(urlx.extract(text, 30).map(u => u.host))]; return o; }
+function wordDiff(a, b, cap = 400) { const x = a.split(/\s+/).slice(0, cap), y = b.split(/\s+/).slice(0, cap); const n = x.length, m = y.length, d = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1)); for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = x[i].toLowerCase() === y[j].toLowerCase() ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]); const out = []; let i = 0, j = 0; while (i < n && j < m) { if (x[i].toLowerCase() === y[j].toLowerCase()) { i++; j++; } else if (d[i + 1][j] >= d[i][j + 1]) out.push({ removed_from_original: x[i++] }); else out.push({ added_in_submission: y[j++] }); } while (i < n) out.push({ removed_from_original: x[i++] }); while (j < m) out.push({ added_in_submission: y[j++] }); return out; }
+/** compare(submitted, source:{text, published?, source_class}) */
+function compare(submitted, source) {
+  const sh = L.jac(L.shingles(submitted), L.shingles(source.text)); const A = attrs(submitted), B = attrs(source.text); const diffs = [];
+  for (const t of ATTR) { const onlySub = A[t].filter(v => !B[t].includes(v)), onlySrc = B[t].filter(v => !A[t].includes(v));
+    if (t === 'url') { for (const v of onlySub.filter(v => !(source.host && (v === source.host || v.endsWith('.' + source.host) || source.host.endsWith('.' + v))))) diffs.push({ attribute: t, submitted: v, source: onlySrc.length ? onlySrc : null, kind: onlySrc.length ? 'link_differs' : 'link_not_in_source', significance: 'high', meaning: onlySrc.length ? 'the submission points to a different site than the source does (possible modified URL)' : 'the submission contains a link the source does not contain' }); continue; }
+    if (onlySub.length && onlySrc.length) for (const v of onlySub) diffs.push({ attribute: t, submitted: v, source: onlySrc, kind: 'value_changed', significance: t === 'account' || t === 'money' ? 'high' : t === 'date' ? 'medium' : 'high', meaning: t === 'account' ? 'different account number: possible payment redirection' : t === 'money' ? 'different amount' : t === 'date' ? 'different date (could be an extension or correction: check the source date)' : 'different contact detail' });
+    else if (onlySub.length) for (const v of onlySub) diffs.push({ attribute: t, submitted: v, source: null, kind: 'value_added', significance: t === 'account' || t === 'phone' || t === 'email' ? 'high' : 'medium', meaning: 'the submission contains a value not present in the source' });
+  }
+  const mask = t => t.replace(C.RE.money, ' VAL ').replace(C.RE.date, ' VAL ').replace(C.RE.phone, ' VAL ').replace(C.RE.email, ' VAL ').replace(C.RE.account, ' VAL ').replace(/https?:\/\/\S+|www\.\S+/gi, ' VAL ');
+  const msh = L.jac(L.shingles(mask(submitted), 3), L.shingles(mask(source.text), 3)); const A3 = L.shingles(mask(submitted), 3), B3 = L.shingles(mask(source.text), 3); let inter = 0; for (const x of A3) if (B3.has(x)) inter++; const contain = A3.size ? inter / A3.size : 0; const copied = sh >= .5 || msh >= .5 || contain >= .5; const wd = copied ? wordDiff(source.text.slice(0, 3000), submitted.slice(0, 3000)) : [];
+  const notes = []; if (!copied && sh >= .2) notes.push('partial overlap: may be a paraphrase or a different version'); if (!copied && sh < .2) notes.push('little textual overlap: the source may not be the origin of this message');
+  if (diffs.some(d => d.attribute === 'date')) notes.push('date differences can be legitimate updates; compare publication dates' + (source.published ? ` (source dated ${source.published})` : ' (source undated)'));
+  notes.push('a difference is not proof of manipulation: corrections, new versions and formatting also cause differences');
+  return { similarity: +sh.toFixed(3), similarity_ignoring_values: +msh.toFixed(3), submission_contained_in_source: +contain.toFixed(3), copied_from_source: copied, differences: diffs, word_diff_sample: wd.slice(0, 60), high_significance: diffs.filter(d => d.significance === 'high').length, notes };
+}
+module.exports = { compare, attrs, wordDiff };

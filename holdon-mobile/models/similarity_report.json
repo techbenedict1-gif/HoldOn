@@ -1,0 +1,8 @@
+{
+ "pairs": 32,
+ "auc": 0.714,
+ "best_accuracy": 0.688,
+ "threshold": 0.398,
+ "mean_related": 0.395,
+ "mean_unrelated": 0.233
+}

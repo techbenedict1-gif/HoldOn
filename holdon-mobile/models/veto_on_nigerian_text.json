@@ -1,0 +1,44 @@
+{
+ "ordinary_text_alarms": {
+  "pcm": {
+   "n": 3016,
+   "v1_alarms": 418,
+   "after_veto": 305,
+   "rate_before": 0.1386,
+   "rate_after": 0.1011
+  },
+  "yo": {
+   "n": 4039,
+   "v1_alarms": 199,
+   "after_veto": 137,
+   "rate_before": 0.0493,
+   "rate_after": 0.0339
+  },
+  "ig": {
+   "n": 3625,
+   "v1_alarms": 108,
+   "after_veto": 59,
+   "rate_before": 0.0298,
+   "rate_after": 0.0163
+  },
+  "ha": {
+   "n": 4917,
+   "v1_alarms": 207,
+   "after_veto": 133,
+   "rate_before": 0.0421,
+   "rate_after": 0.027
+  }
+ },
+ "authored_scam_recall": {
+  "authored_dev": {
+   "scams": 89,
+   "v1_caught": 63,
+   "still_caught_with_veto": 63
+  },
+  "authored_sealed": {
+   "scams": 91,
+   "v1_caught": 71,
+   "still_caught_with_veto": 71
+  }
+ }
+}

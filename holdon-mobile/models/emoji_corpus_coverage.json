@@ -1,0 +1,27 @@
+{
+ "source": "holdon-emoji-corpus.css",
+ "rawClusters": 1782,
+ "uniqueClusters": 1692,
+ "duplicatesInCorpus": 90,
+ "byKind": {
+  "single": {
+   "total": 1365,
+   "covered": 1365
+  },
+  "zwj": {
+   "total": 58,
+   "covered": 58
+  },
+  "keycap": {
+   "total": 12,
+   "covered": 12
+  },
+  "flag": {
+   "total": 257,
+   "covered": 257
+  }
+ },
+ "kbSize": 1880,
+ "missingFromKB": 0,
+ "missing": []
+}

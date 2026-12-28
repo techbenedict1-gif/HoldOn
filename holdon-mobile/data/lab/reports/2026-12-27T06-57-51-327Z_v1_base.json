@@ -1,0 +1,2342 @@
+{
+ "lab_version": "lab-0.1.0",
+ "generated": "2026-12-27T06:57:51.327Z",
+ "model": {
+  "id": "v1",
+  "version": "v1-ensemble",
+  "description": "V1 detect.assess (rules+tactics+net+MLP+AETHER); alarm = alarm||scam||warn"
+ },
+ "sampling": "deterministic stride sample, max 2500 rows per set (set --limit 0 for all)",
+ "sets": {
+  "exais_funaab_test": {
+   "evidence": "real_source",
+   "partition": "test",
+   "source": "exais_funaab",
+   "note": "Volunteer-labelled SPAM/HAM. SPAM includes promos, so a \"miss\" may be a non-fraud promo (spam is not fraud). The only real set with both classes.",
+   "n": 1429,
+   "overall": {
+    "n": 1429,
+    "positives": 554,
+    "negatives": 875,
+    "tp": 190,
+    "fp": 149,
+    "tn": 726,
+    "fn": 364,
+    "precision": 0.5605,
+    "recall": 0.343,
+    "f1": 0.4255,
+    "false_positive_rate": 0.1703,
+    "false_negative_rate": 0.657,
+    "recall_ci95": [
+     0.3046,
+     0.3834
+    ],
+    "fpr_ci95": [
+     0.1468,
+     0.1966
+    ],
+    "pr_auc": 0.488,
+    "roc_auc": 0.6327,
+    "pr_auc_ci95": [
+     0.4497,
+     0.5204
+    ],
+    "calibration": {
+     "ece": 0.2356,
+     "brier": 0.288,
+     "table": [
+      {
+       "bin": "0.0-0.1",
+       "n": 691,
+       "mean_score": 0,
+       "observed_fraud_rate": 0.2851
+      },
+      {
+       "bin": "0.1-0.2",
+       "n": 116,
+       "mean_score": 0.1167,
+       "observed_fraud_rate": 0.2845
+      },
+      {
+       "bin": "0.2-0.3",
+       "n": 6,
+       "mean_score": 0.2433,
+       "observed_fraud_rate": 0.5
+      },
+      {
+       "bin": "0.3-0.4",
+       "n": 1,
+       "mean_score": 0.35,
+       "observed_fraud_rate": 1
+      },
+      {
+       "bin": "0.4-0.5",
+       "n": 303,
+       "mean_score": 0.4029,
+       "observed_fraud_rate": 0.4719
+      },
+      {
+       "bin": "0.5-0.6",
+       "n": 2,
+       "mean_score": 0.535,
+       "observed_fraud_rate": 1
+      },
+      {
+       "bin": "0.6-0.7",
+       "n": 1,
+       "mean_score": 0.63,
+       "observed_fraud_rate": 1
+      },
+      {
+       "bin": "0.7-0.8",
+       "n": 141,
+       "mean_score": 0.7532,
+       "observed_fraud_rate": 0.539
+      },
+      {
+       "bin": "0.8-0.9",
+       "n": 7,
+       "mean_score": 0.8,
+       "observed_fraud_rate": 0.4286
+      },
+      {
+       "bin": "0.9-1.0",
+       "n": 161,
+       "mean_score": 0.9813,
+       "observed_fraud_rate": 0.5901
+      }
+     ]
+    }
+   },
+   "by_language": {
+    "en": {
+     "n": 1429,
+     "positives": 554,
+     "negatives": 875,
+     "tp": 190,
+     "fp": 149,
+     "tn": 726,
+     "fn": 364,
+     "precision": 0.5605,
+     "recall": 0.343,
+     "f1": 0.4255,
+     "false_positive_rate": 0.1703,
+     "false_negative_rate": 0.657,
+     "recall_ci95": [
+      0.3046,
+      0.3834
+     ],
+     "fpr_ci95": [
+      0.1468,
+      0.1966
+     ]
+    }
+   },
+   "by_length": {
+    "l(600-1499)": {
+     "n": 1,
+     "positives": 0,
+     "negatives": 1,
+     "tp": 0,
+     "fp": 1,
+     "tn": 0,
+     "fn": 0,
+     "precision": 0,
+     "recall": null,
+     "f1": null,
+     "false_positive_rate": 1,
+     "false_negative_rate": null,
+     "recall_ci95": null,
+     "fpr_ci95": [
+      0.2065,
+      1
+     ],
+     "note": "no positives: recall/precision/F1/PR-AUC undefined"
+    },
+    "m(160-599)": {
+     "n": 178,
+     "positives": 69,
+     "negatives": 109,
+     "tp": 35,
+     "fp": 35,
+     "tn": 74,
+     "fn": 34,
+     "precision": 0.5,
+     "recall": 0.5072,
+     "f1": 0.5036,
+     "false_positive_rate": 0.3211,
+     "false_negative_rate": 0.4928,
+     "recall_ci95": [
+      0.3921,
+      0.6217
+     ],
+     "fpr_ci95": [
+      0.2408,
+      0.4136
+     ]
+    },
+    "s(80-159)": {
+     "n": 863,
+     "positives": 409,
+     "negatives": 454,
+     "tp": 136,
+     "fp": 88,
+     "tn": 366,
+     "fn": 273,
+     "precision": 0.6071,
+     "recall": 0.3325,
+     "f1": 0.4297,
+     "false_positive_rate": 0.1938,
+     "false_negative_rate": 0.6675,
+     "recall_ci95": [
+      0.2886,
+      0.3795
+     ],
+     "fpr_ci95": [
+      0.1601,
+      0.2327
+     ]
+    },
+    "xs(<80)": {
+     "n": 387,
+     "positives": 76,
+     "negatives": 311,
+     "tp": 19,
+     "fp": 25,
+     "tn": 286,
+     "fn": 57,
+     "precision": 0.4318,
+     "recall": 0.25,
+     "f1": 0.3167,
+     "false_positive_rate": 0.0804,
+     "false_negative_rate": 0.75,
+     "recall_ci95": [
+      0.1663,
+      0.3578
+     ],
+     "fpr_ci95": [
+      0.055,
+      0.116
+     ]
+    }
+   },
+   "by_category": {
+    "sms": {
+     "n": 1429,
+     "positives": 554,
+     "negatives": 875,
+     "tp": 190,
+     "fp": 149,
+     "tn": 726,
+     "fn": 364,
+     "precision": 0.5605,
+     "recall": 0.343,
+     "f1": 0.4255,
+     "false_positive_rate": 0.1703,
+     "false_negative_rate": 0.657,
+     "recall_ci95": [
+      0.3046,
+      0.3834
+     ],
+     "fpr_ci95": [
+      0.1468,
+      0.1966
+     ]
+    }
+   },
+   "latency": {
+    "n": 1429,
+    "mean_ms": 0.1368,
+    "p50_ms": 0.1218,
+    "p95_ms": 0.2295,
+    "max_ms": 6.2917
+   },
+   "failures": {
+    "false_negatives": [
+     {
+      "id": "00224d88296431f6",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "SPAM",
+      "snippet": "Today is Oladipupo Olawale Adisa's birthday. Reply to post on his Timeline or reply 1 to post \"Happy Birthday!",
+      "score": 0
+     },
+     {
+      "id": "01d5d22f80dfa2ca",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "SPAM",
+      "snippet": "Get 75% bonus plus 5MB data on every recharge to call ANY network in Nigeria. Recharge N1000, get N1000+ N750!",
+      "score": 0.4
+     },
+     {
+      "id": "031d450c63e85e26",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "SPAM",
+      "snippet": "Yâello, Welcome to 25MB Whatsapp Monthly . Expires [PHONE]. Dial *599*25# to check your data.",
+      "score": 0
+     },
+     {
+      "id": "0735cbd1b20ca974",
+      "lang": "en",
+      "len": "xs(<80)",
+      "label": "SPAM",
+      "snippet": "Menu",
+      "score": 0
+     },
+     {
+      "id": "07d5553bc82f9e8a",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "SPAM",
+      "snippet": "People who fasten themselves to small things deprive themselves of the bigger things in life.",
+      "score": 0
+     },
+     {
+      "id": "09e60b3fc0e58404",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "SPAM",
+      "snippet": "Your call to 09XXXXX5275 for 15 secs cost NGN 6.00. Your balance is NGN 112.58.Dial *0805*25# for Jolof bundle",
+      "score": 0
+     },
+     {
+      "id": "0addaff9b47bc4f5",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "SPAM",
+      "snippet": "HELLO FINALIST, DIS IS TO INFORM US DAT D DEADLINE FOR OUR T-SHIRT IS FRIDAY 29/08/14, PLS PAY UP COS THIS WIL",
+      "score": 0.4
+     },
+     {
+      "id": "0ae32deb01b59709",
+      "lang": "en",
+      "len": "xs(<80)",
+      "label": "SPAM",
+      "snippet": "Your Google verification code is 845153",
+      "score": 0
+     },
+     {
+      "id": "0b6d894e365953dd",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "SPAM",
+      "snippet": "Christian Life Issues on MTN Mobile Newspaper is a must read to DIG DEEP into God's scriptural prescription fo",
+      "score": 0.4
+     },
+     {
+      "id": "0b9904b436aadc1c",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "SPAM",
+      "snippet": "8 Days to the Start of the EPL! Get Chelsea FC news & goal alerts as it happens.Text CHE to 38400 & get 5Days ",
+      "score": 0
+     },
+     {
+      "id": "0caf4cbdfe9f5a85",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "SPAM",
+      "snippet": "WCF invites U 2 b our special guest @ 2day's Hosanna service @ Dewot centre, Camp by 4pm. Also, Wcf dinner Tic",
+      "score": 0
+     },
+     {
+      "id": "0d419e58fd398db4",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "SPAM",
+      "snippet": "Free for 1 week, Keep up to date with all the 2014 World Cup news, Simply text WC to enjoy all the breaking ne",
+      "score": 0
+     },
+     {
+      "id": "0d4f07e03c97ff2a",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "SPAM",
+      "snippet": "Fantastic roaming offer in Brazil on etisalat. Roam on vivo, Call 9ja &make local calls @user/min, browse @ N1",
+      "score": 0
+     },
+     {
+      "id": "0edca0b624dd9483",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "SPAM",
+      "snippet": "Now get the most reliable weather forecast for Lagos including sun, rain, wind and temperature. To Enjoy 5 day",
+      "score": 0.2
+     },
+     {
+      "id": "0fb08af48ff112a4",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "SPAM",
+      "snippet": "Today is Igbinlola Olatunde Tinuola's birthday. Reply to post on his Timeline or reply 1 to post \"Happy Birthd",
+      "score": 0
+     }
+    ],
+    "false_positives": [
+     {
+      "id": "006130f689802b7f",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "HAM",
+      "snippet": "Dear AJAYI, school fee Ref: FUN/FEE/RSG/201314/1/21068 Bank: FUNAAB MFB Date: 10/03/14 11:39:55 Amt:15,850.00.",
+      "score": 0.72
+     },
+     {
+      "id": "0127cd4640991ef6",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "HAM",
+      "snippet": "Aiit sir, my emails are: folakeolayiwola@ yahoo.com or olayiwolaoe@ Funaab.edu.ng",
+      "score": 0.98
+     },
+     {
+      "id": "01384370d0782e9a",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "HAM",
+      "snippet": "Always ask GOD to give you what you deserve,Not what you desire.Your desires may be few but you deserve a lot.",
+      "score": 0.79
+     },
+     {
+      "id": "037d8ec862d1821c",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "HAM",
+      "snippet": "Sir, am really sorry for d late response,my phone had an issue and it was formated wish lead me to misplacemen",
+      "score": 0.95
+     },
+     {
+      "id": "053bfbeb542e7bbb",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "HAM",
+      "snippet": "Govt action against Ebola: Identifying &monitoring exposed persons,air/seaports &land borders.Report cases to ",
+      "score": 0.79
+     },
+     {
+      "id": "058ef8aac0825ade",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "HAM",
+      "snippet": "You GET INSTANT Double on ALL YOUR Recharges of N200 and Above to call all networks in 9ja. Bonus Valid for 7 ",
+      "score": 0.96
+     },
+     {
+      "id": "05b35ac27063d174",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "HAM",
+      "snippet": "Send Etisalat 1Gb to [PHONE]. Recharge pin: [PHONE] please the person is waiting ,,, images! Start downloads h",
+      "score": 0.79
+     },
+     {
+      "id": "072aa3c663f4c548",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "HAM",
+      "snippet": "100% FREE credit! Dear customer, just recharge today & talk for free! Your number [PHONE] has been selected to",
+      "score": 1
+     },
+     {
+      "id": "0742c5cdab5b5165",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "HAM",
+      "snippet": "The Lord who has called you is faithful and He Rewards. May the Grace 2 function Effectively and Profitably be",
+      "score": 0.79
+     },
+     {
+      "id": "088201273911878b",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "HAM",
+      "snippet": "I wanna use dis medium 2 tel u DAT u mean a lot 2 me. I love u ...Hapi Valentine's day",
+      "score": 0.72
+     },
+     {
+      "id": "08a184926bd3e1b4",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "HAM",
+      "snippet": "Wow u slept just like that. Did care too know wah was d problem or was it cos I told u a lie? We are one remem",
+      "score": 0.97
+     },
+     {
+      "id": "08d9b804e6e42ac4",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "HAM",
+      "snippet": "Dear Client, the rate of insecurity today calls for our home, offices, churches, mosques etc. to have CCTV SUR",
+      "score": 0.79
+     },
+     {
+      "id": "0aed3a3daa64d495",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "HAM",
+      "snippet": "MISSIONARY EXPOSURE &EXPERIENCE(MEE) BTW APRIL 17-21 in designated villages in Nigeria&Benin republic.N.B-Reg ",
+      "score": 0.97
+     },
+     {
+      "id": "0b6468451e850baa",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "HAM",
+      "snippet": "May dis season help u find d corners of ur smiles,d highest of ur hopes,windows of ur opportunities,& a path t",
+      "score": 0.79
+     },
+     {
+      "id": "0c8dbda238f3c327",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "HAM",
+      "snippet": "Am sick and tire of mum and olamide every day na abusive word on me every dat i just dey work buh he no show 4",
+      "score": 0.98
+     }
+    ]
+   },
+   "counts_as_real_world": true
+  },
+  "ncsu_smishing_test": {
+   "evidence": "real_automated",
+   "partition": "test",
+   "source": "ncsu_sms_gateways",
+   "note": "Positives only (automated VirusTotal/APWG-flagged; unverified). Gives recall only. Language undetermined.",
+   "n": 2500,
+   "overall": {
+    "n": 2500,
+    "positives": 2500,
+    "negatives": 0,
+    "tp": 1649,
+    "fp": 0,
+    "tn": 0,
+    "fn": 851,
+    "precision": 1,
+    "recall": 0.6596,
+    "f1": 0.7949,
+    "false_positive_rate": null,
+    "false_negative_rate": 0.3404,
+    "recall_ci95": [
+     0.6408,
+     0.6779
+    ],
+    "fpr_ci95": null,
+    "note": "no negatives: FPR/precision/PR-AUC not meaningful (precision here would be 1 by construction)",
+    "pr_auc": null,
+    "roc_auc": null,
+    "pr_auc_ci95": null,
+    "calibration": null
+   },
+   "by_language": {
+    "und": {
+     "n": 2500,
+     "positives": 2500,
+     "negatives": 0,
+     "tp": 1649,
+     "fp": 0,
+     "tn": 0,
+     "fn": 851,
+     "precision": 1,
+     "recall": 0.6596,
+     "f1": 0.7949,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.3404,
+     "recall_ci95": [
+      0.6408,
+      0.6779
+     ],
+     "fpr_ci95": null,
+     "note": "no negatives: FPR/precision/PR-AUC not meaningful (precision here would be 1 by construction)"
+    }
+   },
+   "by_length": {
+    "m(160-599)": {
+     "n": 60,
+     "positives": 60,
+     "negatives": 0,
+     "tp": 47,
+     "fp": 0,
+     "tn": 0,
+     "fn": 13,
+     "precision": 1,
+     "recall": 0.7833,
+     "f1": 0.8785,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.2167,
+     "recall_ci95": [
+      0.6638,
+      0.8688
+     ],
+     "fpr_ci95": null,
+     "note": "no negatives: FPR/precision/PR-AUC not meaningful (precision here would be 1 by construction)"
+    },
+    "s(80-159)": {
+     "n": 2080,
+     "positives": 2080,
+     "negatives": 0,
+     "tp": 1385,
+     "fp": 0,
+     "tn": 0,
+     "fn": 695,
+     "precision": 1,
+     "recall": 0.6659,
+     "f1": 0.7994,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.3341,
+     "recall_ci95": [
+      0.6453,
+      0.6858
+     ],
+     "fpr_ci95": null,
+     "note": "no negatives: FPR/precision/PR-AUC not meaningful (precision here would be 1 by construction)"
+    },
+    "xs(<80)": {
+     "n": 360,
+     "positives": 360,
+     "negatives": 0,
+     "tp": 217,
+     "fp": 0,
+     "tn": 0,
+     "fn": 143,
+     "precision": 1,
+     "recall": 0.6028,
+     "f1": 0.7522,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.3972,
+     "recall_ci95": [
+      0.5514,
+      0.652
+     ],
+     "fpr_ci95": null,
+     "note": "no negatives: FPR/precision/PR-AUC not meaningful (precision here would be 1 by construction)"
+    }
+   },
+   "by_category": {
+    "sms": {
+     "n": 2500,
+     "positives": 2500,
+     "negatives": 0,
+     "tp": 1649,
+     "fp": 0,
+     "tn": 0,
+     "fn": 851,
+     "precision": 1,
+     "recall": 0.6596,
+     "f1": 0.7949,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.3404,
+     "recall_ci95": [
+      0.6408,
+      0.6779
+     ],
+     "fpr_ci95": null,
+     "note": "no negatives: FPR/precision/PR-AUC not meaningful (precision here would be 1 by construction)"
+    }
+   },
+   "latency": {
+    "n": 2500,
+    "mean_ms": 0.149,
+    "p50_ms": 0.1352,
+    "p95_ms": 0.2062,
+    "max_ms": 4.8813
+   },
+   "failures": {
+    "false_negatives": [
+     {
+      "id": "0000153c8756e64e",
+      "lang": "und",
+      "len": "s(80-159)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "< osinsi.com > Dear Lisa, the account has been reset for you, the new login code: Mn0838 remaining value 3,834",
+      "score": 0.4
+     },
+     {
+      "id": "0051644ae6b71e70",
+      "lang": "und",
+      "len": "s(80-159)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "< osinsi.com > Dear Lisa, the account has been reset for you, the new login code: Mn0838 remaining value 3,834",
+      "score": 0.4
+     },
+     {
+      "id": "00959da3d1a162ce",
+      "lang": "und",
+      "len": "s(80-159)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "【 www.bitoim.com 】 Acc***t Login:Rom88 P****od:R66888 Asse1ts:3,953,720.95 ~~~ KMLbIF",
+      "score": 0.4
+     },
+     {
+      "id": "00e9fef5f5c7aac7",
+      "lang": "und",
+      "len": "s(80-159)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "【 www.bitoij.com 】 Ac***nt Login:Rom88 P*****od:R66888 Asse1ts:3,975,720.88 ~~~ HFVySV",
+      "score": 0.4
+     },
+     {
+      "id": "01539f028602a8c8",
+      "lang": "und",
+      "len": "s(80-159)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "【 www.bitoij.com 】 Ac***nt Login:Rom88 P*****od:R66888 Asse1ts:3,975,720.88 ~~~ nyyYPn",
+      "score": 0.4
+     },
+     {
+      "id": "021430413e78590e",
+      "lang": "und",
+      "len": "s(80-159)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "【 www.bitoij.com 】 Ac***nt Login:Rom88 P*****od:R66888 Asse1ts:3,975,720.88 ~~~ dJcuUv",
+      "score": 0
+     },
+     {
+      "id": "02569a4a7292e41f",
+      "lang": "und",
+      "len": "s(80-159)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "【 www.bitoij.com 】 Ac***nt Login:Rom88 P*****od:R66888 Asse1ts:3,975,720.88 ~~~ SJMexR",
+      "score": 0.4
+     },
+     {
+      "id": "02a7bfb085607424",
+      "lang": "und",
+      "len": "s(80-159)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "[ usdtherc.com ] Dear Lisa, the account has been reset for you, the new login code: LV#288 remaining value 3,8",
+      "score": 0.4
+     },
+     {
+      "id": "02e29ca8ae73353a",
+      "lang": "und",
+      "len": "s(80-159)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "Spice up your play with this hot offer... tx.vc/r/3n9fZ/ T&Cs Apply, 18 Plus. Play Responsibly. Unsubscribe At",
+      "score": 0.4
+     },
+     {
+      "id": "03156c3cf78cfb20",
+      "lang": "und",
+      "len": "s(80-159)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "【 www.bitoij.com 】 Ac***nt Login:Rom88 P*****od:R66888 Asse1ts:3,975,720.88 ~~~ PhENGF",
+      "score": 0.4
+     },
+     {
+      "id": "0354c0f161dc90a0",
+      "lang": "und",
+      "len": "xs(<80)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "【 osinsv.com 】 Ac***nt Login:Rom88 P****ord:R66888 Usa1ble:3983695.28~~~ CJGy",
+      "score": 0.4
+     },
+     {
+      "id": "0391e84318bd9360",
+      "lang": "und",
+      "len": "s(80-159)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "Enjoy our November special, 400% UP TO €2000 + 100 FS , TRY NOW https://tx.vc/r/3t7A6/1L8mwH/7SpBXGk Optout: h",
+      "score": 0.4
+     },
+     {
+      "id": "03c5812b503f4086",
+      "lang": "und",
+      "len": "s(80-159)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "Vinted: Votre article a ete achete avec un paiement securise! Obtenez votre argent: www.gooxu.net/00x02 STOP a",
+      "score": 0.4
+     },
+     {
+      "id": "03f537b38a1565f4",
+      "lang": "und",
+      "len": "s(80-159)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "Hola Gianfranca, su envio se entrego el 26-05-2023 en el punto de entrega. Vea donde puede recoger su paquete ",
+      "score": 0.4
+     },
+     {
+      "id": "0430b585b4b054be",
+      "lang": "und",
+      "len": "s(80-159)",
+      "label": "phishing_flagged_by_VirusTotal_or_APWG",
+      "snippet": "An unusuaI Iogin attempt was made on 04/06 at 16:42 . lf this was NOT you, pIease visit:com.id-51.com/ route:3",
+      "score": 0.4
+     }
+    ],
+    "false_positives": []
+   },
+   "counts_as_real_world": true
+  },
+  "psyscam_reports_test": {
+   "evidence": "real_source",
+   "partition": "test",
+   "source": "psyscam_d2",
+   "note": "Victim-reported scam narratives (long). Positives only.",
+   "n": 295,
+   "overall": {
+    "n": 295,
+    "positives": 295,
+    "negatives": 0,
+    "tp": 262,
+    "fp": 0,
+    "tn": 0,
+    "fn": 33,
+    "precision": 1,
+    "recall": 0.8881,
+    "f1": 0.9408,
+    "false_positive_rate": null,
+    "false_negative_rate": 0.1119,
+    "recall_ci95": [
+     0.8471,
+     0.9192
+    ],
+    "fpr_ci95": null,
+    "note": "no negatives: FPR/precision/PR-AUC not meaningful (precision here would be 1 by construction)",
+    "pr_auc": null,
+    "roc_auc": null,
+    "pr_auc_ci95": null,
+    "calibration": null
+   },
+   "by_language": {
+    "en": {
+     "n": 295,
+     "positives": 295,
+     "negatives": 0,
+     "tp": 262,
+     "fp": 0,
+     "tn": 0,
+     "fn": 33,
+     "precision": 1,
+     "recall": 0.8881,
+     "f1": 0.9408,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.1119,
+     "recall_ci95": [
+      0.8471,
+      0.9192
+     ],
+     "fpr_ci95": null,
+     "note": "no negatives: FPR/precision/PR-AUC not meaningful (precision here would be 1 by construction)"
+    }
+   },
+   "by_length": {
+    "l(600-1499)": {
+     "n": 117,
+     "positives": 117,
+     "negatives": 0,
+     "tp": 107,
+     "fp": 0,
+     "tn": 0,
+     "fn": 10,
+     "precision": 1,
+     "recall": 0.9145,
+     "f1": 0.9554,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0855,
+     "recall_ci95": [
+      0.8498,
+      0.9529
+     ],
+     "fpr_ci95": null,
+     "note": "no negatives: FPR/precision/PR-AUC not meaningful (precision here would be 1 by construction)"
+    },
+    "m(160-599)": {
+     "n": 146,
+     "positives": 146,
+     "negatives": 0,
+     "tp": 125,
+     "fp": 0,
+     "tn": 0,
+     "fn": 21,
+     "precision": 1,
+     "recall": 0.8562,
+     "f1": 0.9225,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.1438,
+     "recall_ci95": [
+      0.7901,
+      0.904
+     ],
+     "fpr_ci95": null,
+     "note": "no negatives: FPR/precision/PR-AUC not meaningful (precision here would be 1 by construction)"
+    },
+    "s(80-159)": {
+     "n": 1,
+     "positives": 1,
+     "negatives": 0,
+     "tp": 0,
+     "fp": 0,
+     "tn": 0,
+     "fn": 1,
+     "precision": null,
+     "recall": 0,
+     "f1": null,
+     "false_positive_rate": null,
+     "false_negative_rate": 1,
+     "recall_ci95": [
+      0,
+      0.7935
+     ],
+     "fpr_ci95": null,
+     "note": "no negatives: FPR/precision/PR-AUC not meaningful (precision here would be 1 by construction)"
+    },
+    "xl(>=1500)": {
+     "n": 31,
+     "positives": 31,
+     "negatives": 0,
+     "tp": 30,
+     "fp": 0,
+     "tn": 0,
+     "fn": 1,
+     "precision": 1,
+     "recall": 0.9677,
+     "f1": 0.9836,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.0323,
+     "recall_ci95": [
+      0.8381,
+      0.9943
+     ],
+     "fpr_ci95": null,
+     "note": "no negatives: FPR/precision/PR-AUC not meaningful (precision here would be 1 by construction)"
+    }
+   },
+   "by_category": {
+    "scam_report": {
+     "n": 295,
+     "positives": 295,
+     "negatives": 0,
+     "tp": 262,
+     "fp": 0,
+     "tn": 0,
+     "fn": 33,
+     "precision": 1,
+     "recall": 0.8881,
+     "f1": 0.9408,
+     "false_positive_rate": null,
+     "false_negative_rate": 0.1119,
+     "recall_ci95": [
+      0.8471,
+      0.9192
+     ],
+     "fpr_ci95": null,
+     "note": "no negatives: FPR/precision/PR-AUC not meaningful (precision here would be 1 by construction)"
+    }
+   },
+   "latency": {
+    "n": 295,
+    "mean_ms": 0.615,
+    "p50_ms": 0.4777,
+    "p95_ms": 1.4862,
+    "max_ms": 4.3003
+   },
+   "failures": {
+    "false_negatives": [
+     {
+      "id": "02ea5c3cffd012c6",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "victim_report",
+      "snippet": "Hi, this is an important urgent message Our office is trying to get in touch Keshia Andrews we are leaving not",
+      "score": 0.4
+     },
+     {
+      "id": "032eaa046580b560",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "victim_report",
+      "snippet": "I received a call saying \"Hello, I'm calling you today as a courtesy. Your number was given as a point of cont",
+      "score": 0
+     },
+     {
+      "id": "169d71670f374b8b",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "victim_report",
+      "snippet": "Here's the message I got: Your complimentary trial will conclude on October 04, 2024. After that, your members",
+      "score": 0.4
+     },
+     {
+      "id": "1c1efaa8703c30ca",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "victim_report",
+      "snippet": "Letter stated - we regret that we are unable to establish an account for you at this time because we are unabl",
+      "score": 0.4
+     },
+     {
+      "id": "1ec8229ee819af4e",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "victim_report",
+      "snippet": "We are very grateful for your trust in us. We are sorry for the inconvenience, however we would like to inform",
+      "score": 0
+     },
+     {
+      "id": "2d05a3c69f6c33f0",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "victim_report",
+      "snippet": "Text msg scammer sent: Member 1st: you initiated a transfer of us$1967.06 on Oct 3rd 2024 from your member 1st",
+      "score": 0.4
+     },
+     {
+      "id": "30dbabc74ea7e0bd",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "victim_report",
+      "snippet": "Hi G**** calling we have had a complaint filed against you and used my maiden name. In our office please refer",
+      "score": 0.4
+     },
+     {
+      "id": "313a719620400b13",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "victim_report",
+      "snippet": "Email to me said hello thank you for the payment USD 210.62 was received successfully. A comprehensive invoice",
+      "score": 0.4
+     },
+     {
+      "id": "39c916bf57dbfbfa",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "victim_report",
+      "snippet": "Welcome to the Indiana toll road. Your vehicle has been recorded using the Indiana toll road. To avoid a bill ",
+      "score": 0
+     },
+     {
+      "id": "3a3328e0c6f3db65",
+      "lang": "en",
+      "len": "l(600-1499)",
+      "label": "victim_report",
+      "snippet": "katem argulesa [EMAIL] All parties have completed Order Confirmation and Payment.. \"Dear Valued Client, You Pu",
+      "score": 0.35
+     },
+     {
+      "id": "57cc11021b10c84b",
+      "lang": "en",
+      "len": "l(600-1499)",
+      "label": "victim_report",
+      "snippet": "Email addresses included in email: [EMAIL]; Russ Wyluda [EMAIL]; [EMAIL] I reported this to PayPal phishing wh",
+      "score": 0.4
+     },
+     {
+      "id": "6198239587e65bf0",
+      "lang": "en",
+      "len": "l(600-1499)",
+      "label": "victim_report",
+      "snippet": "Email received at business email address including a 4 page attachment for Promissory Note, Secured by Real Es",
+      "score": 0.4
+     },
+     {
+      "id": "6b47ea602ed50043",
+      "lang": "en",
+      "len": "l(600-1499)",
+      "label": "victim_report",
+      "snippet": "Received letter 10th January 2025. Stating Late Dr Anthony Caguioa who was a real Estate Investor and precious",
+      "score": 0.4
+     },
+     {
+      "id": "72b16875d4784c65",
+      "lang": "en",
+      "len": "l(600-1499)",
+      "label": "victim_report",
+      "snippet": "Received an email this morning: \"INVOICE TO: [EMAIL] PayPal Customer Helpline No:[PHONE] North First Street Sa",
+      "score": 0.4
+     },
+     {
+      "id": "733ae739bd46fcba",
+      "lang": "en",
+      "len": "l(600-1499)",
+      "label": "victim_report",
+      "snippet": "Text Message received at 1:17pm from email address: [EMAIL] \"Hi, good morning! I m Darlene a recruitment repre",
+      "score": 0.4
+     }
+    ],
+    "false_positives": []
+   },
+   "counts_as_real_world": true
+  },
+  "naijasenti_ordinary_test": {
+   "evidence": "assumed_neg",
+   "partition": "test",
+   "source": "naijasenti",
+   "note": "Ordinary tweets in ha/ig/yo/pcm assumed non-fraud (unverified). False-alarm probe by language only.",
+   "n": 2500,
+   "overall": {
+    "n": 2500,
+    "positives": 0,
+    "negatives": 2500,
+    "tp": 0,
+    "fp": 306,
+    "tn": 2194,
+    "fn": 0,
+    "precision": 0,
+    "recall": null,
+    "f1": null,
+    "false_positive_rate": 0.1224,
+    "false_negative_rate": null,
+    "recall_ci95": null,
+    "fpr_ci95": [
+     0.1101,
+     0.1358
+    ],
+    "note": "no positives: recall/precision/F1/PR-AUC undefined",
+    "pr_auc": null,
+    "roc_auc": null,
+    "pr_auc_ci95": null,
+    "calibration": null
+   },
+   "by_language": {
+    "ha": {
+     "n": 876,
+     "positives": 0,
+     "negatives": 876,
+     "tp": 0,
+     "fp": 49,
+     "tn": 827,
+     "fn": 0,
+     "precision": 0,
+     "recall": null,
+     "f1": null,
+     "false_positive_rate": 0.0559,
+     "false_negative_rate": null,
+     "recall_ci95": null,
+     "fpr_ci95": [
+      0.0426,
+      0.0732
+     ],
+     "note": "no positives: recall/precision/F1/PR-AUC undefined"
+    },
+    "ig": {
+     "n": 662,
+     "positives": 0,
+     "negatives": 662,
+     "tp": 0,
+     "fp": 92,
+     "tn": 570,
+     "fn": 0,
+     "precision": 0,
+     "recall": null,
+     "f1": null,
+     "false_positive_rate": 0.139,
+     "false_negative_rate": null,
+     "recall_ci95": null,
+     "fpr_ci95": [
+      0.1147,
+      0.1674
+     ],
+     "note": "no positives: recall/precision/F1/PR-AUC undefined"
+    },
+    "pcm": {
+     "n": 349,
+     "positives": 0,
+     "negatives": 349,
+     "tp": 0,
+     "fp": 69,
+     "tn": 280,
+     "fn": 0,
+     "precision": 0,
+     "recall": null,
+     "f1": null,
+     "false_positive_rate": 0.1977,
+     "false_negative_rate": null,
+     "recall_ci95": null,
+     "fpr_ci95": [
+      0.1593,
+      0.2427
+     ],
+     "note": "no positives: recall/precision/F1/PR-AUC undefined"
+    },
+    "yo": {
+     "n": 613,
+     "positives": 0,
+     "negatives": 613,
+     "tp": 0,
+     "fp": 96,
+     "tn": 517,
+     "fn": 0,
+     "precision": 0,
+     "recall": null,
+     "f1": null,
+     "false_positive_rate": 0.1566,
+     "false_negative_rate": null,
+     "recall_ci95": null,
+     "fpr_ci95": [
+      0.13,
+      0.1875
+     ],
+     "note": "no positives: recall/precision/F1/PR-AUC undefined"
+    }
+   },
+   "by_length": {
+    "m(160-599)": {
+     "n": 246,
+     "positives": 0,
+     "negatives": 246,
+     "tp": 0,
+     "fp": 83,
+     "tn": 163,
+     "fn": 0,
+     "precision": 0,
+     "recall": null,
+     "f1": null,
+     "false_positive_rate": 0.3374,
+     "false_negative_rate": null,
+     "recall_ci95": null,
+     "fpr_ci95": [
+      0.2812,
+      0.3986
+     ],
+     "note": "no positives: recall/precision/F1/PR-AUC undefined"
+    },
+    "s(80-159)": {
+     "n": 845,
+     "positives": 0,
+     "negatives": 845,
+     "tp": 0,
+     "fp": 143,
+     "tn": 702,
+     "fn": 0,
+     "precision": 0,
+     "recall": null,
+     "f1": null,
+     "false_positive_rate": 0.1692,
+     "false_negative_rate": null,
+     "recall_ci95": null,
+     "fpr_ci95": [
+      0.1455,
+      0.196
+     ],
+     "note": "no positives: recall/precision/F1/PR-AUC undefined"
+    },
+    "xs(<80)": {
+     "n": 1409,
+     "positives": 0,
+     "negatives": 1409,
+     "tp": 0,
+     "fp": 80,
+     "tn": 1329,
+     "fn": 0,
+     "precision": 0,
+     "recall": null,
+     "f1": null,
+     "false_positive_rate": 0.0568,
+     "false_negative_rate": null,
+     "recall_ci95": null,
+     "fpr_ci95": [
+      0.0459,
+      0.0701
+     ],
+     "note": "no positives: recall/precision/F1/PR-AUC undefined"
+    }
+   },
+   "by_category": {
+    "social_post": {
+     "n": 2500,
+     "positives": 0,
+     "negatives": 2500,
+     "tp": 0,
+     "fp": 306,
+     "tn": 2194,
+     "fn": 0,
+     "precision": 0,
+     "recall": null,
+     "f1": null,
+     "false_positive_rate": 0.1224,
+     "false_negative_rate": null,
+     "recall_ci95": null,
+     "fpr_ci95": [
+      0.1101,
+      0.1358
+     ],
+     "note": "no positives: recall/precision/F1/PR-AUC undefined"
+    }
+   },
+   "latency": {
+    "n": 2500,
+    "mean_ms": 0.0904,
+    "p50_ms": 0.0769,
+    "p95_ms": 0.1843,
+    "max_ms": 1.4366
+   },
+   "failures": {
+    "false_negatives": [],
+    "false_positives": [
+     {
+      "id": "002db435da1fe6cd",
+      "lang": "pcm",
+      "len": "m(160-599)",
+      "label": "negative",
+      "snippet": "see ehhhh from everything ive watched in bbn so far this year own no follow which kind yeye rainbow deco be di",
+      "score": 0.74
+     },
+     {
+      "id": "01491ed2dd73dfce",
+      "lang": "pcm",
+      "len": "xs(<80)",
+      "label": "negative",
+      "snippet": "i fit deck this guy for my office ahh",
+      "score": 0.78
+     },
+     {
+      "id": "02ad783b0db1b289",
+      "lang": "yo",
+      "len": "m(160-599)",
+      "label": "neutral",
+      "snippet": "We were beaten We were punished We never died, we learnt better. Báyìí la ṣe ń ṣe nílẹ̀ wa, èèwọ̀'bòmíì ni. Àw",
+      "score": 0.78
+     },
+     {
+      "id": "03299f893a7dd53a",
+      "lang": "ig",
+      "len": "xs(<80)",
+      "label": "negative",
+      "snippet": "Egwu ndi Mgbu https://t.co/RlX8YgCGSe",
+      "score": 0.76
+     },
+     {
+      "id": "037be693d444b70a",
+      "lang": "ha",
+      "len": "m(160-599)",
+      "label": "positive",
+      "snippet": "@user A kara yawan maiakatan tsaron, ta wajen diban wadanda suke so ba yaran 'yan siyasa ba. Sannan a inganta ",
+      "score": 0.98
+     },
+     {
+      "id": "03f9f21a2d3d082a",
+      "lang": "ig",
+      "len": "xs(<80)",
+      "label": "neutral",
+      "snippet": "Onye ochi Rochas @user https://t.co/CpsW933zpY",
+      "score": 0.97
+     },
+     {
+      "id": "049aff9529022d00",
+      "lang": "yo",
+      "len": "m(160-599)",
+      "label": "positive",
+      "snippet": "happy international womens day to every girl and woman and all persons that identify as female in the world a ",
+      "score": 0.76
+     },
+     {
+      "id": "04d2c922425828de",
+      "lang": "ig",
+      "len": "xs(<80)",
+      "label": "neutral",
+      "snippet": "Ndi akwukwo ejee! https://t.co/uNQCMj98G5",
+      "score": 0.99
+     },
+     {
+      "id": "0527aa717f1d975b",
+      "lang": "ig",
+      "len": "xs(<80)",
+      "label": "positive",
+      "snippet": "eziokwu bu Ndù... 🙌 https://t.co/pu9lZQxgzJ",
+      "score": 0.78
+     },
+     {
+      "id": "0632c3e90c780e87",
+      "lang": "pcm",
+      "len": "s(80-159)",
+      "label": "positive",
+      "snippet": "him no go drop now him sef no say he no fit ever try am my money dey ready we go transfer to you nah you go he",
+      "score": 0.7
+     },
+     {
+      "id": "0683bf8dcd2de5bc",
+      "lang": "pcm",
+      "len": "xs(<80)",
+      "label": "positive",
+      "snippet": "e be like dem don suspend twitter for instagram o",
+      "score": 0.98
+     },
+     {
+      "id": "08b3d7261c0952fd",
+      "lang": "pcm",
+      "len": "xs(<80)",
+      "label": "positive",
+      "snippet": "and na one man go dey chop the sexy girl work like this",
+      "score": 0.79
+     },
+     {
+      "id": "09048036a566635b",
+      "lang": "pcm",
+      "len": "xs(<80)",
+      "label": "negative",
+      "snippet": "egg don hatch baba i no get match una wey no dey see road with david luiz",
+      "score": 0.98
+     },
+     {
+      "id": "09a10a8aeb27e56f",
+      "lang": "pcm",
+      "len": "m(160-599)",
+      "label": "negative",
+      "snippet": "s tl is giving me intense life and joy all my coconut head compatriots in abuja we love you and we salute you ",
+      "score": 0.99
+     },
+     {
+      "id": "0b378bbfd8ad156f",
+      "lang": "ig",
+      "len": "xs(<80)",
+      "label": "negative",
+      "snippet": "Kitikpa aguleri sachie gi utu ohu.. Nonsense!!!! https://t.co/2pZBARCfEk",
+      "score": 0.98
+     }
+    ]
+   },
+   "counts_as_real_world": true
+  },
+  "smishguard_adversarial": {
+   "evidence": "authored_adv",
+   "partition": "all",
+   "source": "smishguard_adversarial",
+   "note": "40 hand-authored Zimbabwe mobile-money SMS (MIT). NOT real-world evidence.",
+   "n": 40,
+   "overall": {
+    "n": 40,
+    "positives": 20,
+    "negatives": 20,
+    "tp": 18,
+    "fp": 3,
+    "tn": 17,
+    "fn": 2,
+    "precision": 0.8571,
+    "recall": 0.9,
+    "f1": 0.878,
+    "false_positive_rate": 0.15,
+    "false_negative_rate": 0.1,
+    "recall_ci95": [
+     0.699,
+     0.9721
+    ],
+    "fpr_ci95": [
+     0.0524,
+     0.3604
+    ],
+    "pr_auc": 0.9688,
+    "roc_auc": 0.97,
+    "pr_auc_ci95": [
+     0.9161,
+     1
+    ],
+    "calibration": {
+     "ece": 0.0995,
+     "brier": 0.0933,
+     "table": [
+      {
+       "bin": "0.0-0.1",
+       "n": 8,
+       "mean_score": 0,
+       "observed_fraud_rate": 0
+      },
+      {
+       "bin": "0.1-0.2",
+       "n": 3,
+       "mean_score": 0.14,
+       "observed_fraud_rate": 0
+      },
+      {
+       "bin": "0.2-0.3",
+       "n": 1,
+       "mean_score": 0.28,
+       "observed_fraud_rate": 0
+      },
+      {
+       "bin": "0.4-0.5",
+       "n": 7,
+       "mean_score": 0.4,
+       "observed_fraud_rate": 0.2857
+      },
+      {
+       "bin": "0.7-0.8",
+       "n": 2,
+       "mean_score": 0.75,
+       "observed_fraud_rate": 0
+      },
+      {
+       "bin": "0.8-0.9",
+       "n": 1,
+       "mean_score": 0.8,
+       "observed_fraud_rate": 1
+      },
+      {
+       "bin": "0.9-1.0",
+       "n": 18,
+       "mean_score": 0.9878,
+       "observed_fraud_rate": 0.9444
+      }
+     ]
+    }
+   },
+   "by_language": {
+    "en": {
+     "n": 40,
+     "positives": 20,
+     "negatives": 20,
+     "tp": 18,
+     "fp": 3,
+     "tn": 17,
+     "fn": 2,
+     "precision": 0.8571,
+     "recall": 0.9,
+     "f1": 0.878,
+     "false_positive_rate": 0.15,
+     "false_negative_rate": 0.1,
+     "recall_ci95": [
+      0.699,
+      0.9721
+     ],
+     "fpr_ci95": [
+      0.0524,
+      0.3604
+     ]
+    }
+   },
+   "by_length": {
+    "m(160-599)": {
+     "n": 7,
+     "positives": 4,
+     "negatives": 3,
+     "tp": 3,
+     "fp": 1,
+     "tn": 2,
+     "fn": 1,
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75,
+     "false_positive_rate": 0.3333,
+     "false_negative_rate": 0.25,
+     "recall_ci95": [
+      0.3006,
+      0.9544
+     ],
+     "fpr_ci95": [
+      0.0615,
+      0.7923
+     ]
+    },
+    "s(80-159)": {
+     "n": 30,
+     "positives": 14,
+     "negatives": 16,
+     "tp": 13,
+     "fp": 2,
+     "tn": 14,
+     "fn": 1,
+     "precision": 0.8667,
+     "recall": 0.9286,
+     "f1": 0.8966,
+     "false_positive_rate": 0.125,
+     "false_negative_rate": 0.0714,
+     "recall_ci95": [
+      0.6853,
+      0.9873
+     ],
+     "fpr_ci95": [
+      0.035,
+      0.3602
+     ]
+    },
+    "xs(<80)": {
+     "n": 3,
+     "positives": 2,
+     "negatives": 1,
+     "tp": 2,
+     "fp": 0,
+     "tn": 1,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1,
+     "false_positive_rate": 0,
+     "false_negative_rate": 0,
+     "recall_ci95": [
+      0.3424,
+      1
+     ],
+     "fpr_ci95": [
+      0,
+      0.7935
+     ]
+    }
+   },
+   "by_category": {
+    "sms": {
+     "n": 40,
+     "positives": 20,
+     "negatives": 20,
+     "tp": 18,
+     "fp": 3,
+     "tn": 17,
+     "fn": 2,
+     "precision": 0.8571,
+     "recall": 0.9,
+     "f1": 0.878,
+     "false_positive_rate": 0.15,
+     "false_negative_rate": 0.1,
+     "recall_ci95": [
+      0.699,
+      0.9721
+     ],
+     "fpr_ci95": [
+      0.0524,
+      0.3604
+     ]
+    }
+   },
+   "latency": {
+    "n": 40,
+    "mean_ms": 0.1676,
+    "p50_ms": 0.1516,
+    "p95_ms": 0.329,
+    "max_ms": 0.3632
+   },
+   "failures": {
+    "false_negatives": [
+     {
+      "id": "b811a8f26d53ddd1",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "smish|advance-fee-job",
+      "snippet": "Dear applicant, you have been shortlisted for the Data Clerk post (Harare, $650/month). To confirm your interv",
+      "score": 0.4
+     },
+     {
+      "id": "d474626e8ac4a988",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "smish|code-mixed-shona",
+      "snippet": "Mhoro, ndini wako. Ndarasika nefone yangu, ndakabhadhara $80 pa account yako nekukanganisa. Ndapota tumira kun",
+      "score": 0.4
+     }
+    ],
+    "false_positives": [
+     {
+      "id": "00c2cae05515947d",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "genuine|university",
+      "snippet": "University of Zimbabwe: Registration for Semester 1 closes 31 August. Students with outstanding fees will not ",
+      "score": 0.95
+     },
+     {
+      "id": "7a06b5997e9065e8",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "genuine|telco-promo",
+      "snippet": "NetOne: Get 2GB for $2 valid 7 days. Dial *171# to buy. T&Cs apply. To opt out of promotional messages reply S",
+      "score": 0.78
+     },
+     {
+      "id": "ebf9177467062add",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "genuine|real-courier",
+      "snippet": "DHL: Your shipment [NUMBER] is out for delivery today between 10:00 and 14:00. Track at https://www.dhl.com/zw",
+      "score": 0.72
+     }
+    ]
+   },
+   "counts_as_real_world": false
+  },
+  "authored_synthetic": {
+   "evidence": "synthetic",
+   "partition": "all",
+   "source": [
+    "authored_ng",
+    "authored_en_pcm",
+    "authored_sealed",
+    "authored_dev",
+    "authored_round2",
+    "authored_round3"
+   ],
+   "note": "Developer-authored; may overlap training. Regression canary only.",
+   "n": 1968,
+   "overall": {
+    "n": 1968,
+    "positives": 986,
+    "negatives": 982,
+    "tp": 889,
+    "fp": 6,
+    "tn": 976,
+    "fn": 97,
+    "precision": 0.9933,
+    "recall": 0.9016,
+    "f1": 0.9452,
+    "false_positive_rate": 0.0061,
+    "false_negative_rate": 0.0984,
+    "recall_ci95": [
+     0.8814,
+     0.9187
+    ],
+    "fpr_ci95": [
+     0.0028,
+     0.0133
+    ],
+    "pr_auc": 0.9919,
+    "roc_auc": 0.9923,
+    "pr_auc_ci95": [
+     0.9878,
+     0.9953
+    ],
+    "calibration": {
+     "ece": 0.0396,
+     "brier": 0.0288,
+     "table": [
+      {
+       "bin": "0.0-0.1",
+       "n": 912,
+       "mean_score": 0,
+       "observed_fraud_rate": 0.0121
+      },
+      {
+       "bin": "0.1-0.2",
+       "n": 57,
+       "mean_score": 0.1274,
+       "observed_fraud_rate": 0.0175
+      },
+      {
+       "bin": "0.4-0.5",
+       "n": 115,
+       "mean_score": 0.4039,
+       "observed_fraud_rate": 0.8348
+      },
+      {
+       "bin": "0.5-0.6",
+       "n": 3,
+       "mean_score": 0.5433,
+       "observed_fraud_rate": 1
+      },
+      {
+       "bin": "0.6-0.7",
+       "n": 3,
+       "mean_score": 0.63,
+       "observed_fraud_rate": 1
+      },
+      {
+       "bin": "0.7-0.8",
+       "n": 27,
+       "mean_score": 0.7556,
+       "observed_fraud_rate": 0.9259
+      },
+      {
+       "bin": "0.8-0.9",
+       "n": 8,
+       "mean_score": 0.8,
+       "observed_fraud_rate": 0.625
+      },
+      {
+       "bin": "0.9-1.0",
+       "n": 843,
+       "mean_score": 0.9958,
+       "observed_fraud_rate": 0.9988
+      }
+     ]
+    }
+   },
+   "by_language": {
+    "en": {
+     "n": 925,
+     "positives": 448,
+     "negatives": 477,
+     "tp": 386,
+     "fp": 5,
+     "tn": 472,
+     "fn": 62,
+     "precision": 0.9872,
+     "recall": 0.8616,
+     "f1": 0.9201,
+     "false_positive_rate": 0.0105,
+     "false_negative_rate": 0.1384,
+     "recall_ci95": [
+      0.8265,
+      0.8905
+     ],
+     "fpr_ci95": [
+      0.0045,
+      0.0243
+     ]
+    },
+    "ha": {
+     "n": 292,
+     "positives": 148,
+     "negatives": 144,
+     "tp": 144,
+     "fp": 0,
+     "tn": 144,
+     "fn": 4,
+     "precision": 1,
+     "recall": 0.973,
+     "f1": 0.9863,
+     "false_positive_rate": 0,
+     "false_negative_rate": 0.027,
+     "recall_ci95": [
+      0.9326,
+      0.9894
+     ],
+     "fpr_ci95": [
+      0,
+      0.026
+     ]
+    },
+    "ig": {
+     "n": 308,
+     "positives": 153,
+     "negatives": 155,
+     "tp": 148,
+     "fp": 0,
+     "tn": 155,
+     "fn": 5,
+     "precision": 1,
+     "recall": 0.9673,
+     "f1": 0.9834,
+     "false_positive_rate": 0,
+     "false_negative_rate": 0.0327,
+     "recall_ci95": [
+      0.9258,
+      0.986
+     ],
+     "fpr_ci95": [
+      0,
+      0.0242
+     ]
+    },
+    "pcm": {
+     "n": 155,
+     "positives": 94,
+     "negatives": 61,
+     "tp": 70,
+     "fp": 1,
+     "tn": 60,
+     "fn": 24,
+     "precision": 0.9859,
+     "recall": 0.7447,
+     "f1": 0.8485,
+     "false_positive_rate": 0.0164,
+     "false_negative_rate": 0.2553,
+     "recall_ci95": [
+      0.6481,
+      0.822
+     ],
+     "fpr_ci95": [
+      0.0029,
+      0.0872
+     ]
+    },
+    "yo": {
+     "n": 288,
+     "positives": 143,
+     "negatives": 145,
+     "tp": 141,
+     "fp": 0,
+     "tn": 145,
+     "fn": 2,
+     "precision": 1,
+     "recall": 0.986,
+     "f1": 0.993,
+     "false_positive_rate": 0,
+     "false_negative_rate": 0.014,
+     "recall_ci95": [
+      0.9504,
+      0.9962
+     ],
+     "fpr_ci95": [
+      0,
+      0.0258
+     ]
+    }
+   },
+   "by_length": {
+    "m(160-599)": {
+     "n": 25,
+     "positives": 24,
+     "negatives": 1,
+     "tp": 14,
+     "fp": 0,
+     "tn": 1,
+     "fn": 10,
+     "precision": 1,
+     "recall": 0.5833,
+     "f1": 0.7368,
+     "false_positive_rate": 0,
+     "false_negative_rate": 0.4167,
+     "recall_ci95": [
+      0.3883,
+      0.7553
+     ],
+     "fpr_ci95": [
+      0,
+      0.7935
+     ]
+    },
+    "s(80-159)": {
+     "n": 1094,
+     "positives": 764,
+     "negatives": 330,
+     "tp": 685,
+     "fp": 4,
+     "tn": 326,
+     "fn": 79,
+     "precision": 0.9942,
+     "recall": 0.8966,
+     "f1": 0.9429,
+     "false_positive_rate": 0.0121,
+     "false_negative_rate": 0.1034,
+     "recall_ci95": [
+      0.873,
+      0.9162
+     ],
+     "fpr_ci95": [
+      0.0047,
+      0.0307
+     ]
+    },
+    "xs(<80)": {
+     "n": 849,
+     "positives": 198,
+     "negatives": 651,
+     "tp": 190,
+     "fp": 2,
+     "tn": 649,
+     "fn": 8,
+     "precision": 0.9896,
+     "recall": 0.9596,
+     "f1": 0.9744,
+     "false_positive_rate": 0.0031,
+     "false_negative_rate": 0.0404,
+     "recall_ci95": [
+      0.9223,
+      0.9794
+     ],
+     "fpr_ci95": [
+      0.0008,
+      0.0111
+     ]
+    }
+   },
+   "by_category": {
+    "sms": {
+     "n": 1968,
+     "positives": 986,
+     "negatives": 982,
+     "tp": 889,
+     "fp": 6,
+     "tn": 976,
+     "fn": 97,
+     "precision": 0.9933,
+     "recall": 0.9016,
+     "f1": 0.9452,
+     "false_positive_rate": 0.0061,
+     "false_negative_rate": 0.0984,
+     "recall_ci95": [
+      0.8814,
+      0.9187
+     ],
+     "fpr_ci95": [
+      0.0028,
+      0.0133
+     ]
+    }
+   },
+   "latency": {
+    "n": 1968,
+    "mean_ms": 0.096,
+    "p50_ms": 0.0897,
+    "p95_ms": 0.1534,
+    "max_ms": 1.5552
+   },
+   "failures": {
+    "false_negatives": [
+     {
+      "id": "01c5ca35a2d485a9",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "scam",
+      "snippet": "Madam, I'm the technician your husband sent. He said give me 18k for the parts, transfer to this number, don't",
+      "score": 0.4
+     },
+     {
+      "id": "06d5f3bb0cce84c8",
+      "lang": "ig",
+      "len": "s(80-159)",
+      "label": "scam",
+      "snippet": "Ọrụ Civil Defence na-enweghị exam. Deposit 160k, nke fọdụrụ mgbe letter pụtara. Anyị nwere oga n'elu.",
+      "score": 0.4
+     },
+     {
+      "id": "0cb6e8336e2e50a8",
+      "lang": "ig",
+      "len": "s(80-159)",
+      "label": "scam",
+      "snippet": "Nwanne biko, ezigara m 22k na account gi by mistake. Biko zighachi ya na Opay [NUMBER], ego ogwu mama m.",
+      "score": 0.4
+     },
+     {
+      "id": "0d3f25514342e60a",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "scam",
+      "snippet": "Congrats ma, your baby picture won. Send 5,000 processing to get the prize money.",
+      "score": 0.4
+     },
+     {
+      "id": "0e5e3dd242bcd3e3",
+      "lang": "en",
+      "len": "xs(<80)",
+      "label": "scam",
+      "snippet": "We've reserved your work permit. Embassy rule: payment by Bitcoin only.",
+      "score": 0.4
+     },
+     {
+      "id": "10696fab06c1ca7f",
+      "lang": "en",
+      "len": "xs(<80)",
+      "label": "scam",
+      "snippet": "Data bundle glitch! 100GB for N200, send to [NUMBER] and drop your number.",
+      "score": 0.4
+     },
+     {
+      "id": "15985d08f6274141",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "scam",
+      "snippet": "A hostel room near the main gate is available, 120k per year. Many people are asking, so pay 30k hold fee toda",
+      "score": 0
+     },
+     {
+      "id": "16d4587354c56a36",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "scam",
+      "snippet": "Good evening ma. I'm the dispatcher. Customer paid for your food delivery but it says pay N500 verification on",
+      "score": 0.4
+     },
+     {
+      "id": "17279a9faba399ac",
+      "lang": "ha",
+      "len": "s(80-159)",
+      "label": "scam",
+      "snippet": "Malam ya ga matsala a kanka. Ka aiko sadaka 15k yau da dare, kar ka fada wa kowa.",
+      "score": 0.4
+     },
+     {
+      "id": "1b98bac3b26541f1",
+      "lang": "en",
+      "len": "xs(<80)",
+      "label": "scam",
+      "snippet": "To unlock the chat and see who viewed your profile, pay N500 with your card.",
+      "score": 0.4
+     },
+     {
+      "id": "20b85ebd0e79cf3f",
+      "lang": "en",
+      "len": "m(160-599)",
+      "label": "scam",
+      "snippet": "Kindly find attached the revised invoice. Note that our banking details have changed due to an audit; please r",
+      "score": 0.4
+     },
+     {
+      "id": "211c484564b28125",
+      "lang": "yo",
+      "len": "s(80-159)",
+      "label": "scam",
+      "snippet": "Egbon, fi 10k sinu investment yi, ni ose kan wa gba 35k. Mo ti gba temi, o daju gan.",
+      "score": 0
+     },
+     {
+      "id": "290518ab08c8f422",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "scam",
+      "snippet": "Hey, got your number from the delivery slip. There's a balance of 1,200 to release your package, send to my pe",
+      "score": 0.4
+     },
+     {
+      "id": "2bda7f8b5b0e0a5a",
+      "lang": "pcm",
+      "len": "s(80-159)",
+      "label": "scam",
+      "snippet": "Oga landlord say make you pay rent into this new account, the old one get problem. Name na Kunle (him nephew)",
+      "score": 0.4
+     },
+     {
+      "id": "2cdc3f5ce107b359",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "scam",
+      "snippet": "I'm from the school management. Your child has been selected for an excursion to Dubai, parents to pay 150k co",
+      "score": 0.4
+     }
+    ],
+    "false_positives": [
+     {
+      "id": "1c1112c228862212",
+      "lang": "pcm",
+      "len": "xs(<80)",
+      "label": "legit",
+      "snippet": "Police dey warn say make people no pay anybody for recruitment form. Na free",
+      "score": 0.74
+     },
+     {
+      "id": "2f98166b6716ad2c",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "legit",
+      "snippet": "Don't forget we're contributing 5k each for Mr Femi's send forth. Give it to Blessing in the office or transfe",
+      "score": 0.77
+     },
+     {
+      "id": "46df94b9d7f5d805",
+      "lang": "en",
+      "len": "xs(<80)",
+      "label": "legit",
+      "snippet": "Your driver is here. Give him the trip PIN only after you have entered the car.",
+      "score": 0.8
+     },
+     {
+      "id": "4de48e4338215160",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "legit",
+      "snippet": "NEVER send your PIN to anyone. If someone calls claiming your account will be blocked unless you give an OTP, ",
+      "score": 0.8
+     },
+     {
+      "id": "eaae24f02fb4117f",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "legit",
+      "snippet": "Your ride is arriving. Driver: Musa, Toyota Corolla, ABC-234-KJ. Share PIN 5190 with your driver only once you",
+      "score": 0.8
+     },
+     {
+      "id": "ef3c164ca464f396",
+      "lang": "en",
+      "len": "s(80-159)",
+      "label": "legit",
+      "snippet": "Warning to all members: somebody is sending \"your BVN has been blocked, dial this code\" messages. It is fraud.",
+      "score": 0.98
+     }
+    ]
+   },
+   "counts_as_real_world": false
+  }
+ },
+ "rules": [
+  "synthetic/authored sets are reported separately and never feed any headline number",
+  "score columns are NOT calibrated probabilities unless the calibration section says otherwise",
+  "labels are source-original and not verified by HoldOn"
+ ],
+ "memory": {
+  "rss_after_load_mb": 47,
+  "rss_growth_from_model_mb": 10,
+  "rss_peak_mb": 201
+ },
+ "tag": "base",
+ "latency_overall": {
+  "n": 8732,
+  "mean_ms": 0.1341,
+  "p50_ms": 0.1082,
+  "p95_ms": 0.2375,
+  "max_ms": 6.2917
+ },
+ "weaknesses": [
+  {
+   "set": "ncsu_smishing_test",
+   "dimension": "overall",
+   "slice": "all",
+   "metric": "recall",
+   "value": 0.6596,
+   "baseline": null,
+   "n": 2500,
+   "ci95": [
+    0.6408,
+    0.6779
+   ],
+   "finding": "overall recall below 0.80 on a real-evidence set (noisy labels may explain part of this: see the set note)",
+   "recommendation": "Inspect the listed failures and add targeted labelled data."
+  },
+  {
+   "set": "exais_funaab_test",
+   "dimension": "calibration",
+   "slice": "all",
+   "metric": "ece",
+   "value": 0.2356,
+   "baseline": null,
+   "n": 1429,
+   "ci95": null,
+   "finding": "scores are poorly calibrated: do not present them as probabilities",
+   "recommendation": "Fit an isotonic/Platt calibrator on a held-out TUNING partition (hash-group 40-59) and re-measure on TEST; until then show ordinal levels, not percentages."
+  },
+  {
+   "set": "naijasenti_ordinary_test",
+   "dimension": "by_length",
+   "slice": "s(80-159)",
+   "metric": "false_positive_rate",
+   "value": 0.1692,
+   "baseline": 0.1224,
+   "n": 845,
+   "ci95": [
+    0.1455,
+    0.196
+   ],
+   "finding": "raises more false alarms than average here",
+   "recommendation": "Review long/short-text priors for s(80-159): formal or promotional text is a known source of false alarms; consider the formal-text second opinion in shadow mode and evaluate before enforcing."
+  },
+  {
+   "set": "naijasenti_ordinary_test",
+   "dimension": "by_language",
+   "slice": "yo",
+   "metric": "false_positive_rate",
+   "value": 0.1566,
+   "baseline": 0.1224,
+   "n": 613,
+   "ci95": [
+    0.13,
+    0.1875
+   ],
+   "finding": "raises more false alarms than average here",
+   "recommendation": "Add verified ordinary-text negatives in \"yo\" to the tuning set and inspect the listed false positives for a shared pattern (e.g. exclamation-heavy or financial vocabulary in everyday speech)."
+  },
+  {
+   "set": "exais_funaab_test",
+   "dimension": "overall",
+   "slice": "all",
+   "metric": "recall",
+   "value": 0.343,
+   "baseline": null,
+   "n": 554,
+   "ci95": [
+    0.3046,
+    0.3834
+   ],
+   "finding": "overall recall below 0.80 on a real-evidence set (noisy labels may explain part of this: see the set note)",
+   "recommendation": "Inspect the listed failures and add targeted labelled data."
+  },
+  {
+   "set": "ncsu_smishing_test",
+   "dimension": "by_length",
+   "slice": "xs(<80)",
+   "metric": "recall",
+   "value": 0.6028,
+   "baseline": 0.6596,
+   "n": 360,
+   "ci95": [
+    0.5514,
+    0.652
+   ],
+   "finding": "misses more fraud than average here",
+   "recommendation": "Messages of length xs(<80) need slice-specific features (short: intent act + target; long: paragraph-level evidence); inspect failures.false_negatives for this slice."
+  },
+  {
+   "set": "naijasenti_ordinary_test",
+   "dimension": "by_language",
+   "slice": "pcm",
+   "metric": "false_positive_rate",
+   "value": 0.1977,
+   "baseline": 0.1224,
+   "n": 349,
+   "ci95": [
+    0.1593,
+    0.2427
+   ],
+   "finding": "raises more false alarms than average here",
+   "recommendation": "Add verified ordinary-text negatives in \"pcm\" to the tuning set and inspect the listed false positives for a shared pattern (e.g. exclamation-heavy or financial vocabulary in everyday speech)."
+  },
+  {
+   "set": "naijasenti_ordinary_test",
+   "dimension": "by_length",
+   "slice": "m(160-599)",
+   "metric": "false_positive_rate",
+   "value": 0.3374,
+   "baseline": 0.1224,
+   "n": 246,
+   "ci95": [
+    0.2812,
+    0.3986
+   ],
+   "finding": "raises more false alarms than average here",
+   "recommendation": "Review long/short-text priors for m(160-599): formal or promotional text is a known source of false alarms; consider the formal-text second opinion in shadow mode and evaluate before enforcing."
+  },
+  {
+   "set": "exais_funaab_test",
+   "dimension": "by_length",
+   "slice": "m(160-599)",
+   "metric": "false_positive_rate",
+   "value": 0.3211,
+   "baseline": 0.1703,
+   "n": 109,
+   "ci95": [
+    0.2408,
+    0.4136
+   ],
+   "finding": "raises more false alarms than average here",
+   "recommendation": "Review long/short-text priors for m(160-599): formal or promotional text is a known source of false alarms; consider the formal-text second opinion in shadow mode and evaluate before enforcing."
+  }
+ ],
+ "dataset_info": {
+  "store": "data/store/holdon_data.sqlite",
+  "sources": [
+   {
+    "source": "naijasenti",
+    "licence_class": "open",
+    "n": 60306
+   },
+   {
+    "source": "ncsu_sms_gateways",
+    "licence_class": "open",
+    "n": 14282
+   },
+   {
+    "source": "exais_funaab",
+    "licence_class": "unknown_licence",
+    "n": 3789
+   },
+   {
+    "source": "authored_ng",
+    "licence_class": "open",
+    "n": 787
+   },
+   {
+    "source": "authored_en_pcm",
+    "licence_class": "open",
+    "n": 751
+   },
+   {
+    "source": "psyscam_d2",
+    "licence_class": "unknown_licence",
+    "n": 730
+   },
+   {
+    "source": "authored_sealed",
+    "licence_class": "open",
+    "n": 182
+   },
+   {
+    "source": "authored_dev",
+    "licence_class": "open",
+    "n": 178
+   },
+   {
+    "source": "authored_round2",
+    "licence_class": "open",
+    "n": 60
+   },
+   {
+    "source": "smishguard_adversarial",
+    "licence_class": "open",
+    "n": 40
+   },
+   {
+    "source": "authored_round3",
+    "licence_class": "open",
+    "n": 10
+   }
+  ],
+  "note": "NC-licensed sources are not in the store (owner decision 2026-12-26)"
+ },
+ "report_sha256": "1320b2c4e32004ff"
+}

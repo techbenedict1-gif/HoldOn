@@ -1,0 +1,123 @@
+{
+ "generated": "2026-12-28 21:51",
+ "unique_records": 81826,
+ "records_read": 138107,
+ "exact_duplicates_removed": 56281,
+ "exact_duplicate_rate": 0.4075,
+ "near_duplicate_records": 11021,
+ "leakage_flagged": 711,
+ "tokens": 1514939,
+ "sentences_approx": 105376,
+ "vocabulary_types": 106304,
+ "languages": {
+  "ha": 22222,
+  "ig": 15968,
+  "yo": 15085,
+  "und": 14282,
+  "pcm": 8785,
+  "en": 5484
+ },
+ "regions": {
+  "NG": 66774,
+  "US-centric": 730,
+  "ZW": 40,
+  "multi": 14282
+ },
+ "sources": [
+  {
+   "source": "authored_dev",
+   "records": 178,
+   "licence": "project-internal",
+   "redistributable": true
+  },
+  {
+   "source": "authored_en_pcm",
+   "records": 751,
+   "licence": "project-internal",
+   "redistributable": true
+  },
+  {
+   "source": "authored_ng",
+   "records": 787,
+   "licence": "project-internal",
+   "redistributable": true
+  },
+  {
+   "source": "authored_round2",
+   "records": 60,
+   "licence": "project-internal",
+   "redistributable": true
+  },
+  {
+   "source": "authored_round3",
+   "records": 10,
+   "licence": "project-internal",
+   "redistributable": true
+  },
+  {
+   "source": "authored_sealed",
+   "records": 182,
+   "licence": "project-internal",
+   "redistributable": true
+  },
+  {
+   "source": "exais_funaab",
+   "records": 3789,
+   "licence": "none stated",
+   "redistributable": false
+  },
+  {
+   "source": "naijasenti",
+   "records": 61017,
+   "licence": "CC BY 4.0",
+   "redistributable": true
+  },
+  {
+   "source": "ncsu_sms_gateways",
+   "records": 14282,
+   "licence": "MIT",
+   "redistributable": true
+  },
+  {
+   "source": "psyscam_d2",
+   "records": 730,
+   "licence": "none stated",
+   "redistributable": false
+  },
+  {
+   "source": "smishguard_adversarial",
+   "records": 40,
+   "licence": "MIT",
+   "redistributable": true
+  }
+ ],
+ "risk_labels": {
+  "suspicious": 16441,
+  "synthetic_legitimate": 1002,
+  "synthetic_scam": 1006,
+  "unverified": 63377
+ },
+ "splits": {
+  "dev": 178,
+  "sealed": 222,
+  "test": 16457,
+  "train": 39092,
+  "unspecified": 18801,
+  "validation": 7076
+ },
+ "evidence_tiers": {
+  "real-world, human-annotated for SENTIMENT only (no fraud label)": 61017,
+  "weakly labelled real-world (volunteer SPAM/HAM)": 3789,
+  "research-labelled (victim reports, unverified)": 730,
+  "real-world, automated scam flag (VirusTotal/APWG; not human-verified; includes promo spam)": 14282,
+  "synthetic (authored)": 1968,
+  "unverified": 40
+ },
+ "records_with_pii_redacted": 304,
+ "storage_bytes_sqlite": 94924800,
+ "licence_coverage": 0.945,
+ "training_readiness": {
+  "fraud_task_real_verified_records": 0,
+  "note": "NO record in the store is a human-verified real-world fraud/legitimate label; real-world fraud-task labels are weak or unverified"
+ }
+}

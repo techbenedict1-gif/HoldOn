@@ -1,0 +1,12 @@
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs');
+const O = require('../../overlay/src/lib/orchestrator'), B = require('../../overlay/src/lib/context/benign'), D = require('../../overlay/src/lib/detect');
+test('JS featurizer and weights match the Python trainer exactly', () => { for (const r of JSON.parse(fs.readFileSync(__dirname + '/context_parity.json', 'utf8'))) assert.ok(Math.abs(B.score(r.x) - r.p) < 1e-9); });
+test('every module runs and is observable during an assessment', () => { const u = O.assessUnified('Confirm your BVN and OTP at http://bank-secure.top or your account closes.'); for (const m of ['v1', 'language', 'context']) assert.ok(u.modules.find(x => x.id === m && x.ran && x.ok), m); assert.ok(u.evidence.supporting.length); });
+test('default is shadow mode: the alarm equals V1', () => { const rows = fs.readFileSync(__dirname + '/../../data/dev.jsonl', 'utf8').split('\n').filter(Boolean).map(JSON.parse).slice(0, 60); for (const r of rows) { const a = D.assess(r.x); assert.strictEqual(O.assessUnified(r.x).alarm, !!(a.alarm || a.state === 'scam' || a.state === 'warn')); } });
+test('enforced context veto never raises an alarm and never overrides hard evidence', () => {
+  const rows = fs.readFileSync(__dirname + '/../../data/sealed.jsonl', 'utf8').split('\n').filter(Boolean).map(JSON.parse);
+  for (const r of rows) { const a = D.assess(r.x), v1 = !!(a.alarm || a.state === 'scam' || a.state === 'warn'), u = O.assessUnified(r.x, { enforce: true }); assert.ok(!(u.alarm && !v1)); }
+  const s = O.assessUnified('Send me your OTP and BVN right now so I can fix your account.', { enforce: true }); assert.strictEqual(s.alarm, true);
+});
+test('a failing module is reported and the V1 verdict still stands', () => { const H = require('../../overlay/src/lib/lang'), orig = H.analyzeMessage; H.analyzeMessage = () => { throw new Error('boom'); }; try { const u = O.assessUnified('Send your OTP now or your account is blocked.'); assert.strictEqual(u.modules.find(m => m.id === 'language').ok, false); assert.ok(u.alarm); assert.ok(u.evidence.unknowns.some(x => /language analysis unavailable/.test(x))); } finally { H.analyzeMessage = orig; } });
+test('conversation history activates the conversation module', () => { const u = O.assessUnified('Now pay the fee today.', { history: [{ from: 'them', text: 'Congratulations you won a scholarship' }] }); assert.ok(u.modules.find(m => m.id === 'conversation' && m.ok)); });

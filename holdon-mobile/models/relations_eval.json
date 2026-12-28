@@ -1,0 +1,31 @@
+{
+ "n": 20,
+ "relations_acc": 0.8,
+ "cosine_baseline_acc": 0.1,
+ "wrong": [
+  [
+   "The driver repaired the engine.",
+   "The driver broke the engine.",
+   "diff",
+   "contradiction"
+  ],
+  [
+   "The company bought a house.",
+   "The firm purchased a home.",
+   "same",
+   "different_event"
+  ],
+  [
+   "The company approved the loan.",
+   "The firm approved the loan.",
+   "same",
+   "different_event"
+  ],
+  [
+   "The man stole a phone.",
+   "The man stole a mobile.",
+   "same",
+   "different_event"
+  ]
+ ]
+}

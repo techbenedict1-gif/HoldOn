@@ -1,0 +1,38 @@
+{
+ "exais_inbound": {
+  "n": 3006,
+  "spam": 1364,
+  "ham": 1642,
+  "v1_spam_alarm_rate": 0.346,
+  "v1_ham_alarm_rate": 0.161,
+  "pat_spam_rate": 0.043,
+  "pat_ham_rate": 0.018,
+  "caveat": "SPAM label = unsolicited/promo spam, not fraud; many telecom promos are legitimate-but-unwanted"
+ },
+ "psyscam_scam_reports": {
+  "n": 730,
+  "v1_recall": 0.897,
+  "pattern_recall": 0.207,
+  "caveat": "reports can be narrative, only positives"
+ },
+ "psyscam_by_type": {
+  "Phishing": {
+   "n": 730,
+   "v1_recall": 0.897
+  }
+ },
+ "psyscam_by_length": {
+  "0-200": {
+   "n": 14,
+   "v1_recall": 0.429
+  },
+  "200-600": {
+   "n": 352,
+   "v1_recall": 0.869
+  },
+  "600-1000000000": {
+   "n": 364,
+   "v1_recall": 0.942
+  }
+ }
+}
