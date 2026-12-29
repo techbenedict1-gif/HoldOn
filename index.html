@@ -190,6 +190,136 @@ input[type=file]{max-width:100%;font-size:.9rem}
 .seg.s5 button{flex:1 1 18%;font-size:.78rem;padding:8px 2px}
 a.btn{text-decoration:none;display:inline-block}
 @media(min-width:900px){.sheet{align-items:center}.sh{border-radius:20px}}
+/* Tablet, laptop and desktop layouts. The phone experience below 600px stays unchanged. */
+@media(min-width:600px){
+  body{background:radial-gradient(ellipse at 50% -20%,color-mix(in srgb,var(--tide) 10%,transparent),transparent 58%),var(--bg)}
+  .app{max-width:1080px;padding:28px clamp(24px,4vw,42px) 48px}
+  .top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand region" "install help";align-items:center;gap:12px 16px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  .brand{grid-area:brand;font-size:1.55rem;letter-spacing:-.025em}
+  .region{grid-area:region;justify-self:end;font-size:.9rem}
+  .region select{padding:9px 12px}
+  #installBtn{grid-area:install;justify-self:start}
+  #sosBtn{grid-area:help;justify-self:end}
+  .rail{position:sticky;inset:auto;top:12px;display:flex;flex-direction:row;align-self:auto;gap:4px;width:100%;margin:0 0 26px;padding:6px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--card) 94%,transparent);box-shadow:0 8px 28px rgba(18,32,42,.07);backdrop-filter:blur(16px);z-index:20}
+  .rail button{flex:1;flex-direction:column;justify-content:center;gap:3px;min-width:0;padding:10px 5px;border-radius:11px;font-size:.8rem;white-space:nowrap}
+  .rail button[aria-selected=true]{background:var(--tide-l)}
+  main{min-width:0}
+  .view.on{width:100%}
+  .hero{margin-bottom:22px}
+  .hero h1{max-width:24ch;font-size:clamp(2rem,3.5vw,2.8rem);letter-spacing:-.035em}
+  .hero p{max-width:72ch;font-size:1.04rem;line-height:1.7}
+  .card{padding:22px;border-radius:18px;box-shadow:0 8px 28px rgba(18,32,42,.045)}
+  .seg{gap:6px;padding:6px;border-radius:16px}
+  .seg button{padding:11px 10px}
+  .btn{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(11,122,117,.16)}
+  .stats{gap:14px}
+  .stat{padding:16px;border-radius:16px}
+  .stat b{font-size:1.9rem}
+  .view>h3{margin-top:28px}
+  footer{padding-top:20px;border-top:1px solid var(--line);line-height:1.65}
+}
+@media(min-width:600px) and (max-width:899px){
+  .app{padding-bottom:36px}
+  .rail{top:8px}
+  .rail button{font-size:.82rem;padding:11px 8px}
+  .sheet{align-items:center}
+  .sh{border-radius:20px}
+}
+@media(min-width:900px){
+  .app{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:22px;row-gap:0;max-width:1280px;padding:28px 32px 48px}
+  .top{grid-column:1/-1;grid-row:1;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"brand region install help";gap:16px;padding-bottom:22px;margin-bottom:28px}
+  .brand{font-size:1.7rem}
+  .rail{grid-column:1;grid-row:2;top:24px;flex-direction:column;align-self:start;gap:5px;margin:0;padding:8px;border-radius:18px}
+  .rail button{flex-direction:row;justify-content:flex-start;gap:12px;padding:13px 14px;font-size:.94rem}
+  .rail button svg{flex:none}
+  main{grid-column:2;grid-row:2;max-width:1100px;width:100%;justify-self:center}
+  .view.on{max-width:1100px;margin:0 auto}
+  footer{grid-column:2!important;grid-row:3;max-width:1100px;width:100%;justify-self:center}
+  .hero{margin-bottom:26px}
+  .hero h1{font-size:clamp(2.15rem,3vw,3rem)}
+  .view .card{margin-top:18px}
+}
+@media(min-width:1200px){
+  .app{column-gap:32px;max-width:1520px;padding:36px 44px 52px}
+  .app{grid-template-columns:228px minmax(0,1fr)}
+  .top{padding-bottom:24px;margin-bottom:34px}
+  .rail{padding:10px}
+  .rail button{padding:14px 15px;font-size:.96rem}
+  main,.view.on,footer{max-width:1180px}
+  .hero{margin-bottom:30px}
+  .hero h1{font-size:clamp(2.3rem,2.65vw,3.2rem)}
+  .hero p{font-size:1.08rem}
+  .card{padding:24px}
+}
+@media(min-width:1024px){
+  #v-check #p-msg,#v-check #p-link,#v-check #p-num,#v-check #p-img,#v-check #p-qr,#v-check #p-pass{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);column-gap:26px;row-gap:0;align-items:start}
+  #v-check #p-msg textarea,#v-check #p-link>input,#v-check #p-num>input,#v-check #p-pass>#pwIn{grid-column:1;grid-row:1}
+  #v-check #p-msg>.row,#v-check #p-link>.row,#v-check #p-num>.field,#v-check #p-img>.row,#v-check #p-qr>.row,#v-check #p-pass>.meter{grid-column:1}
+  #v-check #p-link>.hint,#v-check #p-num>.hint,#v-check #p-img>p.hint,#v-check #p-qr>p.hint,#v-check #p-pass>.hint,#v-check #p-pass>#pwLabel{grid-column:1}
+  #v-check #msgOut,#v-check #linkOut,#v-check #numOut,#v-check #imgStat,#v-check #qrOut,#v-check #pwOut{grid-column:2;grid-row:1/span 5;min-width:0}
+  #v-check #recent{grid-column:2;grid-row:6;min-width:0}
+  #v-check #p-img>p:first-of-type,#v-check #p-qr>p:first-of-type{grid-column:1}
+  #v-check #p-pass>.row{grid-column:1}
+  #v-check #p-msg>.row,#v-check #p-link>.row,#v-check #p-num>.row,#v-check #p-img>.row,#v-check #p-qr>.row,#v-check #p-pass>.row{margin-bottom:10px}
+  #v-check #msgOut>.card,#v-check #linkOut>.card,#v-check #numOut>.card{margin-top:12px}
+  #v-check #p-msg:has(#msgOut:empty) textarea,#v-check #p-msg:has(#msgOut:empty)>.row{grid-column:1/-1}
+  #v-check #p-msg:has(#msgOut:empty) #msgOut{display:none}
+  #v-check #p-msg textarea{min-height:210px}
+}
+@media(min-width:768px){
+  .view#v-shield.on,.view#v-rescue.on{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-content:start}
+  #v-shield>.hero,#v-shield>#shScore{grid-column:1/-1}
+  #v-shield>h3{align-self:start}
+  #v-shield>h3:nth-of-type(1),#v-shield>#devShield,
+  #v-shield>h3:nth-of-type(2),#v-shield>#shList{grid-column:1/-1}
+  #v-shield>h3:nth-of-type(1){grid-row:3}
+  #v-shield>#devShield{grid-row:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  #v-shield>#devShield>h2{grid-column:1/-1}
+  #v-shield>h3:nth-of-type(2){grid-row:5}
+  #v-shield>#shList{grid-row:6;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start}
+  #v-shield>h3:nth-of-type(3){grid-column:1;grid-row:7}
+  #v-shield>h3:nth-of-type(3)+.card{grid-column:1;grid-row:8}
+  #v-shield>h3:nth-of-type(4){grid-column:2;grid-row:7}
+  #v-shield>#shTip{grid-column:2;grid-row:8}
+  #v-shield>h3:nth-of-type(5){grid-column:1;grid-row:9}
+  #v-shield>#shContacts{grid-column:1;grid-row:10}
+  #v-shield>h3:nth-of-type(6){grid-column:2;grid-row:9}
+  #v-shield>#shBlock{grid-column:2;grid-row:10}
+  #v-shield>h3:nth-of-type(7){grid-column:1/-1;grid-row:11}
+  #v-shield>h3:nth-of-type(7)+.card{grid-column:1/-1;grid-row:12}
+  #v-rescue>.hero,#v-rescue>#helpTop,#v-rescue>.card,#v-rescue>#plan{grid-column:1/-1}
+  #v-rescue>#reportCard,#v-rescue>#logCard{grid-column:auto;align-self:start}
+}
+@media(min-width:900px){
+  .view#v-shield.on{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+}
+@media(min-width:1200px){
+  .view#v-live.on,.view#v-learn.on{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-content:start}
+  #v-live>.seg,#v-live>.hero,#v-live>#lv-call,#v-live>#lv-pay,
+  #v-learn>.hero,#v-learn>.seg,#v-learn>#l-quiz,#v-learn>#l-sim,#v-learn>#l-book,#v-learn>#l-fam{grid-column:1/-1}
+  #v-live #lv-call{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);column-gap:24px;align-items:start}
+  #v-live #lv-call>.hero{grid-column:1/-1}
+  #v-live #callList{grid-column:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #v-live #callList .tick{margin:0}
+  #v-live #callOut{grid-column:2;grid-row:2;position:sticky;top:24px}
+  #v-live #payQs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px}
+  #v-learn #l-book,#v-learn #l-sim,#v-learn #l-fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:start}
+  #v-learn #l-book .src,#v-learn #l-sim>p.hint{grid-column:1/-1}
+  #v-learn #l-book details{margin:6px 0}
+  #v-learn #l-fam>.card{margin-top:0}
+}
+@media(min-width:1600px){
+  .app{grid-template-columns:260px minmax(0,1fr);column-gap:40px;max-width:1760px;padding:42px 56px 58px}
+  .top{padding-bottom:28px;margin-bottom:40px}
+  .rail{top:28px;padding:11px}
+  .rail button{padding:15px 17px;font-size:1rem}
+  main,.view.on,footer{max-width:1380px}
+  .hero{margin-bottom:34px}
+  .hero h1{font-size:3.2rem}
+  .hero p{font-size:1.12rem}
+  .card{padding:26px}
+}
 </style>
 </head>
 <body>
